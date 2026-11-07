@@ -1,11 +1,26 @@
-# Builds the frontend app and packs the QML files and font into it.
+# Builds the frontend app with the ArcGIS map SDK and packs the QML files and font into it.
 cmake_minimum_required(VERSION 3.16)
 project(mavops VERSION 1.0)
 
-find_package(Qt6 6.5 COMPONENTS Quick REQUIRED)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Qml Quick Multimedia Positioning Sensors WebSockets)
 qt_standard_project_setup(REQUIRES 6.8)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+if(NOT ARCGIS_SDK_DIR)
+    message(FATAL_ERROR "ARCGIS_SDK_DIR is not set. Add it to cacheVariables in your CMakeUserPresets.json, pointing at the SDK's qt300.1.0 folder.")
+endif()
+set(ArcGISRuntime_INSTALL_DIR "${ARCGIS_SDK_DIR}")
+list(APPEND CMAKE_MODULE_PATH "${ARCGIS_SDK_DIR}/sdk/ideintegration/ArcGISRuntimeQmlCppTemplate300_1_0/cmake")
+find_package(ArcGISRuntime 300.1 REQUIRED COMPONENTS Cpp)
+
+set(ESRI_WIN "${ARCGIS_SDK_DIR}/sdk/windows/x64")
+set_target_properties(ArcGISRuntime::Cpp PROPERTIES
+    IMPORTED_LOCATION_DEBUG "${ESRI_WIN}/lib/EsriRuntimeQtd.lib"
+    IMPORTED_IMPLIB_DEBUG   "${ESRI_WIN}/lib/EsriRuntimeQtd.lib")
+set_target_properties(ArcGISRuntime::Core PROPERTIES
+    IMPORTED_LOCATION_DEBUG "${ESRI_WIN}/bin/EsriCommonQtd.dll"
+    IMPORTED_IMPLIB_DEBUG   "${ESRI_WIN}/lib/EsriCommonQtd.lib")
 
 qt_add_executable(mavops src/main.cpp)
 
@@ -33,10 +48,19 @@ qt_add_qml_module(mavops
         assets/fonts/OpenSans-SemiBold.ttf
 )
 
-find_package(Qt6 REQUIRED COMPONENTS Gui Qml Quick)
-
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick
+    Qt6::Multimedia
+    Qt6::Positioning
+    Qt6::Sensors
+    Qt6::WebSockets
+    ArcGISRuntime::Cpp
 )
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        $<TARGET_FILE:ArcGISRuntime::Core>
+        "${ESRI_WIN}/bin/runtimecore.dll"
+        $<TARGET_FILE_DIR:${PROJECT_NAME}>)
