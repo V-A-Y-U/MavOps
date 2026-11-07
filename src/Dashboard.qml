@@ -63,7 +63,7 @@ Window {
             Layout.fillHeight: true
             spacing: 16
 
-            ATIPanel {
+            HUDPanel {
                 Layout.preferredWidth: (grid.width - 16) * 0.28
                 Layout.fillHeight: true
             }

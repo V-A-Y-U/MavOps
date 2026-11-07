@@ -17,7 +17,12 @@ qt_add_qml_module(mavops
         src/panels/map/MapPanel.qml
         src/panels/cli/CliPanel.qml
         src/panels/cli/CliBtn.qml
-        src/panels/attitude_indicator/ATIPanel.qml
+        src/panels/hud/HUDPanel.qml
+        src/panels/hud/HorizonDisplay.qml
+        src/panels/hud/RollPitchOverlay.qml
+        src/panels/hud/HeadingTape.qml
+        src/panels/hud/SpeedAltitudeTapes.qml
+        src/panels/hud/StatusOverlay.qml
         src/panels/camera/CameraPanel.qml
         src/panels/parameters/ParameterPanel.qml
         src/panels/log/LogPanel.qml
