@@ -1,8 +1,12 @@
-// Starts the app: loads the font and opens the dashboard.
+// Starts the app: loads the font, registers the map view, opens the dashboard and attaches the offline map.
+#include <QDebug>
 #include <QFont>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+
+#include "MapQuickView.h"
+#include "panels/map/offline_map.h"
 
 int main(int argc, char *argv[])
 {
@@ -17,9 +21,14 @@ int main(int argc, char *argv[])
         app.setFont(font);
     }
 
+    qmlRegisterType<Esri::ArcGISRuntime::MapQuickView>("Esri.Mapping", 1, 0, "MapView");
+
     QQmlApplicationEngine engine;
     engine.loadFromModule("frontend", "Dashboard");
     if (engine.rootObjects().isEmpty()) return -1;
+
+    if (!attachOfflineMap(engine.rootObjects().first(), MAPS_DIR))
+        qWarning() << "Map view not found: the map panel will stay empty.";
 
     return app.exec();
 }

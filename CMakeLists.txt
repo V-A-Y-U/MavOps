@@ -22,7 +22,12 @@ set_target_properties(ArcGISRuntime::Core PROPERTIES
     IMPORTED_LOCATION_DEBUG "${ESRI_WIN}/bin/EsriCommonQtd.dll"
     IMPORTED_IMPLIB_DEBUG   "${ESRI_WIN}/lib/EsriCommonQtd.lib")
 
-qt_add_executable(mavops src/main.cpp)
+qt_add_executable(mavops
+    src/main.cpp
+    src/panels/map/offline_map.cpp
+)
+
+target_compile_definitions(mavops PRIVATE MAPS_DIR="${CMAKE_SOURCE_DIR}/maps")
 
 qt_add_qml_module(mavops
     URI frontend
@@ -63,4 +68,7 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         $<TARGET_FILE:ArcGISRuntime::Core>
         "${ESRI_WIN}/bin/runtimecore.dll"
-        $<TARGET_FILE_DIR:${PROJECT_NAME}>)
+        $<TARGET_FILE_DIR:${PROJECT_NAME}>
+    COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+        "${ESRI_WIN}/shaders"
+        $<TARGET_FILE_DIR:${PROJECT_NAME}>/shaders)
