@@ -1,7 +1,6 @@
 /target
 .env
 build/
-CMakePresets.json
 .cache/
 .vscode/
 maps/
