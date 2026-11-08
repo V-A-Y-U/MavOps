@@ -1,9 +1,6 @@
-// Sub display panel: bordered group holding a placeholder box.
+// Sub display panel (placeholder).
 import QtQuick
 
-Group {
-    Panel {
-        anchors.fill: parent
-        label: "Sub Display"
-    }
+Panel {
+    label: "Sub Display"
 }

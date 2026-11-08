@@ -1,9 +1,10 @@
-// CLI buttons: three green softkeys.
+// CLI buttons: three green softkeys in the buttons panel.
 import QtQuick
 
-Group {
+Panel {
     Flow {
         anchors.fill: parent
+        anchors.margins: 12
         spacing: 8
 
         Repeater {

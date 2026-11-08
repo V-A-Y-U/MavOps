@@ -1,8 +1,8 @@
-// Main window: places all panels in the dashboard grid.
+// Main window: places every panel individually with its own x, y, width and height.
 import QtQuick
-import QtQuick.Layouts
 
 Window {
+    id: window
     visible: true
     visibility: Window.FullScreen
     title: "Ground Control"
@@ -14,77 +14,63 @@ Window {
 
     color: "#000000"
 
+    readonly property real margin: 16
+    readonly property real gap: 16
+
+    readonly property real leftWidth: (width - 2 * margin - gap) * 0.68
+    readonly property real rightWidth: (width - 2 * margin - gap) - leftWidth
+    readonly property real topHeight: (height - 2 * margin - gap) * 0.62
+    readonly property real bottomHeight: (height - 2 * margin - gap) - topHeight
+
+    readonly property real rightX: margin + leftWidth + gap
+    readonly property real bottomY: margin + topHeight + gap
+
     Shortcut {
         sequence: "Esc"
         onActivated: Qt.quit()
     }
 
-    ColumnLayout {
-        id: grid
-        anchors.fill: parent
-        anchors.margins: 16
-        spacing: 16
+    MapPanel {
+        x: window.margin
+        y: window.margin
+        width: window.leftWidth
+        height: window.topHeight
+    }
 
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: false
-            Layout.preferredHeight: (grid.height - grid.spacing) * 0.62
-            spacing: 16
+    CameraPanel {
+        id: cameraPanel
+        x: window.rightX
+        y: window.margin
+        width: window.rightWidth
+        height: (window.topHeight - window.gap) * 0.65
+    }
 
-            MapPanel {
-                Layout.preferredWidth: (grid.width - 16) * 0.68
-                Layout.fillHeight: true
-            }
+    ChannelSelectorPanel {
+        x: window.rightX
+        y: cameraPanel.y + cameraPanel.height + window.gap
+        width: window.rightWidth
+        height: window.topHeight - cameraPanel.height - window.gap
+    }
 
-            Group {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+    HUDPanel {
+        id: hudPanel
+        x: window.margin
+        y: window.bottomY
+        width: (window.width - 2 * window.margin - window.gap) * 0.28
+        height: window.bottomHeight
+    }
 
-                ColumnLayout {
-                    id: cameraColumn
-                    anchors.fill: parent
-                    spacing: 12
+    SubDisplayPanel {
+        x: hudPanel.x + hudPanel.width + window.gap
+        y: window.bottomY
+        width: window.leftWidth - hudPanel.width - window.gap
+        height: window.bottomHeight
+    }
 
-                    CameraPanel {
-                        id: cameraPanel
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                    }
-
-                    ChannelSelectorPanel {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: (cameraColumn.height - cameraColumn.spacing) * 0.35
-                    }
-                }
-            }
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            spacing: 16
-
-            RowLayout {
-                Layout.fillWidth: false
-                Layout.preferredWidth: (grid.width - 16) * 0.68
-                Layout.fillHeight: true
-                spacing: 16
-
-                HUDPanel {
-                    Layout.preferredWidth: (grid.width - 16) * 0.28
-                    Layout.fillHeight: true
-                }
-
-                SubDisplayPanel {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                }
-            }
-
-            CliBtn {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-            }
-        }
+    CliBtn {
+        x: window.rightX
+        y: window.bottomY
+        width: window.rightWidth
+        height: window.bottomHeight
     }
 }
