@@ -51,7 +51,7 @@ Window {
                         Layout.fillHeight: true
                     }
 
-                    CliBtn {
+                    ChannelSelectorPanel {
                         Layout.fillWidth: true
                         Layout.preferredHeight: (cameraColumn.height - cameraColumn.spacing) * 0.35
                     }
@@ -64,35 +64,26 @@ Window {
             Layout.fillHeight: true
             spacing: 16
 
-            HUDPanel {
-                Layout.preferredWidth: (grid.width - 16) * 0.28
+            RowLayout {
+                Layout.fillWidth: false
+                Layout.preferredWidth: (grid.width - 16) * 0.68
                 Layout.fillHeight: true
+                spacing: 16
+
+                HUDPanel {
+                    Layout.preferredWidth: (grid.width - 16) * 0.28
+                    Layout.fillHeight: true
+                }
+
+                SubDisplayPanel {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                }
             }
 
-            Group {
+            CliBtn {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-
-                RowLayout {
-                    id: bottomRow
-                    anchors.fill: parent
-                    spacing: 12
-
-                    CliPanel {
-                        Layout.preferredWidth: (bottomRow.width - 2 * bottomRow.spacing) * 0.3
-                        Layout.fillHeight: true
-                    }
-
-                    ParameterPanel {
-                        Layout.preferredWidth: (bottomRow.width - 2 * bottomRow.spacing) * 0.2
-                        Layout.fillHeight: true
-                    }
-
-                    LogPanel {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                    }
-                }
             }
         }
     }

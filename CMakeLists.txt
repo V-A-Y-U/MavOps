@@ -55,7 +55,6 @@ qt_add_qml_module(mavops
         QML_FILES
         src/Dashboard.qml
         src/panels/map/MapPanel.qml
-        src/panels/cli/CliPanel.qml
         src/panels/cli/CliBtn.qml
         src/panels/hud/HUDPanel.qml
         src/panels/hud/HorizonDisplay.qml
@@ -64,8 +63,8 @@ qt_add_qml_module(mavops
         src/panels/hud/SpeedAltitudeTapes.qml
         src/panels/hud/StatusOverlay.qml
         src/panels/camera/CameraPanel.qml
-        src/panels/parameters/ParameterPanel.qml
-        src/panels/log/LogPanel.qml
+        src/panels/channel_selector/ChannelSelectorPanel.qml
+        src/panels/sub_display/SubDisplayPanel.qml
         src/panels/common/Group.qml
         src/panels/common/Panel.qml
         src/panels/common/Softkey.qml
