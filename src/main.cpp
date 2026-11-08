@@ -5,12 +5,19 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 
+#include "ArcGISRuntimeEnvironment.h"
+#include "LicenseResult.h"
 #include "MapQuickView.h"
-#include "panels/map/offline_map.h"
+#include "panels/map/offline_map.hpp"
+
+using namespace Esri::ArcGISRuntime;
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+
+    const QString licenseString = "nativelite,3000,rudbcb4p500w,none,XXM9LNBHXPL7RJE15016";
+    LicenseResult result = ArcGISRuntimeEnvironment::setLicense(licenseString);
 
     int fontId = QFontDatabase::addApplicationFont( ":/qt/qml/frontend/assets/fonts/OpenSans-SemiBold.ttf");
     if (fontId != -1) {

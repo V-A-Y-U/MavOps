@@ -1,5 +1,5 @@
 // Offline map: stacks satellite, roads and places, sets the start view and the pan/zoom limits.
-#include "offline_map.h"
+#include "offline_map.hpp"
 
 #include "ArcGISTiledLayer.h"
 #include "Basemap.h"
@@ -62,6 +62,7 @@ bool attachOfflineMap(QObject *window, const QString &mapsDir)
     if (!view)
         return false;
 
+    view->setAttributionTextVisible(false);
     view->setMap(createOfflineMap(mapsDir, view));
     return true;
 }

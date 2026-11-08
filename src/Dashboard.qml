@@ -41,18 +41,19 @@ Window {
                 Layout.fillHeight: true
 
                 ColumnLayout {
-                    id: cliColumn
+                    id: cameraColumn
                     anchors.fill: parent
                     spacing: 12
 
-                    CliPanel {
+                    CameraPanel {
+                        id: cameraPanel
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                     }
 
                     CliBtn {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: (cliColumn.height - cliColumn.spacing) * 0.35
+                        Layout.preferredHeight: (cameraColumn.height - cameraColumn.spacing) * 0.35
                     }
                 }
             }
@@ -77,7 +78,7 @@ Window {
                     anchors.fill: parent
                     spacing: 12
 
-                    CameraPanel {
+                    CliPanel {
                         Layout.preferredWidth: (bottomRow.width - 2 * bottomRow.spacing) * 0.3
                         Layout.fillHeight: true
                     }
