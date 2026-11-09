@@ -29,32 +29,7 @@ Canvas {
         var cy = h / 2;
 
         // ==========================================
-        // 1. TOP RIGHT STATUS (Battery & Flight Time)
-        // ==========================================
-        ctx.save();
-        var topStatusX = w - 10;
-        var topStatusY = statusCanvas.tapeHeight + 8;
-
-        // Battery bars icon
-        ctx.fillStyle = "#22DD44";
-        ctx.fillRect(topStatusX - 56, topStatusY + 4, 3, 6);
-        ctx.fillRect(topStatusX - 51, topStatusY + 2, 3, 8);
-        ctx.fillRect(topStatusX - 46, topStatusY, 3, 10);
-
-        ctx.font = "bold 12px sans-serif";
-        ctx.textAlign = "right";
-        ctx.textBaseline = "top";
-        ctx.fillText(statusCanvas.topBatteryPercent + "%", topStatusX, topStatusY);
-
-        // Flight duration timer
-        ctx.fillStyle = "#FFFFFF";
-        ctx.font = "11px monospace";
-        ctx.fillText(statusCanvas.flightTime, topStatusX, topStatusY + 14);
-
-        ctx.restore();
-
-        // ==========================================
-        // 2. CENTER STATUS (ARMED / DISARMED)
+        // CENTER STATUS (ARMED / DISARMED)
         // ==========================================
         ctx.save();
         ctx.font = "900 22px sans-serif";

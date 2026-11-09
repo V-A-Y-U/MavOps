@@ -11,6 +11,8 @@ endif()
 find_package(Qt6 6.8 REQUIRED COMPONENTS Gui Qml Quick Multimedia Positioning Sensors WebSockets)
 qt_standard_project_setup(REQUIRES 6.8)
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 if(NOT ARCGIS_SDK_DIR)
@@ -24,7 +26,10 @@ endif()
 set(ARCGIS_SDK_DIR "${ARCGIS_SDK_DIR}" CACHE PATH "Path to ArcGIS SDK" FORCE)
 set(ArcGISRuntime_INSTALL_DIR "${ARCGIS_SDK_DIR}" CACHE PATH "Install directory of ArcGISRuntime" FORCE)
 list(APPEND CMAKE_MODULE_PATH "${ARCGIS_SDK_DIR}/sdk/ideintegration/ArcGISRuntimeQmlCppTemplate300_1_0/cmake")
+
 find_package(ArcGISRuntime 300.1 REQUIRED COMPONENTS Cpp)
+find_package(MAVSDK REQUIRED)
+find_package(Threads REQUIRED)
 
 if(WIN32)
     set(ESRI_WIN "${ARCGIS_SDK_DIR}/sdk/windows/x64")
@@ -38,10 +43,19 @@ endif()
 
 qt_add_executable(mavops
     src/main.cpp
-    src/panels/map/offline_map.cpp
+    src/panels/map/map_view.cpp
+    src/panels/hud/telem/telem.cpp
+    src/panels/hud/telem/attitude.cpp
+    src/panels/hud/telem/motion.cpp
+    src/panels/hud/telem/status.cpp
+    src/panels/hud/telem/hud_updater.cpp
+    src/panels/hud/telem/telem_internal.hpp
+    include/MavOps/hud/telem.hpp
 )
 
-target_include_directories(mavops PRIVATE src)
+target_include_directories(mavops PRIVATE src
+    ${CMAKE_SOURCE_DIR}/include
+)
 target_compile_definitions(mavops PRIVATE MAPS_DIR="${CMAKE_SOURCE_DIR}/maps")
 
 set_target_properties(mavops PROPERTIES
@@ -80,6 +94,9 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Positioning
     Qt6::Sensors
     Qt6::WebSockets
+
+    MAVSDK::mavsdk
+    Threads::Threads
     ArcGISRuntime::Cpp
 )
 
@@ -93,3 +110,7 @@ if(WIN32)
             "${ESRI_WIN}/shaders"
             $<TARGET_FILE_DIR:${PROJECT_NAME}>/shaders)
 endif()
+
+target_compile_options(mavops PRIVATE
+    $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Wpedantic -Wno-unused-result>
+)

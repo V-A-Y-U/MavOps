@@ -28,7 +28,7 @@ Canvas {
         // 1. ROLL ARC & BANK ANGLE SCALE
         // ==========================================
         var arcRadius = Math.min(w, h) * 0.35;
-        var arcCenterY = cy - 8;
+        var arcCenterY = cy + 2;
 
         ctx.save();
         ctx.strokeStyle = "#FFFFFF";
@@ -95,9 +95,9 @@ Canvas {
 
         // Inverted center chevron ^
         ctx.beginPath();
-        ctx.moveTo(cx - 14, cy + 4);
-        ctx.lineTo(cx, cy - 6);
-        ctx.lineTo(cx + 14, cy + 4);
+        ctx.moveTo(cx - 14, cy + 6);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + 14, cy + 6);
         ctx.stroke();
 
         // Horizontal red wing reference bars

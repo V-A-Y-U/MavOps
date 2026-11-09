@@ -10,11 +10,11 @@ Canvas {
 
     readonly property color tapeBgColor: "#731C2834"
     readonly property color redAccent: "#EE2222"
+    readonly property color whiteAccent: "#FFFFFF"
 
     renderStrategy: Canvas.Immediate
 
     onHeadingChanged: requestPaint()
-    onTurnRateChanged: requestPaint()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
 
@@ -89,15 +89,39 @@ Canvas {
         }
         ctx.restore();
 
-        // Heading numerical readout at top center (Mission Planner red text)
+        // Heading numerical readout at top center with solid background box
         var hdgText = Math.round(curHdg).toString();
         while (hdgText.length < 3) hdgText = "0" + hdgText;
 
+        var boxW = 34;
+        var boxH = 18;
+        var boxX = cx - boxW / 2;
+        var boxY = 2;
+        var boxR = 3;
+
+        // Solid background to occlude moving compass tape markings underneath
+        ctx.fillStyle = "#000000";
+        ctx.strokeStyle = headingCanvas.whiteAccent;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(boxX + boxR, boxY);
+        ctx.lineTo(boxX + boxW - boxR, boxY);
+        ctx.arcTo(boxX + boxW, boxY, boxX + boxW, boxY + boxR, boxR);
+        ctx.lineTo(boxX + boxW, boxY + boxH - boxR);
+        ctx.arcTo(boxX + boxW, boxY + boxH, boxX + boxW - boxR, boxY + boxH, boxR);
+        ctx.lineTo(boxX + boxR, boxY + boxH);
+        ctx.arcTo(boxX, boxY + boxH, boxX, boxY + boxH - boxR, boxR);
+        ctx.lineTo(boxX, boxY + boxR);
+        ctx.arcTo(boxX, boxY, boxX + boxR, boxY, boxR);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
         ctx.font = "bold 12px sans-serif";
-        ctx.fillStyle = headingCanvas.redAccent;
+        ctx.fillStyle = headingCanvas.whiteAccent;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(hdgText, cx, 11);
+        ctx.fillText(hdgText, cx, boxY + boxH / 2 + 2);
 
         // Red caret pointing down below heading tape
         ctx.fillStyle = headingCanvas.redAccent;
@@ -107,24 +131,6 @@ Canvas {
         ctx.lineTo(cx, tapeH + 6);
         ctx.closePath();
         ctx.fill();
-
-        // Crosstrack error & turn rate bar
-        var crLineY = tapeH + 15;
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(cx - 50, crLineY);
-        ctx.lineTo(cx + 50, crLineY);
-        for (var ci = -50; ci <= 50; ci += 16) {
-            ctx.moveTo(cx + ci, crLineY - 4);
-            ctx.lineTo(cx + ci, crLineY + 4);
-        }
-        ctx.stroke();
-
-        // Turn rate green indicator bar
-        ctx.fillStyle = "#22EE44";
-        var trOffset = headingCanvas.turnRate * 20;
-        ctx.fillRect(cx + trOffset - 2, crLineY - 8, 4, 16);
 
         ctx.restore();
     }

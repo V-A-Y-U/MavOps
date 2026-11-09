@@ -3,6 +3,7 @@ import QtQuick
 
 Rectangle {
     id: root
+    objectName: "hudPanel"
 
     // Flight Telemetry Properties (public API for bindings)
     property real roll: 0.0
@@ -62,6 +63,7 @@ Rectangle {
         batteryPercent: root.batteryPercent
         flightMode: root.flightMode
         gpsStatus: root.gpsStatus
+        flightTime: root.flightTime
     }
 
     // 5. Status Banner (ARMED/DISARMED) & Battery/Timer Stats
@@ -71,54 +73,5 @@ Rectangle {
         armed: root.armed
         topBatteryPercent: root.topBatteryPercent
         flightTime: root.flightTime
-    }
-
-    // 6. Interactive Mouse Control (Drag to adjust attitude, wheel for altitude, double-click to arm/reset)
-    MouseArea {
-        id: mouseControl
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-
-        property real lastX: 0
-        property real lastY: 0
-
-        onPressed: function(mouse) {
-            lastX = mouse.x;
-            lastY = mouse.y;
-        }
-
-        onPositionChanged: function(mouse) {
-            if (pressed) {
-                var dx = mouse.x - lastX;
-                var dy = mouse.y - lastY;
-                lastX = mouse.x;
-                lastY = mouse.y;
-
-                // Horizontal drag adjusts roll and heading
-                root.roll = Math.max(-180, Math.min(180, root.roll + dx * 0.4));
-                root.heading = (root.heading + dx * 0.2 + 360) % 360;
-                // Vertical drag adjusts pitch
-                root.pitch = Math.max(-45, Math.min(45, root.pitch - dy * 0.2));
-            }
-        }
-
-        onWheel: function(wheel) {
-            if (wheel.angleDelta.y > 0) {
-                root.altitude += 1.0;
-                root.airspeed = Math.max(0, root.airspeed + 0.5);
-            } else {
-                root.altitude = Math.max(-100, root.altitude - 1.0);
-                root.airspeed = Math.max(0, root.airspeed - 0.5);
-            }
-        }
-
-        onDoubleClicked: {
-            root.armed = !root.armed;
-            if (root.roll !== 0 || root.pitch !== 0) {
-                root.roll = 0;
-                root.pitch = 0;
-            }
-        }
     }
 }

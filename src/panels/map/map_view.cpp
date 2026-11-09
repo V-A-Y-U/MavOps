@@ -1,5 +1,5 @@
 // Offline map: stacks satellite, roads and places, sets the start view and the pan/zoom limits.
-#include "offline_map.hpp"
+#include <MavOps/map/map_view.hpp>
 
 #include "ArcGISTiledLayer.h"
 #include "Basemap.h"
@@ -17,8 +17,6 @@
 
 using namespace Esri::ArcGISRuntime;
 
-namespace {
-
 const double kScaleZoom15 = 18055.954822;
 const double kScaleZoom19 = 1128.497176;
 const double kHidePlacesBelowScale = 3000.0;
@@ -33,8 +31,6 @@ ArcGISTiledLayer *loadTilePackage(const QString &path, QObject *parent)
             qWarning().noquote() << "Map file failed:" << path << "-" << error.message() << error.additionalMessage();
     });
     return layer;
-}
-
 }
 
 Map *createOfflineMap(const QString &mapsDir, QObject *parent)

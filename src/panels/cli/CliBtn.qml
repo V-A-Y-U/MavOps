@@ -11,7 +11,7 @@ Panel {
             model: 3
 
             Softkey {
-                text: "CLI btn"
+                text: "Button"
                 textColor: "#03200E"
                 fillColor: "#2BFF8A"
                 hoverColor: "#7DFFB5"

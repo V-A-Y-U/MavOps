@@ -12,6 +12,7 @@ Canvas {
     property int batteryPercent: 10
     property string flightMode: "Stabilize"
     property string gpsStatus: "GPS: No Fix"
+    property string flightTime: "00:00:00"
 
     readonly property color tapeBgColor: "#731C2834"
 
@@ -25,6 +26,7 @@ Canvas {
     onBatteryPercentChanged: requestPaint()
     onFlightModeChanged: requestPaint()
     onGpsStatusChanged: requestPaint()
+    onFlightTimeChanged: requestPaint()
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()
 
@@ -45,7 +47,7 @@ Canvas {
         var midTapeY = tapeMarginY + tapeH_side / 2;
 
         // ==========================================
-        // 1. LEFT AIRSPEED TAPE
+        // 1. LEFT GROUNDSPEED TAPE
         // ==========================================
         ctx.save();
         ctx.fillStyle = tapesCanvas.tapeBgColor;
@@ -65,11 +67,11 @@ Canvas {
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
 
-        var minSpd = Math.max(0, Math.floor(tapesCanvas.airspeed - 15));
-        var maxSpd = Math.ceil(tapesCanvas.airspeed + 15);
+        var minSpd = Math.max(0, Math.floor(tapesCanvas.groundspeed - 15));
+        var maxSpd = Math.ceil(tapesCanvas.groundspeed + 15);
 
         for (var spd = minSpd; spd <= maxSpd; spd++) {
-            var sy = midTapeY - (spd - tapesCanvas.airspeed) * speedPixelsPerUnit;
+            var sy = midTapeY - (spd - tapesCanvas.groundspeed) * speedPixelsPerUnit;
             var is5 = (spd % 5 === 0);
 
             ctx.strokeStyle = "#FFFFFF";
@@ -86,7 +88,7 @@ Canvas {
         }
         ctx.restore();
 
-        // Current Airspeed Pointer Box (Black pointer polygon pointing right)
+        // Current Groundspeed Pointer Box (Black pointer polygon pointing right)
         var spdBoxW = 34;
         var spdBoxH = 18;
         var spdBoxX = 2;
@@ -109,7 +111,7 @@ Canvas {
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(Math.round(tapesCanvas.airspeed).toString(), spdBoxX + (spdBoxW - 6) / 2, midTapeY);
+        ctx.fillText(Math.round(tapesCanvas.groundspeed).toString(), spdBoxX + (spdBoxW - 6) / 2, midTapeY);
 
         // Bottom-Left Telemetry Readouts
         var btmTextX = 8;
@@ -118,8 +120,8 @@ Canvas {
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillText("AS " + tapesCanvas.airspeed.toFixed(1), btmTextX, btmY1);
-        ctx.fillText("GS " + tapesCanvas.groundspeed.toFixed(1), btmTextX, btmY1 + 15);
+        ctx.fillText(tapesCanvas.flightTime, btmTextX, btmY1);
+        ctx.fillText("AS " + tapesCanvas.airspeed.toFixed(1), btmTextX, btmY1 + 15);
         ctx.fillText("Bat " + tapesCanvas.batteryVoltage.toFixed(2) + "v " + tapesCanvas.batteryPercent + "%", btmTextX, btmY1 + 30);
 
         ctx.restore();
