@@ -10,8 +10,8 @@ Canvas {
 
     readonly property color skyColorTop: "#6A89FA"
     readonly property color skyColorBottom: "#86A5FF"
-    readonly property color groundColorTop: "#86A021"
-    readonly property color groundColorBottom: "#738C17"
+    readonly property color groundColorTop: "#794D25"
+    readonly property color groundColorBottom: "#593517"
     readonly property color redAccent: "#EE2222"
 
     renderStrategy: Canvas.Immediate

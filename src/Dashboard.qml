@@ -52,8 +52,8 @@ Window {
         height: window.topHeight - cameraPanel.height - window.gap
     }
 
-    HUDPanel {
-        id: hudPanel
+    CliBtn {
+        id: cliBtn
         x: window.margin
         y: window.bottomY
         width: (window.width - 2 * window.margin - window.gap) * 0.28
@@ -61,13 +61,14 @@ Window {
     }
 
     SubDisplayPanel {
-        x: hudPanel.x + hudPanel.width + window.gap
+        x: cliBtn.x + cliBtn.width + window.gap
         y: window.bottomY
-        width: window.leftWidth - hudPanel.width - window.gap
+        width: window.leftWidth - cliBtn.width - window.gap
         height: window.bottomHeight
     }
 
-    CliBtn {
+    HUDPanel {
+        id: hudPanel
         x: window.rightX
         y: window.bottomY
         width: window.rightWidth

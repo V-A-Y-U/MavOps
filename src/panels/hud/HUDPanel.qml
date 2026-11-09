@@ -25,7 +25,7 @@ Rectangle {
     color: "#000000"
     border.width: 1
     border.color: "#2E2E2E"
-    radius: 6
+    radius: 0
     clip: true
 
     // 1. Artificial Horizon (Sky, Ground, Horizon line, and Pitch ladder)

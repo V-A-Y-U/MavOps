@@ -7,7 +7,7 @@ Rectangle {
     color: "transparent"
     border.width: 1
     border.color: "#2E2E2E"
-    radius: 6
+    radius: 0
 
     Item {
         id: inner
