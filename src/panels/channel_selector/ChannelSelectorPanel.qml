@@ -2,6 +2,8 @@
 import QtQuick
 import QtQuick.Controls.Basic
 
+pragma ComponentBehavior: Bound
+
 Panel {
     id: root
 
@@ -48,6 +50,8 @@ Panel {
                     model: root.channelCount
 
                     Rectangle {
+                        required property int index
+
                         x: index * root.stopSpacing - width / 2
                         y: 21
                         width: 2
@@ -80,6 +84,9 @@ Panel {
             model: root.channelCount
 
             Rectangle {
+                id: channelBox
+                required property int index
+
                 readonly property bool selected: index + 1 === root.channel
 
                 x: index * root.stopSpacing - width / 2
@@ -93,14 +100,14 @@ Panel {
 
                 Text {
                     anchors.centerIn: parent
-                    text: index + 1
+                    text: channelBox.index + 1
                     color: parent.selected ? "white" : "#CFCFCF"
                 }
 
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: root.select(index + 1)
+                    onClicked: root.select(parent.index + 1)
                 }
             }
         }
