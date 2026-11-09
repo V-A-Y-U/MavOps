@@ -105,6 +105,7 @@ if(WIN32)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             $<TARGET_FILE:ArcGISRuntime::Core>
             "${ESRI_WIN}/bin/runtimecore.dll"
+            $<TARGET_FILE:MAVSDK::mavsdk>
             $<TARGET_FILE_DIR:${PROJECT_NAME}>
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
             "${ESRI_WIN}/shaders"
@@ -112,5 +113,6 @@ if(WIN32)
 endif()
 
 target_compile_options(mavops PRIVATE
-    $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Wpedantic -Wno-unused-result>
+    $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:MSVC>>:/W4>
+    $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<CXX_COMPILER_ID:MSVC>>>:-Wall -Wextra -Wpedantic -Wno-unused-result>
 )
