@@ -1,4 +1,4 @@
-#include "internal.hpp"
+#include <MavOps/params/internal.hpp>
 
 ParamContext &get_param_context()
 {
@@ -6,7 +6,7 @@ ParamContext &get_param_context()
     return s_ctx;
 }
 
-bool attachSubDisplayParams(QObject *window, std::shared_ptr<mavsdk::System> system)
+bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system)
 {
     if (!window) {
         qWarning() << "attachSubDisplayParams: Invalid window pointer.";
@@ -24,7 +24,7 @@ bool attachSubDisplayParams(QObject *window, std::shared_ptr<mavsdk::System> sys
     ctx.system = system;
 
     if (system) {
-        ctx.paramPlugin = std::make_shared<mavsdk::Param>(system);
+        ctx.paramPlugin = std::make_shared<Param>(system);
     }
 
     if (!ctx.hasRealParams) {

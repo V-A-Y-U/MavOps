@@ -1,4 +1,4 @@
-#include "telem_internal.hpp"
+#include <MavOps/hud/internal.hpp>
 
 #include <algorithm>
 #include <cmath>
@@ -6,9 +6,9 @@
 
 namespace {
 
-QString flight_mode_to_string(mavsdk::Telemetry::FlightMode mode)
+QString flight_mode_to_string(Telemetry::FlightMode mode)
 {
-    using FM = mavsdk::Telemetry::FlightMode;
+    using FM = Telemetry::FlightMode;
     switch (mode) {
         case FM::Ready:          return QStringLiteral("Ready");
         case FM::Takeoff:        return QStringLiteral("Takeoff");
@@ -29,9 +29,9 @@ QString flight_mode_to_string(mavsdk::Telemetry::FlightMode mode)
     }
 }
 
-QString gps_status_to_string(const mavsdk::Telemetry::GpsInfo &gps)
+QString gps_status_to_string(const Telemetry::GpsInfo &gps)
 {
-    using FT = mavsdk::Telemetry::FixType;
+    using FT = Telemetry::FixType;
     switch (gps.fix_type) {
         case FT::NoGps:   return QStringLiteral("GPS: No GPS");
         case FT::NoFix:   return QStringLiteral("GPS: No Fix");
@@ -90,10 +90,10 @@ void on_flight_timer_tick()
     calculate_flight_time();
 }
 
-void init_status_subscriptions(mavsdk::Telemetry &telem)
+void init_status_subscriptions(Telemetry &telem)
 {
     // 1. Battery status
-    telem.subscribe_battery([](mavsdk::Telemetry::Battery bat) {
+    telem.subscribe_battery([](Telemetry::Battery bat) {
         auto &ctx = get_telem_context();
         double voltage = std::isnan(bat.voltage_v) ? 0.0 : static_cast<double>(bat.voltage_v);
         int percent = 0;
@@ -118,7 +118,7 @@ void init_status_subscriptions(mavsdk::Telemetry &telem)
     });
 
     // 2. Flight Mode
-    telem.subscribe_flight_mode([](mavsdk::Telemetry::FlightMode mode) {
+    telem.subscribe_flight_mode([](Telemetry::FlightMode mode) {
         auto &ctx = get_telem_context();
         QString modeStr = flight_mode_to_string(mode);
         if (ctx.data.flightMode != modeStr) {
@@ -148,7 +148,7 @@ void init_status_subscriptions(mavsdk::Telemetry &telem)
     });
 
     // 5. GPS Info
-    telem.subscribe_gps_info([](mavsdk::Telemetry::GpsInfo gps) {
+    telem.subscribe_gps_info([](Telemetry::GpsInfo gps) {
         auto &ctx = get_telem_context();
         QString gpsStr = gps_status_to_string(gps);
         if (ctx.data.gpsStatus != gpsStr) {

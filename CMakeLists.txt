@@ -48,13 +48,11 @@ qt_add_executable(mavops
     src/panels/hud/telem/attitude.cpp
     src/panels/hud/telem/motion.cpp
     src/panels/hud/telem/status.cpp
-    src/panels/hud/telem/hud_updater.cpp
-    src/panels/hud/telem/telem_internal.hpp
+    src/panels/hud/telem/updater.cpp
     src/panels/sub_display/params/params.cpp
     src/panels/sub_display/params/sync.cpp
     src/panels/sub_display/params/updater.cpp
     src/panels/sub_display/params/sample.cpp
-    src/panels/sub_display/params/internal.hpp
     include/MavOps/hud/telem.hpp
     include/MavOps/params/params.hpp
 )
@@ -91,6 +89,7 @@ qt_add_qml_module(mavops
         src/panels/common/Softkey.qml
     RESOURCES
         assets/fonts/OpenSans-SemiBold.ttf
+        assets/params/curated_params.csv
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

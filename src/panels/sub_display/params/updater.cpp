@@ -1,4 +1,4 @@
-#include "internal.hpp"
+#include <MavOps/params/internal.hpp>
 
 QObject *find_param_view(QObject *root)
 {

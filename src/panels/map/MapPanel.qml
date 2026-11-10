@@ -1,4 +1,3 @@
-// Map panel: shows the offline satellite map inside the panel border.
 import QtQuick
 import Esri.Mapping
 

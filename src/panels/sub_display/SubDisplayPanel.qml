@@ -1,4 +1,3 @@
-// Sub display panel with mode navigation buttons on the right.
 import QtQuick
 
 pragma ComponentBehavior: Bound
@@ -18,7 +17,6 @@ Panel {
     readonly property real buttonWidth: 76
     readonly property real buttonGap: 10
 
-    // Main content area with padding between the table and the button column
     Item {
         id: contentArea
         anchors.left: parent.left
@@ -28,13 +26,11 @@ Panel {
         anchors.rightMargin: root.buttonGap
         clip: true
 
-        // 1. PARAM Tab: Flight Controller Parameter List
         ParamListView {
             anchors.fill: parent
             visible: root.currentTab === "PARAM"
         }
 
-        // 2. TELEM Tab: Telemetry Overview
         Item {
             anchors.fill: parent
             visible: root.currentTab === "TELEM"
@@ -47,7 +43,6 @@ Panel {
             }
         }
 
-        // 3. FLOG Tab: Flight Logs
         Item {
             anchors.fill: parent
             visible: root.currentTab === "FLOG"

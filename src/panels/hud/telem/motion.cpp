@@ -1,11 +1,11 @@
-#include "telem_internal.hpp"
+#include <MavOps/hud/internal.hpp>
 
 #include <cmath>
 
-void init_motion_subscriptions(mavsdk::Telemetry &telem)
+void init_motion_subscriptions(Telemetry &telem)
 {
     // 1. Velocity NED (Groundspeed)
-    telem.subscribe_velocity_ned([](mavsdk::Telemetry::VelocityNed vel) {
+    telem.subscribe_velocity_ned([](Telemetry::VelocityNed vel) {
         if (std::isnan(vel.north_m_s) || std::isnan(vel.east_m_s))
             return;
 
@@ -18,7 +18,7 @@ void init_motion_subscriptions(mavsdk::Telemetry &telem)
     });
 
     // 2. Fixed-wing Metrics: Indicated Airspeed and Groundspeed
-    telem.subscribe_fixedwing_metrics([](mavsdk::Telemetry::FixedwingMetrics metrics) {
+    telem.subscribe_fixedwing_metrics([](Telemetry::FixedwingMetrics metrics) {
         auto &ctx = get_telem_context();
 
         if (!std::isnan(metrics.airspeed_m_s) && metrics.airspeed_m_s >= 0.0f) {
@@ -39,7 +39,7 @@ void init_motion_subscriptions(mavsdk::Telemetry &telem)
     });
 
     // 3. Altitude: Relative altitude
-    telem.subscribe_altitude([](mavsdk::Telemetry::Altitude alt) {
+    telem.subscribe_altitude([](Telemetry::Altitude alt) {
         float relAlt = alt.altitude_relative_m;
         if (std::isnan(relAlt))
             relAlt = alt.altitude_amsl_m;
@@ -56,7 +56,7 @@ void init_motion_subscriptions(mavsdk::Telemetry &telem)
     });
 
     // 4. Position fallback for altitude
-    telem.subscribe_position([](mavsdk::Telemetry::Position pos) {
+    telem.subscribe_position([](Telemetry::Position pos) {
         float relAlt = pos.relative_altitude_m;
         if (std::isnan(relAlt))
             relAlt = pos.absolute_altitude_m;

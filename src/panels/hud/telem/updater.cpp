@@ -1,4 +1,4 @@
-#include "telem_internal.hpp"
+#include <MavOps/hud/internal.hpp>
 
 #include <QDebug>
 #include <QMetaObject>

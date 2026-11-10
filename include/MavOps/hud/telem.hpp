@@ -2,15 +2,11 @@
 
 #include <memory>
 #include <QString>
+#include <mavsdk.hpp>
 
 class QObject;
+using namespace mavsdk;
 
-namespace mavsdk {
-class System;
-class Telemetry;
-}
-
-// Telemetry snapshot data struct
 struct HudTelemetryData {
     double roll{0.0};
     double pitch{0.0};
@@ -29,17 +25,9 @@ struct HudTelemetryData {
     double turnRate{0.0};
 };
 
-// Main entry point: attaches MAVLink telemetry to the HUDPanel inside window
-bool attachHudTelemetry(QObject *window, std::shared_ptr<mavsdk::System> system);
-
-// Disconnects and stops telemetry subscriptions
+bool attachHudTelemetry(QObject *window, std::shared_ptr<System> system);
 void detachHudTelemetry();
-
-// Returns the latest telemetry data snapshot
 HudTelemetryData getHudTelemetryData();
 
-// Calculates and returns the current flight duration formatted as HH:mm:ss
 QString calculateFlightTime();
-
-// Sets target altitude on HUD
 void setHudTargetAltitude(double alt);

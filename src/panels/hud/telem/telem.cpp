@@ -1,4 +1,4 @@
-#include "telem_internal.hpp"
+#include <MavOps/hud/internal.hpp>
 
 #include <QCoreApplication>
 #include <QDebug>
@@ -9,9 +9,9 @@ TelemContext &get_telem_context()
     return s_ctx;
 }
 
-void request_native_rates(mavsdk::Telemetry &telem)
+void request_native_rates(Telemetry &telem)
 {
-    using Res = mavsdk::Telemetry::Result;
+    using Res = Telemetry::Result;
     telem.set_rate_attitude_euler_async(50.0, [](Res){});
     telem.set_rate_velocity_ned_async(20.0, [](Res){});
     telem.set_rate_position_async(20.0, [](Res){});
@@ -21,7 +21,7 @@ void request_native_rates(mavsdk::Telemetry &telem)
     telem.set_rate_gps_info_async(5.0, [](Res){});
 }
 
-bool attachHudTelemetry(QObject *window, std::shared_ptr<mavsdk::System> system)
+bool attachHudTelemetry(QObject *window, std::shared_ptr<System> system)
 {
     if (!window || !system) {
         qWarning() << "attachHudTelemetry: Invalid window or system pointer.";
@@ -37,7 +37,7 @@ bool attachHudTelemetry(QObject *window, std::shared_ptr<mavsdk::System> system)
     auto &ctx = get_telem_context();
     ctx.hudTarget = hud;
     ctx.system = system;
-    ctx.telemetry = std::make_unique<mavsdk::Telemetry>(system);
+    ctx.telemetry = std::make_unique<Telemetry>(system);
 
     sync_hud_all_properties();
 

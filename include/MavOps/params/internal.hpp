@@ -1,8 +1,6 @@
 #pragma once
 
 #include <MavOps/params/params.hpp>
-
-#include <mavsdk.hpp>
 #include <mavsdk/plugins/param/param.hpp>
 
 #include <algorithm>
@@ -21,8 +19,8 @@
 #include <QVariantMap>
 
 struct ParamContext {
-    std::shared_ptr<mavsdk::System> system{nullptr};
-    std::shared_ptr<mavsdk::Param> paramPlugin{nullptr};
+    std::shared_ptr<System> system{nullptr};
+    std::shared_ptr<Param> paramPlugin{nullptr};
     QPointer<QObject> target{nullptr};
     std::vector<ParamItem> params{};
     bool isLoading{false};

@@ -1,4 +1,3 @@
-// Offline map: builds the map from the tile packages and hands it to the map view.
 #pragma once
 
 #include <QString>
