@@ -9,6 +9,7 @@
 #include "MapQuickView.h"
 #include <MavOps/map/map_view.hpp>
 #include <MavOps/hud/telem.hpp>
+#include <MavOps/params/params.hpp>
 
 #include <iostream>
 #include <mavsdk.hpp>
@@ -64,9 +65,13 @@ int main(int argc, char *argv[])
     if (!attachHudTelemetry(engine.rootObjects().first(), system))
         qWarning() << "HUD view not found: telemetry will not update the HUD.";
 
+    if (!attachSubDisplayParams(engine.rootObjects().first(), system))
+        qWarning() << "SubDisplay param view not found: parameters will not update.";
+
     int ret = app.exec();
 
-    // Clean up telemetry plugin and release system reference before Mavsdk is destroyed
+    // Clean up telemetry and param plugins and release system reference before Mavsdk is destroyed
+    detachSubDisplayParams();
     detachHudTelemetry();
     system.reset();
 

@@ -17,13 +17,22 @@ Window {
     readonly property real margin: 16
     readonly property real gap: 16
 
-    readonly property real leftWidth: (width - 2 * margin - gap) * 0.68
-    readonly property real rightWidth: (width - 2 * margin - gap) - leftWidth
-    readonly property real topHeight: (height - 2 * margin - gap) * 0.62
-    readonly property real bottomHeight: (height - 2 * margin - gap) - topHeight
+    readonly property real availableWidth: width - 2 * margin - gap
+    readonly property real availableHeight: height - 2 * margin - gap
 
+    readonly property real leftWidth: availableWidth * 0.68
+    readonly property real rightWidth: availableWidth - leftWidth
     readonly property real rightX: margin + leftWidth + gap
-    readonly property real bottomY: margin + topHeight + gap
+
+    // Left column: Map (0.75) and Sub-Display (remainder)
+    readonly property real mapHeight: availableHeight * 0.75
+    readonly property real subDisplayY: margin + mapHeight + gap
+    readonly property real subDisplayHeight: availableHeight - mapHeight
+
+    // Right column: Camera + Channel Selector (0.62) and HUD (remainder)
+    readonly property real rightTopHeight: availableHeight * 0.62
+    readonly property real hudY: margin + rightTopHeight + gap
+    readonly property real hudHeight: availableHeight - rightTopHeight
 
     Shortcut {
         sequence: "Esc"
@@ -34,7 +43,7 @@ Window {
         x: window.margin
         y: window.margin
         width: window.leftWidth
-        height: window.topHeight
+        height: window.mapHeight
     }
 
     CameraPanel {
@@ -42,36 +51,28 @@ Window {
         x: window.rightX
         y: window.margin
         width: window.rightWidth
-        height: (window.topHeight - window.gap) * 0.65
+        height: (window.rightTopHeight - window.gap) * 0.65
     }
 
     ChannelSelectorPanel {
         x: window.rightX
         y: cameraPanel.y + cameraPanel.height + window.gap
         width: window.rightWidth
-        height: window.topHeight - cameraPanel.height - window.gap
-    }
-
-    CliBtn {
-        id: cliBtn
-        x: window.margin
-        y: window.bottomY
-        width: (window.width - 2 * window.margin - window.gap) * 0.28
-        height: window.bottomHeight
+        height: window.rightTopHeight - cameraPanel.height - window.gap
     }
 
     SubDisplayPanel {
-        x: cliBtn.x + cliBtn.width + window.gap
-        y: window.bottomY
-        width: window.leftWidth - cliBtn.width - window.gap
-        height: window.bottomHeight
+        x: window.margin
+        y: window.subDisplayY
+        width: window.leftWidth
+        height: window.subDisplayHeight
     }
 
     HUDPanel {
         id: hudPanel
         x: window.rightX
-        y: window.bottomY
+        y: window.hudY
         width: window.rightWidth
-        height: window.bottomHeight
+        height: window.hudHeight
     }
 }
