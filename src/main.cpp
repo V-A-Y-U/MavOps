@@ -12,6 +12,7 @@
 #include <MavOps/params/params.hpp>
 #include <MavOps/flog/flog.hpp>
 #include <Drishti/planner/parser.hpp>
+#include <MavOps/map/fence/fence.hpp>
 
 #include <iostream>
 #include <mavsdk.hpp>
@@ -68,6 +69,9 @@ int main(int argc, char *argv[])
 
     if (!attachOfflineMap(engine.rootObjects().first(), MAPS_DIR))
         qWarning() << "Map view not found: the map panel will stay empty.";
+
+    if (!drawGeofence(engine.rootObjects().first(), kml_waypoints))
+        qWarning() << "Map view not found: the geofence will not be drawn.";
 
     if (!attachHudTelemetry(engine.rootObjects().first(), system))
         qWarning() << "HUD view not found: telemetry will not update the HUD.";

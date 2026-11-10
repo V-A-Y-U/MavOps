@@ -59,11 +59,17 @@ qt_add_executable(mavops
 
     src/panels/map/map_view.cpp
     src/panels/map/fence/parser.cpp
+    src/panels/map/fence/fence.cpp
+    src/panels/map/util/map_util.cpp
+    src/panels/map/util/map_symbols.cpp
 
     include/MavOps/hud/telem.hpp
     include/MavOps/params/params.hpp
     include/MavOps/flog/flog.hpp
     include/MavOps/map/fence/parser.hpp
+    include/MavOps/map/fence/fence.hpp
+    include/MavOps/map/util/map_util.hpp
+    include/MavOps/map/util/map_symbols.hpp
 )
 
 target_include_directories(mavops PRIVATE src
@@ -131,6 +137,7 @@ if(WIN32)
             $<TARGET_FILE:ArcGISRuntime::Core>
             "${ESRI_WIN}/bin/runtimecore.dll"
             $<TARGET_FILE:MAVSDK::mavsdk>
+            $<TARGET_FILE:pugixml::shared>
             $<TARGET_FILE_DIR:${PROJECT_NAME}>
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
             "${ESRI_WIN}/shaders"
