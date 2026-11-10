@@ -1,21 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>Mission Area</name>
     <Placemark>
-      <name>Survey Polygon</name>
+      <name>Geofence</name>
       <Polygon>
-        <extrude>1</extrude>
-        <altitudeMode>relativeToGround</altitudeMode>
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>
-              77.594600,12.971600,25.0
-              77.597500,12.973400,30.0
-              77.599800,12.971800,30.0
-              77.598200,12.969500,25.0
-              77.595100,12.970100,25.0
-              77.594600,12.971600,25.0
+              88.41302379141882,22.56287770523892,0
+              88.41334122161066,22.562766844876762,0
+              88.41309740770674,22.56218911053176,0
+              88.41293931142087,22.562256541526693,0
+              88.41278864094005,22.562335401196265,0
+              88.41302379141882,22.56287770523892,0
             </coordinates>
           </LinearRing>
         </outerBoundaryIs>

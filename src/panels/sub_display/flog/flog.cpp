@@ -77,7 +77,7 @@ void initMavsdkLogging()
             .arg(line);
 
         appendFlogMessage(formatted);
-        return false; // keep default logging to stderr
+        return false;
     });
 }
 
@@ -118,7 +118,6 @@ bool attachSubDisplayFlog(QObject *window, std::shared_ptr<System> system)
     ctx.target = target;
     ctx.system = system;
 
-    // Send existing backlog of logs to QML
     QStringList initialLogs;
     {
         std::lock_guard<std::mutex> lock(ctx.mutex);
@@ -132,7 +131,6 @@ bool attachSubDisplayFlog(QObject *window, std::shared_ptr<System> system)
         QMetaObject::invokeMethod(target, "setLogLines", Q_ARG(QVariant, QVariant::fromValue(initialLogs)));
     }, Qt::QueuedConnection);
 
-    // Subscribe to autopilot STATUSTEXT
     if (system) {
         ctx.telemetry = std::make_unique<Telemetry>(system);
         ctx.telemetry->subscribe_status_text([](Telemetry::StatusText status_text) {
