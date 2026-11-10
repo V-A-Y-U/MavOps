@@ -14,6 +14,7 @@
 #include <QDebug>
 #include <QMetaObject>
 #include <QPointer>
+#include <QTimer>
 #include <QVariant>
 #include <QVariantList>
 #include <QVariantMap>
@@ -26,6 +27,7 @@ struct ParamContext {
     bool isLoading{false};
     bool hasRealParams{false};
     QString statusText{QStringLiteral("Ready")};
+    QTimer *syncTimer{nullptr};
 };
 
 ParamContext &get_param_context();

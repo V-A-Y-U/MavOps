@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Mission Area</name>
+    <Placemark>
+      <name>Survey Polygon</name>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              77.594600,12.971600,25.0
+              77.597500,12.973400,30.0
+              77.599800,12.971800,30.0
+              77.598200,12.969500,25.0
+              77.595100,12.970100,25.0
+              77.594600,12.971600,25.0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

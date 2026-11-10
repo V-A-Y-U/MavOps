@@ -24,6 +24,39 @@ Item {
         radius: 0
         clip: true
 
+        // Left border of the table
+        Rectangle {
+            id: tableLeftBorder
+            anchors.left: parent.left
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            width: 1
+            color: "#2E2E2E"
+            z: 10
+        }
+
+        // Bottom border of the table
+        Rectangle {
+            id: tableBottomBorder
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 1
+            color: "#2E2E2E"
+            z: 10
+        }
+
+        // Outer border frame overlay
+        Rectangle {
+            id: tableOuterFrame
+            anchors.fill: parent
+            color: "transparent"
+            border.width: 1
+            border.color: "#2E2E2E"
+            radius: 0
+            z: 10
+        }
+
         // Table Header (3 sets of bordered columns: NAME, TYPE, VALUE | NAME, TYPE, VALUE | NAME, TYPE, VALUE)
         Rectangle {
             id: tableHeader
@@ -41,6 +74,15 @@ Item {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 height: 1
+                color: "#2E2E2E"
+            }
+
+            // Left border line for header
+            Rectangle {
+                anchors.left: parent.left
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                width: 1
                 color: "#2E2E2E"
             }
 
@@ -356,6 +398,16 @@ Item {
                     anchors.bottom: parent.bottom
                     height: 1
                     color: "#2E2E2E"
+                }
+
+                // Left border for column set 0
+                Rectangle {
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: 1
+                    color: "#2E2E2E"
+                    visible: cellRect.colIndex === 0
                 }
 
                 // Vertical divider between column sets

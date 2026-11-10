@@ -30,6 +30,7 @@ list(APPEND CMAKE_MODULE_PATH "${ARCGIS_SDK_DIR}/sdk/ideintegration/ArcGISRuntim
 find_package(ArcGISRuntime 300.1 REQUIRED COMPONENTS Cpp)
 find_package(MAVSDK REQUIRED)
 find_package(Threads REQUIRED)
+find_package(pugixml REQUIRED)
 
 if(WIN32)
     set(ESRI_WIN "${ARCGIS_SDK_DIR}/sdk/windows/x64")
@@ -43,24 +44,35 @@ endif()
 
 qt_add_executable(mavops
     src/main.cpp
-    src/panels/map/map_view.cpp
+
     src/panels/hud/telem/telem.cpp
     src/panels/hud/telem/attitude.cpp
     src/panels/hud/telem/motion.cpp
     src/panels/hud/telem/status.cpp
     src/panels/hud/telem/updater.cpp
+
     src/panels/sub_display/params/params.cpp
     src/panels/sub_display/params/sync.cpp
     src/panels/sub_display/params/updater.cpp
     src/panels/sub_display/params/sample.cpp
+    src/panels/sub_display/flog/flog.cpp
+
+    src/panels/map/map_view.cpp
+    src/panels/map/fence/parser.cpp
+
     include/MavOps/hud/telem.hpp
     include/MavOps/params/params.hpp
+    include/MavOps/flog/flog.hpp
+    include/MavOps/map/fence/parser.hpp
 )
 
 target_include_directories(mavops PRIVATE src
     ${CMAKE_SOURCE_DIR}/include
 )
-target_compile_definitions(mavops PRIVATE MAPS_DIR="${CMAKE_SOURCE_DIR}/maps")
+target_compile_definitions(mavops PRIVATE
+    MAPS_DIR="${CMAKE_SOURCE_DIR}/maps"
+    KML_PATH="${CMAKE_SOURCE_DIR}/assets/kml/mission.kml"
+)
 
 set_target_properties(mavops PROPERTIES
     BUILD_RPATH "${ARCGIS_SDK_DIR}/sdk/linux/x64/lib;$ENV{HOME}/.local/lib"
@@ -73,23 +85,29 @@ qt_add_qml_module(mavops
         QML_FILES
         src/Dashboard.qml
         src/panels/map/MapPanel.qml
-        src/panels/cli/CliBtn.qml
+
         src/panels/hud/HUDPanel.qml
         src/panels/hud/HorizonDisplay.qml
         src/panels/hud/RollPitchOverlay.qml
         src/panels/hud/HeadingTape.qml
         src/panels/hud/SpeedAltitudeTapes.qml
         src/panels/hud/StatusOverlay.qml
+
         src/panels/camera/CameraPanel.qml
         src/panels/channel_selector/ChannelSelectorPanel.qml
+
         src/panels/sub_display/SubDisplayPanel.qml
         src/panels/sub_display/ParamListView.qml
+        src/panels/sub_display/TelemGraphView.qml
+        src/panels/sub_display/FlightLogView.qml
+
         src/panels/common/Group.qml
         src/panels/common/Panel.qml
         src/panels/common/Softkey.qml
     RESOURCES
         assets/fonts/OpenSans-SemiBold.ttf
-        assets/params/curated_params.csv
+        assets/params/curated.csv
+        assets/fence/mission.kml
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE
@@ -104,6 +122,7 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     MAVSDK::mavsdk
     Threads::Threads
     ArcGISRuntime::Cpp
+    pugixml::pugixml
 )
 
 if(WIN32)

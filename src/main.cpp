@@ -10,17 +10,21 @@
 #include <MavOps/map/map_view.hpp>
 #include <MavOps/hud/telem.hpp>
 #include <MavOps/params/params.hpp>
+#include <MavOps/flog/flog.hpp>
+#include <Drishti/planner/parser.hpp>
 
 #include <iostream>
 #include <mavsdk.hpp>
 
 #define CONNECTION_URL "udpin://0.0.0.0:14540"
+#define FENCE_PATH "assets/fence/mission.kml"
 
 using namespace Esri::ArcGISRuntime;
 using namespace mavsdk;
 
 int main(int argc, char *argv[])
 {
+    initMavsdkLogging();
     QGuiApplication app(argc, argv);
     const char *connection_url = (argc > 1) ? argv[1] : CONNECTION_URL;
 
@@ -41,8 +45,7 @@ int main(int argc, char *argv[])
     Mavsdk mavsdk{Mavsdk::Configuration{ComponentType::GroundStation}};
     ConnectionResult conn_result = mavsdk.add_any_connection(connection_url);
     if (conn_result != ConnectionResult::Success) {
-        std::cerr << "Failed to connect to " << connection_url << ": "
-                  << conn_result << "\n";
+        std::cerr << "Failed to connect to " << connection_url << ": " << conn_result << "\n";
         return 1;
     }
 
@@ -59,6 +62,10 @@ int main(int argc, char *argv[])
     engine.loadFromModule("frontend", "Dashboard");
     if (engine.rootObjects().isEmpty()) return -1;
 
+    std::vector<Waypt> kml_waypoints = parse_kml(FENCE_PATH, Shapes::Polygon);
+    if (kml_waypoints.empty()) kml_waypoints = parse_kml(FENCE_PATH, Shapes::LineString);
+    std::cout << "Loaded " << kml_waypoints.size() << " waypoints from " << FENCE_PATH << "\n";
+
     if (!attachOfflineMap(engine.rootObjects().first(), MAPS_DIR))
         qWarning() << "Map view not found: the map panel will stay empty.";
 
@@ -68,9 +75,12 @@ int main(int argc, char *argv[])
     if (!attachSubDisplayParams(engine.rootObjects().first(), system))
         qWarning() << "SubDisplay param view not found: parameters will not update.";
 
+    if (!attachSubDisplayFlog(engine.rootObjects().first(), system))
+        qWarning() << "SubDisplay flog view not found: stream logs will not update.";
+
     int ret = app.exec();
 
-    // Clean up telemetry and param plugins and release system reference before Mavsdk is destroyed
+    detachSubDisplayFlog();
     detachSubDisplayParams();
     detachHudTelemetry();
     system.reset();

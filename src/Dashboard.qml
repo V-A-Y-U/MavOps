@@ -66,6 +66,15 @@ Window {
         y: window.subDisplayY
         width: window.leftWidth
         height: window.subDisplayHeight
+
+        altitude: hudPanel.altitude
+        groundspeed: hudPanel.groundspeed
+        airspeed: hudPanel.airspeed
+        batteryVoltage: hudPanel.batteryVoltage
+        batteryPercent: hudPanel.batteryPercent
+        pitch: hudPanel.pitch
+        roll: hudPanel.roll
+        heading: hudPanel.heading
     }
 
     HUDPanel {

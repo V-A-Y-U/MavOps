@@ -10,6 +10,16 @@ Panel {
     property string currentTab: "TELEM"
     signal tabSelected(string tab)
 
+    // Telemetry bindings for real-time graphs
+    property real altitude: 0.0
+    property real groundspeed: 0.0
+    property real airspeed: 0.0
+    property real batteryVoltage: 0.0
+    property int batteryPercent: 0
+    property real pitch: 0.0
+    property real roll: 0.0
+    property real heading: 0.0
+
     label: ""
 
     readonly property var tabs: ["TELEM", "PARAM", "FLOG", "WAYPT"]
@@ -31,31 +41,25 @@ Panel {
             visible: root.currentTab === "PARAM"
         }
 
-        Item {
+        // 2. TELEM Tab: Telemetry Overview & Real-Time Graphs
+        TelemGraphView {
             anchors.fill: parent
             visible: root.currentTab === "TELEM"
-
-            Text {
-                anchors.centerIn: parent
-                text: "Telemetry Overview"
-                color: "#8A9099"
-                font.pixelSize: 13
-            }
+            altitude: root.altitude
+            groundspeed: root.groundspeed
+            batteryVoltage: root.batteryVoltage
+            batteryPercent: root.batteryPercent
+            pitch: root.pitch
+            roll: root.roll
+            heading: root.heading
         }
 
-        Item {
+        // 3. FLOG Tab: Flight Log / MAVLink Stream Logs
+        FlightLogView {
             anchors.fill: parent
             visible: root.currentTab === "FLOG"
-
-            Text {
-                anchors.centerIn: parent
-                text: "Flight Log — No logs loaded"
-                color: "#8A9099"
-                font.pixelSize: 13
-            }
         }
 
-        // 4. WAYPT Tab: Waypoints / Mission Plan
         Item {
             anchors.fill: parent
             visible: root.currentTab === "WAYPT"
@@ -69,7 +73,6 @@ Panel {
         }
     }
 
-    // Right-hand navigation button column spans complete height
     Column {
         id: buttonColumn
         anchors.right: parent.right
