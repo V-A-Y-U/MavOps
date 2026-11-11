@@ -1,5 +1,5 @@
 // Map utils: finds the map view, converts KML waypoints to map points, and returns a named drawing layer.
-#include <MavOps/map/util/map_util.hpp>
+#include <MavOps/map/util/utility.hpp>
 #include <MavOps/map/fence/parser.hpp>
 
 #include "GraphicsOverlay.h"

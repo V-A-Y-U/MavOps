@@ -60,16 +60,16 @@ qt_add_executable(mavops
     src/panels/map/map_view.cpp
     src/panels/map/fence/parser.cpp
     src/panels/map/fence/fence.cpp
-    src/panels/map/util/map_util.cpp
-    src/panels/map/util/map_symbols.cpp
+    src/panels/map/util/utility.cpp
+    src/panels/map/util/symbols.cpp
 
     include/MavOps/hud/telem.hpp
     include/MavOps/params/params.hpp
     include/MavOps/flog/flog.hpp
     include/MavOps/map/fence/parser.hpp
     include/MavOps/map/fence/fence.hpp
-    include/MavOps/map/util/map_util.hpp
-    include/MavOps/map/util/map_symbols.hpp
+    include/MavOps/map/util/utility.hpp
+    include/MavOps/map/util/symbols.hpp
 )
 
 target_include_directories(mavops PRIVATE src

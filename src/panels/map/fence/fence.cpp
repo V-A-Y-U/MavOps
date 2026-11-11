@@ -1,8 +1,8 @@
-// Geofence: replaces any old fence with an orange outline plus numbered fence points, then zooms the map to it.
+// Geofence: replaces any old fence with a red-and-orange striped barrier tape outline plus unnumbered fence points, then zooms the map to it.
 #include <MavOps/map/fence/fence.hpp>
 #include <MavOps/map/fence/parser.hpp>
-#include <MavOps/map/util/map_symbols.hpp>
-#include <MavOps/map/util/map_util.hpp>
+#include <MavOps/map/util/symbols.hpp>
+#include <MavOps/map/util/utility.hpp>
 
 #include "Error.h"
 #include "Geometry.h"
@@ -71,7 +71,7 @@ bool drawGeofence(QObject *window, const std::vector<Waypt> &fencePoints)
     overlay->graphics()->append(new Graphic(outline.toGeometry(), fenceOutlineSymbol(overlay), overlay));
 
     for (size_t i = 0; i < corners; ++i) {
-        Symbol *point = fencePointSymbol(int(i) + 1, overlay);
+        Symbol *point = fencePointSymbol(overlay);
         overlay->graphics()->append(new Graphic(toMapPoint(fencePoints[i]), point, overlay));
     }
 

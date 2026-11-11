@@ -18,7 +18,7 @@
 #include <mavsdk.hpp>
 
 #define CONNECTION_URL "udpin://0.0.0.0:14540"
-#define FENCE_PATH "assets/fence/mission.kml"
+#define FENCE_PATH "assets/fence/mission2.kml"
 
 using namespace Esri::ArcGISRuntime;
 using namespace mavsdk;
