@@ -2,13 +2,19 @@
 
 #include "DashGeometricEffect.h"
 #include "MultilayerPolygonSymbol.h"
+#include "PictureMarkerSymbol.h"
 #include "SimpleLineSymbol.h"
 #include "SimpleMarkerSymbol.h"
 #include "SolidStrokeSymbolLayer.h"
 #include "SymbolTypes.h"
+#include "TextSymbol.h"
 
 #include <QColor>
+#include <QImage>
 #include <QList>
+#include <QPainter>
+#include <QPainterPath>
+#include <QString>
 
 using namespace Esri::ArcGISRuntime;
 
@@ -44,4 +50,75 @@ Symbol *fencePointSymbol(int number, QObject *parent)
 {
     Q_UNUSED(number);
     return fencePointSymbol(parent);
+}
+
+const QColor kSurvivorGreen("#2BFF8A");
+const float kWaypointSize = 22.0f;
+const float kSurvivorSize = 20.0f;
+const float kDroneWidth = 26.0f;
+const float kDroneHeight = 30.0f;
+
+Symbol *waypointSymbol(QObject *parent)
+{
+    auto *circle = new SimpleMarkerSymbol(SimpleMarkerSymbolStyle::Circle, kBarrierRed, kWaypointSize, parent);
+    circle->setOutline(new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, Qt::white, 1.5, circle));
+    return circle;
+}
+
+Symbol *waypointLabelSymbol(const QString &text, QObject *parent)
+{
+    auto *label = new TextSymbol(text, Qt::white, 10, HorizontalAlignment::Center, VerticalAlignment::Middle, parent);
+    label->setFontWeight(FontWeight::Bold);
+    return label;
+}
+
+Symbol *flightPathSymbol(QObject *parent)
+{
+    return new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, kBarrierRed, 2, parent);
+}
+
+Symbol *survivorSymbol(QObject *parent)
+{
+    auto *triangle = new SimpleMarkerSymbol(SimpleMarkerSymbolStyle::Triangle, kSurvivorGreen, kSurvivorSize, parent);
+    triangle->setOutline(new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, Qt::white, 1.5, triangle));
+    triangle->setAngle(180);
+    return triangle;
+}
+
+Symbol *survivorLabelSymbol(const QString &text, QObject *parent)
+{
+    auto *label = new TextSymbol(text, Qt::white, 11, HorizontalAlignment::Center, VerticalAlignment::Bottom, parent);
+    label->setFontWeight(FontWeight::Bold);
+    label->setHaloColor(Qt::black);
+    label->setHaloWidth(2);
+    label->setOffsetY(kSurvivorSize / 2 + 4);
+    return label;
+}
+
+Symbol *droneSymbol(QObject *parent)
+{
+    const int scale = 2;
+    QImage image(int(kDroneWidth) * scale, int(kDroneHeight) * scale, QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+
+    QPainter painter(&image);
+    painter.setRenderHint(QPainter::Antialiasing);
+    painter.scale(scale, scale);
+
+    QPainterPath arrow;
+    arrow.moveTo(kDroneWidth / 2, 2);
+    arrow.lineTo(kDroneWidth - 2, kDroneHeight - 2);
+    arrow.lineTo(kDroneWidth / 2, kDroneHeight - 9);
+    arrow.lineTo(2, kDroneHeight - 2);
+    arrow.closeSubpath();
+
+    painter.setPen(QPen(Qt::white, 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    painter.setBrush(kBarrierRed);
+    painter.drawPath(arrow);
+    painter.end();
+
+    auto *symbol = new PictureMarkerSymbol(image, parent);
+    symbol->setWidth(kDroneWidth);
+    symbol->setHeight(kDroneHeight);
+    return symbol;
 }

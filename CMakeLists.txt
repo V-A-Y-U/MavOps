@@ -62,6 +62,10 @@ qt_add_executable(mavops
     src/panels/map/fence/fence.cpp
     src/panels/map/util/utility.cpp
     src/panels/map/util/symbols.cpp
+    src/panels/map/geotag/layers.cpp
+    src/panels/map/geotag/waypoint.cpp
+    src/panels/map/geotag/survivor.cpp
+    src/panels/map/geotag/drone.cpp
 
     include/MavOps/hud/telem.hpp
     include/MavOps/params/params.hpp
@@ -70,6 +74,8 @@ qt_add_executable(mavops
     include/MavOps/map/fence/fence.hpp
     include/MavOps/map/util/utility.hpp
     include/MavOps/map/util/symbols.hpp
+    include/MavOps/map/geotag/geotag.hpp
+    include/MavOps/map/geotag/internal.hpp
 )
 
 target_include_directories(mavops PRIVATE src
