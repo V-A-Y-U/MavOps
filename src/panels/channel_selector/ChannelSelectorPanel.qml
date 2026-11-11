@@ -1,4 +1,4 @@
-// Drone Fleet Channel Selector Panel: 3x5 grid of cockpit buttons and status annunciators.
+// Drone Fleet Channel Selector Panel: 3x5 grid with weather display, annunciators and fleet selection.
 import QtQuick
 
 pragma ComponentBehavior: Bound
@@ -19,6 +19,13 @@ Panel {
     property bool isRtl: false
     signal armClicked(bool armed)
     signal rtlClicked(bool rtl)
+
+    // Weather telemetry properties
+    property string weatherWind: "080° / 12 KT"
+    property string weatherTemp: "24°C"
+    property string weatherBaro: "1013 hPa"
+    property string weatherVis: "10 KM"
+    property string weatherCondition: "CLEAR"
 
     function selectDrone(droneIndex, droneName) {
         root.selectedDroneIndex = droneIndex
@@ -43,30 +50,58 @@ Panel {
         readonly property real cellHeight: (height - 2 * spacing) / 3
 
         // =====================================================================
-        // Row 0: 5 unlabelled buttons
+        // Row 0: Weather Information Display with white 1px border
         // =====================================================================
-        Row {
+        Rectangle {
+            id: weatherRow
             width: gridLayout.width
             height: gridLayout.cellHeight
-            spacing: gridLayout.spacing
+            radius: 0
+            color: "#000000"
+            border.width: 1
+            border.color: "#FFFFFF"
+            clip: true
 
-            Repeater {
-                model: 5
+            Row {
+                anchors.fill: parent
+                spacing: gridLayout.spacing
 
-                Rectangle {
-                    required property int index
-                    width: gridLayout.cellWidth
-                    height: gridLayout.cellHeight
-                    radius: 0
-                    color: r0Mouse.containsMouse ? "#484D53" : "#383C41"
-                    border.width: 1
-                    border.color: r0Mouse.containsMouse ? "#5A6066" : "#26292D"
+                Repeater {
+                    model: [
+                        { label: "WIND", value: root.weatherWind },
+                        { label: "TEMP", value: root.weatherTemp },
+                        { label: "QNH",  value: root.weatherBaro },
+                        { label: "VIS",  value: root.weatherVis },
+                        { label: "WX",   value: root.weatherCondition }
+                    ]
 
-                    MouseArea {
-                        id: r0Mouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
+                    Item {
+                        required property var modelData
+                        required property int index
+
+                        width: gridLayout.cellWidth
+                        height: weatherRow.height
+
+                        Column {
+                            anchors.centerIn: parent
+                            spacing: 2
+
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.label
+                                font.pixelSize: 11
+                                font.bold: true
+                                color: "#8A9099"
+                            }
+
+                            Text {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: modelData.value
+                                font.pixelSize: 11
+                                font.bold: true
+                                color: "#FFFFFF"
+                            }
+                        }
                     }
                 }
             }
