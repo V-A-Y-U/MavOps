@@ -1,4 +1,3 @@
-// Heading Tape component: renders the top compass ribbon, digital heading value, and turn rate / crosstrack bar.
 import QtQuick
 
 Canvas {
@@ -29,7 +28,6 @@ Canvas {
         var cx = w / 2;
         var tapeH = headingCanvas.tapeHeight;
 
-        // Background ribbon
         ctx.save();
         ctx.fillStyle = headingCanvas.tapeBgColor;
         ctx.fillRect(0, 0, w, tapeH);
@@ -40,7 +38,6 @@ Canvas {
         ctx.lineTo(w, tapeH);
         ctx.stroke();
 
-        // Clip compass markings inside tape bounds
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, 0, w, tapeH);
@@ -89,7 +86,6 @@ Canvas {
         }
         ctx.restore();
 
-        // Heading numerical readout at top center with solid background box
         var hdgText = Math.round(curHdg).toString();
         while (hdgText.length < 3) hdgText = "0" + hdgText;
 
@@ -99,7 +95,6 @@ Canvas {
         var boxY = 2;
         var boxR = 3;
 
-        // Solid background to occlude moving compass tape markings underneath
         ctx.fillStyle = "#000000";
         ctx.strokeStyle = headingCanvas.whiteAccent;
         ctx.lineWidth = 1.5;
@@ -123,7 +118,6 @@ Canvas {
         ctx.textBaseline = "middle";
         ctx.fillText(hdgText, cx, boxY + boxH / 2 + 2);
 
-        // Red caret pointing down below heading tape
         ctx.fillStyle = headingCanvas.redAccent;
         ctx.beginPath();
         ctx.moveTo(cx - 5, tapeH);

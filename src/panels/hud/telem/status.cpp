@@ -44,7 +44,7 @@ QString gps_status_to_string(const Telemetry::GpsInfo &gps)
     }
 }
 
-} // anonymous namespace
+}
 
 QString calculate_flight_time()
 {
@@ -92,7 +92,6 @@ void on_flight_timer_tick()
 
 void init_status_subscriptions(Telemetry &telem)
 {
-    // 1. Battery status
     telem.subscribe_battery([](Telemetry::Battery bat) {
         auto &ctx = get_telem_context();
         double voltage = std::isnan(bat.voltage_v) ? 0.0 : static_cast<double>(bat.voltage_v);
@@ -117,7 +116,6 @@ void init_status_subscriptions(Telemetry &telem)
         }
     });
 
-    // 2. Flight Mode
     telem.subscribe_flight_mode([](Telemetry::FlightMode mode) {
         auto &ctx = get_telem_context();
         QString modeStr = flight_mode_to_string(mode);
@@ -127,7 +125,6 @@ void init_status_subscriptions(Telemetry &telem)
         }
     });
 
-    // 3. Armed State
     telem.subscribe_armed([](bool armed) {
         auto &ctx = get_telem_context();
         if (ctx.data.armed != armed) {
@@ -141,13 +138,11 @@ void init_status_subscriptions(Telemetry &telem)
         }
     });
 
-    // 4. In-Air State
     telem.subscribe_in_air([](bool in_air) {
         if (in_air)
             start_flight_timer();
     });
 
-    // 5. GPS Info
     telem.subscribe_gps_info([](Telemetry::GpsInfo gps) {
         auto &ctx = get_telem_context();
         QString gpsStr = gps_status_to_string(gps);

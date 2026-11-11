@@ -21,7 +21,6 @@ Item {
         logListView.positionViewAtEnd();
     }
 
-    // Outer table container
     Rectangle {
         id: logContainer
         anchors.fill: parent
@@ -31,7 +30,6 @@ Item {
         radius: 0
         clip: true
 
-        // Explicit Left border (z: 10)
         Rectangle {
             id: tableLeftBorder
             anchors.left: parent.left
@@ -42,7 +40,6 @@ Item {
             z: 10
         }
 
-        // Explicit Bottom border (z: 10)
         Rectangle {
             id: tableBottomBorder
             anchors.left: parent.left
@@ -53,7 +50,6 @@ Item {
             z: 10
         }
 
-        // Outer border frame overlay (z: 10)
         Rectangle {
             id: tableOuterFrame
             anchors.fill: parent
@@ -64,7 +60,6 @@ Item {
             z: 10
         }
 
-        // Header Bar (Gray #161616, height: 22, matching Param table header)
         Rectangle {
             id: headerBar
             anchors.top: parent.top
@@ -105,7 +100,6 @@ Item {
                 }
             }
 
-            // Line count readout
             Text {
                 anchors.right: parent.right
                 anchors.rightMargin: 8
@@ -117,12 +111,10 @@ Item {
             }
         }
 
-        // List Model
         ListModel {
             id: logModel
         }
 
-        // Log Console View with automatic scroll by default
         ListView {
             id: logListView
             anchors.top: headerBar.bottom
@@ -173,16 +165,15 @@ Item {
                     wrapMode: Text.NoWrap
                     elide: Text.ElideNone
 
-                    // Display everything in white, only error in red and warn in yellow
                     color: {
                         var t = model.logText;
                         if (t.indexOf("|Err  ]") !== -1 || t.indexOf("|Error]") !== -1 || t.indexOf("|ERR") !== -1) {
-                            return "#FF5252"; // Red
+                            return "#FF5252";
                         }
                         if (t.indexOf("|Warn ]") !== -1 || t.indexOf("|WARN") !== -1) {
-                            return "#FFEB3B"; // Yellow
+                            return "#FFEB3B";
                         }
-                        return "#FFFFFF"; // Everything else in white
+                        return "#FFFFFF";
                     }
                 }
 
@@ -193,7 +184,6 @@ Item {
                 }
             }
 
-            // Empty state placeholder
             Text {
                 anchors.centerIn: parent
                 text: "Waiting for MAVLink stream logs..."

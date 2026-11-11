@@ -1,4 +1,3 @@
-// FC Parameter Grid view for SubDisplayPanel: displays 3 sets of bordered columns of (name, type, value).
 import QtQuick
 import QtQuick.Controls.Basic
 
@@ -14,7 +13,6 @@ Item {
     readonly property real nameRatio: 0.48
     readonly property real typeRatio: 0.20
 
-    // Bounded table container with outer border
     Rectangle {
         id: tableContainer
         anchors.fill: parent
@@ -24,7 +22,6 @@ Item {
         radius: 0
         clip: true
 
-        // Left border of the table
         Rectangle {
             id: tableLeftBorder
             anchors.left: parent.left
@@ -35,7 +32,6 @@ Item {
             z: 10
         }
 
-        // Bottom border of the table
         Rectangle {
             id: tableBottomBorder
             anchors.left: parent.left
@@ -46,7 +42,6 @@ Item {
             z: 10
         }
 
-        // Outer border frame overlay
         Rectangle {
             id: tableOuterFrame
             anchors.fill: parent
@@ -57,7 +52,6 @@ Item {
             z: 10
         }
 
-        // Table Header (3 sets of bordered columns: NAME, TYPE, VALUE | NAME, TYPE, VALUE | NAME, TYPE, VALUE)
         Rectangle {
             id: tableHeader
             anchors.top: parent.top
@@ -68,7 +62,6 @@ Item {
             border.width: 0
             radius: 0
 
-            // Bottom border line for header
             Rectangle {
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
@@ -77,7 +70,6 @@ Item {
                 color: "#2E2E2E"
             }
 
-            // Left border line for header
             Rectangle {
                 anchors.left: parent.left
                 anchors.top: parent.top
@@ -89,7 +81,6 @@ Item {
             Row {
                 anchors.fill: parent
 
-                // Set 1 Header (Left)
                 Item {
                     id: hSet1
                     width: root.colSetWidth
@@ -148,7 +139,6 @@ Item {
                         }
                     }
 
-                    // Vertical divider between Set 1 and Set 2
                     Rectangle {
                         anchors.right: parent.right
                         anchors.top: parent.top
@@ -158,7 +148,6 @@ Item {
                     }
                 }
 
-                // Set 2 Header (Center)
                 Item {
                     id: hSet2
                     width: root.colSetWidth
@@ -217,7 +206,6 @@ Item {
                         }
                     }
 
-                    // Vertical divider between Set 2 and Set 3
                     Rectangle {
                         anchors.right: parent.right
                         anchors.top: parent.top
@@ -227,7 +215,6 @@ Item {
                     }
                 }
 
-                // Set 3 Header (Right)
                 Item {
                     id: hSet3
                     width: parent.width - 2 * root.colSetWidth
@@ -289,7 +276,6 @@ Item {
             }
         }
 
-        // Parameter Grid (3 items per row with borders around each cell)
         GridView {
             id: gridView
             anchors.top: tableHeader.bottom
@@ -328,7 +314,6 @@ Item {
 
                 color: cellMouse.containsMouse ? "#141414" : "#000000"
 
-                // 1. NAME Cell
                 Item {
                     id: nameCell
                     x: 0
@@ -349,7 +334,6 @@ Item {
                     }
                 }
 
-                // 2. TYPE Cell
                 Item {
                     id: typeCell
                     x: cellRect.nameColW
@@ -369,7 +353,6 @@ Item {
                     }
                 }
 
-                // 3. VALUE Cell
                 Item {
                     id: valueCell
                     x: cellRect.nameColW + cellRect.typeColW
@@ -391,7 +374,6 @@ Item {
                     }
                 }
 
-                // Bottom horizontal border of cell
                 Rectangle {
                     anchors.left: parent.left
                     anchors.right: parent.right
@@ -400,7 +382,6 @@ Item {
                     color: "#2E2E2E"
                 }
 
-                // Left border for column set 0
                 Rectangle {
                     anchors.left: parent.left
                     anchors.top: parent.top
@@ -410,7 +391,6 @@ Item {
                     visible: cellRect.colIndex === 0
                 }
 
-                // Vertical divider between column sets
                 Rectangle {
                     anchors.right: parent.right
                     anchors.top: parent.top
@@ -427,7 +407,6 @@ Item {
                 }
             }
 
-            // Empty / loading placeholders
             Text {
                 anchors.centerIn: parent
                 text: "Loading parameters from Flight Controller..."

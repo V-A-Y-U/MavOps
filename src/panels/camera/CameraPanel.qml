@@ -1,4 +1,3 @@
-// Camera panel: displays the live RTSP stream from the coded URL.
 import QtQuick
 import QtMultimedia
 

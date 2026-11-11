@@ -37,13 +37,12 @@ bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system)
         fetch_fc_params_async();
     }
 
-    // Set up recurring sync timer to fetch parameters every 10 seconds
     if (!ctx.syncTimer) {
         ctx.syncTimer = new QTimer(target);
         QObject::connect(ctx.syncTimer, &QTimer::timeout, target, []() {
             refreshFcParams();
         });
-        ctx.syncTimer->start(10000); // 10 seconds
+        ctx.syncTimer->start(10000);
     }
 
     QObject::connect(target, &QObject::destroyed, []() {

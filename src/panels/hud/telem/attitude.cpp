@@ -5,7 +5,6 @@
 
 void init_attitude_subscriptions(Telemetry &telem)
 {
-    // 1. Attitude Euler (Roll, Pitch, Yaw) at native frequency
     telem.subscribe_attitude_euler([](Telemetry::EulerAngle euler) {
         if (std::isnan(euler.roll_deg) || std::isnan(euler.pitch_deg))
             return;
@@ -33,7 +32,6 @@ void init_attitude_subscriptions(Telemetry &telem)
         }
     });
 
-    // 2. Heading from compass / GPS
     telem.subscribe_heading([](Telemetry::Heading heading) {
         if (std::isnan(heading.heading_deg))
             return;
@@ -47,7 +45,6 @@ void init_attitude_subscriptions(Telemetry &telem)
         }
     });
 
-    // 3. Angular velocity: turn rate / yaw rate (deg/s)
     telem.subscribe_attitude_angular_velocity_body([](Telemetry::AngularVelocityBody rates) {
         if (std::isnan(rates.yaw_rad_s))
             return;

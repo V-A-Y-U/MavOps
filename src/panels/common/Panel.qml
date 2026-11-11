@@ -1,4 +1,3 @@
-// Shared: bordered box with a centred label.
 import QtQuick
 
 Rectangle {

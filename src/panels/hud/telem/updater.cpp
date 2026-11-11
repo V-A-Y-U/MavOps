@@ -15,7 +15,6 @@ QObject *find_hud_panel(QObject *root)
     if (target)
         return target;
 
-    // Search children for an item exposing roll and pitch properties
     const auto children = root->findChildren<QObject *>();
     for (auto *child : children) {
         if (child->property("roll").isValid() && child->property("pitch").isValid()) {
@@ -36,7 +35,6 @@ void update_hud_property(const char *name, const QVariant &value)
     if (!target)
         return;
 
-    // Post update directly to Qt GUI thread at native frequency
     QMetaObject::invokeMethod(target, [target, name, value]() {
         target->setProperty(name, value);
     }, Qt::QueuedConnection);

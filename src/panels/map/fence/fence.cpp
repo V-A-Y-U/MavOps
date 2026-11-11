@@ -1,4 +1,3 @@
-// Geofence: replaces any old fence with a red-and-orange striped barrier tape outline plus unnumbered fence points, then zooms the map to it.
 #include <MavOps/map/fence/fence.hpp>
 #include <MavOps/map/fence/parser.hpp>
 #include <MavOps/map/util/symbols.hpp>

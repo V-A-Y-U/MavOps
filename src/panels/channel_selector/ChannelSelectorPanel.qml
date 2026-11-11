@@ -1,4 +1,3 @@
-// Drone Fleet Channel Selector Panel: 3x5 grid with weather display, annunciators and fleet selection.
 import QtQuick
 
 pragma ComponentBehavior: Bound
@@ -20,7 +19,6 @@ Panel {
     signal armClicked(bool armed)
     signal rtlClicked(bool rtl)
 
-    // Weather telemetry properties
     property string weatherWind: "080° / 12 KT"
     property string weatherTemp: "24°C"
     property string weatherBaro: "1013 hPa"
@@ -40,7 +38,6 @@ Panel {
         { id: 5, name: "Garud" }
     ]
 
-    // 3 x 5 Grid layout filling the channel selector panel
     Column {
         id: gridLayout
         anchors.fill: parent
@@ -49,9 +46,6 @@ Panel {
         readonly property real cellWidth: (width - 4 * spacing) / 5
         readonly property real cellHeight: (height - 2 * spacing) / 3
 
-        // =====================================================================
-        // Row 0: Weather Information Display with white 1px border
-        // =====================================================================
         Rectangle {
             id: weatherRow
             width: gridLayout.width
@@ -107,15 +101,11 @@ Panel {
             }
         }
 
-        // =====================================================================
-        // Row 1: BAT (red), GPS (green), COM (yellow), ARM, RTL
-        // =====================================================================
         Row {
             width: gridLayout.width
             height: gridLayout.cellHeight
             spacing: gridLayout.spacing
 
-            // Col 0: BAT (Red)
             Rectangle {
                 id: batBtn
                 width: gridLayout.cellWidth
@@ -141,7 +131,6 @@ Panel {
                 }
             }
 
-            // Col 1: GPS (Green)
             Rectangle {
                 id: gpsBtn
                 width: gridLayout.cellWidth
@@ -167,7 +156,6 @@ Panel {
                 }
             }
 
-            // Col 2: COM (Yellow)
             Rectangle {
                 id: comBtn
                 width: gridLayout.cellWidth
@@ -193,7 +181,6 @@ Panel {
                 }
             }
 
-            // Col 3: ARM Button with green indicator like the last row
             Rectangle {
                 id: armBtn
                 width: gridLayout.cellWidth
@@ -213,7 +200,6 @@ Panel {
                     color: root.isArmed ? "#FFFFFF" : (armMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
                 }
 
-                // Green indicator showing whether it is active
                 Rectangle {
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 5
@@ -237,7 +223,6 @@ Panel {
                 }
             }
 
-            // Col 4: RTL Button with green indicator like the last row
             Rectangle {
                 id: rtlBtn
                 width: gridLayout.cellWidth
@@ -257,7 +242,6 @@ Panel {
                     color: root.isRtl ? "#FFFFFF" : (rtlMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
                 }
 
-                // Green indicator showing whether it is active
                 Rectangle {
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 5
@@ -282,9 +266,6 @@ Panel {
             }
         }
 
-        // =====================================================================
-        // Row 2: 5 fleet channel buttons (Drishti, Rakshak, Sagar, Jatayu, Garud)
-        // =====================================================================
         Row {
             width: gridLayout.width
             height: gridLayout.cellHeight
@@ -304,7 +285,6 @@ Panel {
                     height: gridLayout.cellHeight
                     radius: 0
 
-                    // Cockpit ash button color
                     color: isSelected ? "#2D3135" : (btnMouse.containsMouse ? "#484D53" : "#383C41")
                     border.width: 1
                     border.color: btnMouse.containsMouse ? "#5A6066" : "#26292D"
@@ -319,7 +299,6 @@ Panel {
                         color: btnItem.isSelected ? "#FFFFFF" : (btnMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
                     }
 
-                    // Green indicator showing whether it is selected
                     Rectangle {
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 5

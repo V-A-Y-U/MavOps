@@ -1,4 +1,3 @@
-// Artificial Horizon component: renders Sky, Ground, Horizon line, and Pitch ladder.
 import QtQuick
 
 Canvas {
@@ -37,28 +36,24 @@ Canvas {
         ctx.rect(0, 0, w, h);
         ctx.clip();
 
-        // Translate and rotate with roll and pitch
         ctx.translate(cx, cy);
         ctx.rotate(-horizonCanvas.roll * Math.PI / 180.0);
         ctx.translate(0, horizonCanvas.pitch * horizonCanvas.pitchPixelPerDegree);
 
         var maxDim = Math.sqrt(w * w + h * h) * 1.5;
 
-        // Sky gradient
         var skyGrad = ctx.createLinearGradient(0, -maxDim, 0, 0);
         skyGrad.addColorStop(0, horizonCanvas.skyColorTop);
         skyGrad.addColorStop(1, horizonCanvas.skyColorBottom);
         ctx.fillStyle = skyGrad;
         ctx.fillRect(-maxDim, -maxDim, maxDim * 2, maxDim);
 
-        // Ground gradient
         var gndGrad = ctx.createLinearGradient(0, 0, 0, maxDim);
         gndGrad.addColorStop(0, horizonCanvas.groundColorTop);
         gndGrad.addColorStop(1, horizonCanvas.groundColorBottom);
         ctx.fillStyle = gndGrad;
         ctx.fillRect(-maxDim, 0, maxDim * 2, maxDim);
 
-        // Horizon Line (0 deg)
         ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -66,7 +61,6 @@ Canvas {
         ctx.lineTo(maxDim, 0);
         ctx.stroke();
 
-        // Lateral red horizon tick bars (Mission Planner outer horizon marks)
         ctx.strokeStyle = horizonCanvas.redAccent;
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -76,7 +70,6 @@ Canvas {
         ctx.lineTo(cx * 0.72, 0);
         ctx.stroke();
 
-        // Center vertical guideline connecting pitch ladder rungs
         ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -84,7 +77,6 @@ Canvas {
         ctx.lineTo(0, 22 * horizonCanvas.pitchPixelPerDegree);
         ctx.stroke();
 
-        // Pitch ladder rungs: -20 to +20 in steps of 5
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -99,7 +91,6 @@ Canvas {
             ctx.lineWidth = 1.5;
 
             if (deg > 0) {
-                // Positive pitch lines (solid with downward end-ticks)
                 ctx.beginPath();
                 ctx.moveTo(-halfW, py);
                 ctx.lineTo(halfW, py);
@@ -111,7 +102,6 @@ Canvas {
                 }
                 ctx.stroke();
             } else {
-                // Negative pitch lines (dashed with upward end-ticks)
                 ctx.beginPath();
                 ctx.setLineDash([5, 4]);
                 ctx.moveTo(-halfW, py);
@@ -128,7 +118,6 @@ Canvas {
                 }
             }
 
-            // Degree labels on left and right
             ctx.fillStyle = "#FFFFFF";
             ctx.fillText(deg.toString(), -halfW - 14, py);
             ctx.fillText(deg.toString(), halfW + 14, py);

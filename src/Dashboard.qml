@@ -1,4 +1,3 @@
-// Main window: places every panel individually with its own x, y, width and height.
 import QtQuick
 
 Window {
@@ -24,12 +23,10 @@ Window {
     readonly property real rightWidth: availableWidth - leftWidth
     readonly property real rightX: margin + leftWidth + gap
 
-    // Left column: Map (0.75) and Sub-Display (remainder)
     readonly property real mapHeight: availableHeight * 0.75
     readonly property real subDisplayY: margin + mapHeight + gap
     readonly property real subDisplayHeight: availableHeight - mapHeight
 
-    // Right column: Camera + Channel Selector (0.62) and HUD (remainder)
     readonly property real rightTopHeight: availableHeight * 0.62
     readonly property real hudY: margin + rightTopHeight + gap
     readonly property real hudHeight: availableHeight - rightTopHeight

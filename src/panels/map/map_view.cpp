@@ -1,4 +1,3 @@
-// Offline map: stacks satellite, roads and places, sets the start view and the pan/zoom limits.
 #include <MavOps/map/map_view.hpp>
 
 #include "ArcGISTiledLayer.h"

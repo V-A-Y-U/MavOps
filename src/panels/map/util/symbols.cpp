@@ -1,4 +1,3 @@
-// Map symbols: barrier tape fence line (red and orange stripes) and unnumbered fence points
 #include <MavOps/map/util/symbols.hpp>
 
 #include "DashGeometricEffect.h"

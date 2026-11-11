@@ -1,4 +1,3 @@
-// Roll & Boresight component: renders the curved bank angle scale, roll pointer, and center aircraft symbol.
 import QtQuick
 
 Canvas {
@@ -24,9 +23,6 @@ Canvas {
         var cx = w / 2;
         var cy = h / 2;
 
-        // ==========================================
-        // 1. ROLL ARC & BANK ANGLE SCALE
-        // ==========================================
         var arcRadius = Math.min(w, h) * 0.35;
         var arcCenterY = cy + 2;
 
@@ -34,7 +30,6 @@ Canvas {
         ctx.strokeStyle = "#FFFFFF";
         ctx.lineWidth = 1.5;
 
-        // Roll arc from -60 to +60 degrees
         var startRad = (-90 - 60) * Math.PI / 180.0;
         var endRad = (-90 + 60) * Math.PI / 180.0;
 
@@ -42,7 +37,6 @@ Canvas {
         ctx.arc(cx, arcCenterY, arcRadius, startRad, endRad, false);
         ctx.stroke();
 
-        // Tick marks & degree numbers
         var rollTicks = [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60];
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
@@ -67,7 +61,6 @@ Canvas {
             }
         }
 
-        // Red Roll Pointer (triangle indicates current bank angle)
         ctx.save();
         ctx.translate(cx, arcCenterY);
         ctx.rotate(-overlayCanvas.roll * Math.PI / 180.0);
@@ -86,21 +79,16 @@ Canvas {
 
         ctx.restore();
 
-        // ==========================================
-        // 2. FIXED CENTER BORESIGHT (AIRCRAFT SYMBOL)
-        // ==========================================
         ctx.save();
         ctx.strokeStyle = overlayCanvas.redAccent;
         ctx.lineWidth = 2.5;
 
-        // Inverted center chevron ^
         ctx.beginPath();
         ctx.moveTo(cx - 14, cy + 6);
         ctx.lineTo(cx, cy);
         ctx.lineTo(cx + 14, cy + 6);
         ctx.stroke();
 
-        // Horizontal red wing reference bars
         ctx.beginPath();
         ctx.moveTo(cx - 52, cy);
         ctx.lineTo(cx - 20, cy);

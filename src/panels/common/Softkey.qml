@@ -1,4 +1,3 @@
-// Shared: button with hover and pressed colours.
 import QtQuick
 
 Rectangle {

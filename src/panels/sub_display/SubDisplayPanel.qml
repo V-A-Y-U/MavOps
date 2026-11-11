@@ -10,7 +10,6 @@ Panel {
     property string currentTab: "TELEM"
     signal tabSelected(string tab)
 
-    // Telemetry bindings for real-time graphs
     property real altitude: 0.0
     property real groundspeed: 0.0
     property real airspeed: 0.0
@@ -41,7 +40,6 @@ Panel {
             visible: root.currentTab === "PARAM"
         }
 
-        // 2. TELEM Tab: Telemetry Overview & Real-Time Graphs
         TelemGraphView {
             anchors.fill: parent
             visible: root.currentTab === "TELEM"
@@ -54,7 +52,6 @@ Panel {
             heading: root.heading
         }
 
-        // 3. FLOG Tab: Flight Log / MAVLink Stream Logs
         FlightLogView {
             anchors.fill: parent
             visible: root.currentTab === "FLOG"
@@ -95,7 +92,6 @@ Panel {
                 height: (buttonColumn.height - (root.tabs.length - 1) * buttonColumn.spacing) / root.tabs.length
                 radius: 0
 
-                // Cockpit ash button color
                 color: isSelected ? "#2D3135" : (btnMouse.containsMouse ? "#484D53" : "#383C41")
                 border.width: 1
                 border.color: btnMouse.containsMouse ? "#5A6066" : "#26292D"
@@ -110,7 +106,6 @@ Panel {
                     color: tabBtn.isSelected ? "#FFFFFF" : (btnMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
                 }
 
-                // Green indicator showing whether it is selected
                 Rectangle {
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 5

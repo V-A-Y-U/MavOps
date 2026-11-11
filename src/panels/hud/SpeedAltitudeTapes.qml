@@ -1,4 +1,3 @@
-// Speed & Altitude Tapes component: renders vertical airspeed/altitude scales, pointer polygons, and telemetry readouts.
 import QtQuick
 
 Canvas {
@@ -46,9 +45,6 @@ Canvas {
 
         var midTapeY = tapeMarginY + tapeH_side / 2;
 
-        // ==========================================
-        // 1. LEFT GROUNDSPEED TAPE
-        // ==========================================
         ctx.save();
         ctx.fillStyle = tapesCanvas.tapeBgColor;
         ctx.fillRect(4, tapeMarginY, tapeW, tapeH_side);
@@ -56,7 +52,6 @@ Canvas {
         ctx.lineWidth = 1;
         ctx.strokeRect(4, tapeMarginY, tapeW, tapeH_side);
 
-        // Clip scale inside tape bounds
         ctx.save();
         ctx.beginPath();
         ctx.rect(4, tapeMarginY, tapeW, tapeH_side);
@@ -88,7 +83,6 @@ Canvas {
         }
         ctx.restore();
 
-        // Current Groundspeed Pointer Box (Black pointer polygon pointing right)
         var spdBoxW = 34;
         var spdBoxH = 18;
         var spdBoxX = 2;
@@ -113,7 +107,6 @@ Canvas {
         ctx.textBaseline = "middle";
         ctx.fillText(Math.round(tapesCanvas.groundspeed).toString(), spdBoxX + (spdBoxW - 6) / 2, midTapeY);
 
-        // Bottom-Left Telemetry Readouts
         var btmTextX = 8;
         var btmY1 = tapeBottomY + 12;
         ctx.font = "bold 11px sans-serif";
@@ -126,9 +119,6 @@ Canvas {
 
         ctx.restore();
 
-        // ==========================================
-        // 2. RIGHT ALTITUDE TAPE
-        // ==========================================
         var altTapeX = w - tapeW - 4;
         ctx.save();
         ctx.fillStyle = tapesCanvas.tapeBgColor;
@@ -137,7 +127,6 @@ Canvas {
         ctx.lineWidth = 1;
         ctx.strokeRect(altTapeX, tapeMarginY, tapeW, tapeH_side);
 
-        // Clip scale inside tape bounds
         ctx.save();
         ctx.beginPath();
         ctx.rect(altTapeX, tapeMarginY, tapeW, tapeH_side);
@@ -168,14 +157,12 @@ Canvas {
             }
         }
 
-        // Target Altitude Bug (small blue square on left edge of tape)
         var targetAy = midTapeY - (tapesCanvas.targetAltitude - tapesCanvas.altitude) * altPixelsPerUnit;
         ctx.fillStyle = "#0088FF";
         ctx.fillRect(altTapeX - 4, targetAy - 3, 5, 6);
 
         ctx.restore();
 
-        // Current Altitude Pointer Box (Black pointer polygon pointing left)
         var altBoxW = 34;
         var altBoxH = 18;
         var altBoxX = w - altBoxW - 2;
@@ -199,7 +186,6 @@ Canvas {
         ctx.textBaseline = "middle";
         ctx.fillText(Math.round(tapesCanvas.altitude).toString(), altBoxX + 6 + (altBoxW - 6) / 2, midTapeY);
 
-        // Bottom-Right Telemetry Readouts
         var rTextX = w - 8;
         ctx.font = "bold 12px sans-serif";
         ctx.textAlign = "right";
@@ -210,7 +196,6 @@ Canvas {
         ctx.font = "bold 11px sans-serif";
         ctx.fillText("0>C", rTextX, btmY1 + 15);
 
-        // GPS Status
         ctx.fillStyle = (tapesCanvas.gpsStatus.indexOf("Fix") !== -1 && tapesCanvas.gpsStatus.indexOf("No") !== -1) ? "#FFFFFF" : "#33FF55";
         ctx.fillText(tapesCanvas.gpsStatus, rTextX, btmY1 + 32);
 

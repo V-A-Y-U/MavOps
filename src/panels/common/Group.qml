@@ -1,4 +1,3 @@
-// Shared: bordered box that holds other panels.
 import QtQuick
 
 Rectangle {

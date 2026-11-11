@@ -1,11 +1,9 @@
-// Mission Planner style Flight HUD (Head-Up Display) / Primary Flight Display (PFD)
 import QtQuick
 
 Rectangle {
     id: root
     objectName: "hudPanel"
 
-    // Flight Telemetry Properties (public API for bindings)
     property real roll: 0.0
     property real pitch: 0.0
     property real heading: 304.0
@@ -28,7 +26,6 @@ Rectangle {
     radius: 0
     clip: true
 
-    // 1. Artificial Horizon (Sky, Ground, Horizon line, and Pitch ladder)
     HorizonDisplay {
         id: horizon
         anchors.fill: parent
@@ -36,14 +33,12 @@ Rectangle {
         pitch: root.pitch
     }
 
-    // 2. Roll Arc, Bank Angle Pointer, and Aircraft Boresight Symbol
     RollPitchOverlay {
         id: rollPitchOverlay
         anchors.fill: parent
         roll: root.roll
     }
 
-    // 3. Top Heading Tape, Digital Readout, and Turn Rate Bar
     HeadingTape {
         id: headingTape
         anchors.fill: parent
@@ -51,7 +46,6 @@ Rectangle {
         turnRate: root.turnRate
     }
 
-    // 4. Airspeed & Altitude Tapes with Telemetry Readouts
     SpeedAltitudeTapes {
         id: speedAltitudeTapes
         anchors.fill: parent
@@ -66,7 +60,6 @@ Rectangle {
         flightTime: root.flightTime
     }
 
-    // 5. Status Banner (ARMED/DISARMED) & Battery/Timer Stats
     StatusOverlay {
         id: statusOverlay
         anchors.fill: parent

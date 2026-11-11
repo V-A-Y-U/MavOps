@@ -3,7 +3,6 @@ import QtQuick
 Rectangle {
     id: root
 
-    // Telemetry inputs from MAVLink (real data only, no mock data)
     property real altitude: 0.0
     property real groundspeed: 0.0
     property real batteryVoltage: 0.0
@@ -12,7 +11,6 @@ Rectangle {
     property real roll: 0.0
     property real heading: 0.0
 
-    // Visibility toggles for each profile
     property bool showAlt: true
     property bool showVel: true
     property bool showBat: true
@@ -20,7 +18,6 @@ Rectangle {
     property bool showPitch: true
     property bool showRoll: true
 
-    // Rolling history buffers (max 60 samples at 1 Hz, empty on start)
     property var altHistory: []
     property var velHistory: []
     property var batHistory: []
@@ -28,7 +25,6 @@ Rectangle {
     property var pitchHistory: []
     property var rollHistory: []
 
-    // 1px border around the graph container (radius: 0)
     color: "#000000"
     border.width: 1
     border.color: "#2E2E2E"
@@ -39,10 +35,9 @@ Rectangle {
         root.sampleTelemetry();
     }
 
-    // 1 Hz Telemetry Sampling Timer
     Timer {
         id: sampleTimer
-        interval: 1000 // 1 Hz
+        interval: 1000
         running: true
         repeat: true
         onTriggered: {
@@ -51,7 +46,6 @@ Rectangle {
     }
 
     function sampleTelemetry() {
-        // Read directly from real MAVLink inputs — NO mock data
         var curAlt = root.altitude;
         var curVel = root.groundspeed;
         var curBatVolt = root.batteryVoltage;
@@ -76,13 +70,6 @@ Rectangle {
         canvas.requestPaint();
     }
 
-    // Normalization mapping to unified 0.0 - 1.0 vertical scale
-    // - HDG: 360 deg is 100%, 0 is 0%
-    // - VEL: 15 m/s is 100%, 0 m/s is 0%
-    // - BAT: 25V is 100%, 0V is 0%
-    // - ALT: 100m is 100%, 0m is 0%
-    // - PITCH: 60 deg up (+60 deg) is 100%, 60 deg down (-60 deg) is 50%
-    // - ROLL: 45 deg left (-45 deg) is 50%, 45 deg right (+45 deg) is 0%
     function normalizeProfile(profId, val) {
         var norm = 0.0;
         switch (profId) {
@@ -93,7 +80,6 @@ Rectangle {
             norm = val / 15.0;
             break;
         case "BAT":
-            // 25V is 100%, 0V is 0%
             norm = val / 25.0;
             break;
         case "HDG":
@@ -101,11 +87,9 @@ Rectangle {
             norm = deg / 360.0;
             break;
         case "PITCH":
-            // 60 deg up is 100%, 60 deg down is 50%
             norm = (val + 180.0) / 240.0;
             break;
         case "ROLL":
-            // 45 deg left is 50%, 45 deg right is 0%
             norm = (45.0 - val) / 180.0;
             break;
         }
@@ -114,9 +98,6 @@ Rectangle {
         return norm;
     }
 
-    // =========================================================================
-    // 1. TOP LEGEND BAR (Gray "#161616" matching Param table header, White Text)
-    // =========================================================================
     Rectangle {
         id: headerBar
         anchors.top: parent.top
@@ -126,7 +107,6 @@ Rectangle {
         color: "#161616"
         radius: 0
 
-        // Bottom border line for header
         Rectangle {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
@@ -142,7 +122,6 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 16
 
-            // 1. ALT (0m - 100m)
             Rectangle {
                 width: altContent.width + 4
                 height: 18
@@ -191,7 +170,6 @@ Rectangle {
                 }
             }
 
-            // 2. VEL (0 - 15 m/s)
             Rectangle {
                 width: velContent.width + 4
                 height: 18
@@ -240,7 +218,6 @@ Rectangle {
                 }
             }
 
-            // 3. BAT (0V = 0%, 25V = 100%)
             Rectangle {
                 width: batContent.width + 4
                 height: 18
@@ -289,7 +266,6 @@ Rectangle {
                 }
             }
 
-            // 4. HDG (0 deg - 360 deg)
             Rectangle {
                 width: hdgContent.width + 4
                 height: 18
@@ -338,7 +314,6 @@ Rectangle {
                 }
             }
 
-            // 5. PITCH (60 deg up = 100%, 60 deg down = 50%)
             Rectangle {
                 width: pitchContent.width + 4
                 height: 18
@@ -387,7 +362,6 @@ Rectangle {
                 }
             }
 
-            // 6. ROLL (45 deg left = 50%, 45 deg right = 0%)
             Rectangle {
                 width: rollContent.width + 4
                 height: 18
@@ -438,9 +412,6 @@ Rectangle {
         }
     }
 
-    // =========================================================================
-    // 2. UNIFIED CANVAS (No Hover Slider, Prominent Grid, Normalized 0%-100%)
-    // =========================================================================
     Canvas {
         id: canvas
         anchors.top: headerBar.bottom
@@ -464,30 +435,26 @@ Rectangle {
             var plotH = h - 2;
             if (plotW <= 10 || plotH <= 10) return;
 
-            // 1. Prominent Grid Lines
             ctx.lineWidth = 1.0;
 
-            // Horizontal grid lines (25%, 50%, 75%)
             for (var gy = 1; gy <= 3; gy++) {
                 var yLine = Math.round(plotY + (plotH * gy) / 4);
-                ctx.strokeStyle = (gy === 2) ? "#2E2E2E" : "#242424"; // Center 50% line emphasized
+                ctx.strokeStyle = (gy === 2) ? "#2E2E2E" : "#242424";
                 ctx.beginPath();
                 ctx.moveTo(plotX, yLine);
                 ctx.lineTo(plotX + plotW, yLine);
                 ctx.stroke();
             }
 
-            // Vertical grid lines (-45s, -30s, -15s)
             for (var gx = 1; gx <= 3; gx++) {
                 var xLine = Math.round(plotX + (plotW * gx) / 4);
-                ctx.strokeStyle = (gx === 2) ? "#2E2E2E" : "#242424"; // Center -30s line emphasized
+                ctx.strokeStyle = (gx === 2) ? "#2E2E2E" : "#242424";
                 ctx.beginPath();
                 ctx.moveTo(xLine, plotY);
                 ctx.lineTo(xLine, plotY + plotH);
                 ctx.stroke();
             }
 
-            // Profiles definition (Darker tactical colors, thinner lines, normalized scale)
             var profiles = [
                 { id: "ALT",   enabled: root.showAlt,   color: "#228B44", data: root.altHistory },
                 { id: "VEL",   enabled: root.showVel,   color: "#A67C1E", data: root.velHistory },
@@ -497,7 +464,6 @@ Rectangle {
                 { id: "ROLL",  enabled: root.showRoll,  color: "#2471A3", data: root.rollHistory }
             ];
 
-            // 2. Draw thin curves (lineWidth = 1.0)
             for (var p = 0; p < profiles.length; p++) {
                 var prof = profiles[p];
                 if (!prof.enabled || !prof.data || prof.data.length < 2) continue;
@@ -520,7 +486,6 @@ Rectangle {
                 }
                 ctx.stroke();
 
-                // Draw tiny end point dot (1.5px radius)
                 var lastNorm = root.normalizeProfile(prof.id, pts[n - 1]);
                 var lastY = plotY + plotH - (lastNorm * plotH);
 

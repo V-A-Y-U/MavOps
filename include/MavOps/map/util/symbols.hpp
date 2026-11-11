@@ -1,4 +1,3 @@
-// Map symbols: barrier tape fence outline (red and orange stripes) and fence points.
 #pragma once
 
 class QObject;

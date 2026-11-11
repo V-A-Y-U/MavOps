@@ -1,4 +1,3 @@
-// Geofence: draws the fence outline and unnumbered fence points from the KML waypoints, and zooms to them.
 #pragma once
 
 #include <vector>

@@ -1,4 +1,3 @@
-// Map utils: finds the map view, converts KML waypoints to map points, and gives the fence its own drawing layer.
 #pragma once
 
 #include <QString>
