@@ -44,7 +44,7 @@ Canvas {
 
         // Tick marks & degree numbers
         var rollTicks = [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60];
-        ctx.font = "bold 10px sans-serif";
+        ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 

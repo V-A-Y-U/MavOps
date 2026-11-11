@@ -21,8 +21,6 @@
 
 using namespace Esri::ArcGISRuntime;
 
-namespace {
-
 bool samePoint(const Waypt &a, const Waypt &b)
 {
     return a.lat_deg == b.lat_deg && a.lon_deg == b.lon_deg;
@@ -46,8 +44,6 @@ void zoomToFence(MapQuickView *view, const Geometry &fence)
         if (error.isEmpty())
             view->setViewpointGeometryAsync(fence, paddingDips);
     }, Qt::SingleShotConnection);
-}
-
 }
 
 bool drawGeofence(QObject *window, const std::vector<Waypt> &fencePoints)

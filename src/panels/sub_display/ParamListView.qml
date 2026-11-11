@@ -110,7 +110,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                             text: "NAME"
                             font.bold: true
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -126,7 +126,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter
                             text: "TYPE"
                             font.bold: true
-                            font.pixelSize: 9
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -143,7 +143,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                             text: "VALUE"
                             font.bold: true
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -179,7 +179,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                             text: "NAME"
                             font.bold: true
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -195,7 +195,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter
                             text: "TYPE"
                             font.bold: true
-                            font.pixelSize: 9
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -212,7 +212,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                             text: "VALUE"
                             font.bold: true
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -248,7 +248,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                             text: "NAME"
                             font.bold: true
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -264,7 +264,7 @@ Item {
                             horizontalAlignment: Text.AlignHCenter
                             text: "TYPE"
                             font.bold: true
-                            font.pixelSize: 9
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -281,7 +281,7 @@ Item {
                             verticalAlignment: Text.AlignVCenter
                             text: "VALUE"
                             font.bold: true
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             color: "#FFFFFF"
                         }
                     }
@@ -343,7 +343,7 @@ Item {
                         verticalAlignment: Text.AlignVCenter
                         text: modelData ? modelData.name : ""
                         font.family: "monospace"
-                        font.pixelSize: 10
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         elide: Text.ElideRight
                     }
@@ -364,7 +364,7 @@ Item {
                         verticalAlignment: Text.AlignVCenter
                         horizontalAlignment: Text.AlignHCenter
                         text: modelData ? modelData.type : ""
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                     }
                 }
@@ -385,7 +385,7 @@ Item {
                         text: modelData ? modelData.value : ""
                         font.family: "monospace"
                         font.bold: true
-                        font.pixelSize: 10
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         elide: Text.ElideRight
                     }

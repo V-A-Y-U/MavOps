@@ -1,4 +1,4 @@
-// Drone Fleet Selector Panel: displays 3 rows for Drishti, Rakshak, and Sagar.
+// Drone Fleet Channel Selector Panel: simple cockpit-ash pushbuttons in the lower row.
 import QtQuick
 
 pragma ComponentBehavior: Bound
@@ -21,145 +21,79 @@ Panel {
     }
 
     property var drones: [
-        {
-            id: 1,
-            name: "Drishti",
-            connected: true,
-            flightMode: "AUTO",
-            coordinates: "12.9716, 77.5946",
-            bandwidth: "142 kbps"
-        },
-        {
-            id: 2,
-            name: "Rakshak",
-            connected: true,
-            flightMode: "HOLD",
-            coordinates: "12.9734, 77.5960",
-            bandwidth: "98 kbps"
-        },
-        {
-            id: 3,
-            name: "Sagar",
-            connected: true,
-            flightMode: "GUIDED",
-            coordinates: "12.9698, 77.5925",
-            bandwidth: "186 kbps"
-        }
+        { id: 1, name: "Drishti" },
+        { id: 2, name: "Rakshak" },
+        { id: 3, name: "Sagar" },
+        { id: 4, name: "Jatayu" }
     ]
 
-    Column {
-        id: droneColumn
-        anchors.fill: parent
-        spacing: 0
+    // Rest of the channel selector panel is kept empty for now
 
-        Repeater {
-            model: root.drones
+    // Lower row with 4 simple cockpit ash buttons spanning full width with padding between buttons
+    Item {
+        id: lowerRow
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 44
 
-            Rectangle {
-                id: droneRow
-                required property var modelData
-                required property int index
+        Row {
+            id: buttonRow
+            anchors.fill: parent
+            spacing: 6
 
-                readonly property bool isSelected: root.selectedDroneIndex === droneRow.modelData.id
-                readonly property bool isConnected: droneRow.modelData.connected
+            readonly property real btnWidth: (width - (root.drones.length - 1) * spacing) / root.drones.length
 
-                width: droneColumn.width
-                height: droneRow.index === 2 ?
-                            (droneColumn.height - 2 * Math.floor(droneColumn.height / 3)) :
-                            Math.floor(droneColumn.height / 3)
-                radius: 0
+            Repeater {
+                model: root.drones
 
-                color: droneRow.isSelected ? "#122016" : (rowMouse.containsMouse ? "#141414" : "#000000")
-                border.width: 0
-
-                MouseArea {
-                    id: rowMouse
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: {
-                        root.selectDrone(droneRow.modelData.id, droneRow.modelData.name)
-                    }
-                }
-
-                // 1. Radio Indicator (Solid Connected Green / Disconnected Red beacon)
                 Rectangle {
-                    id: radioIndicator
-                    anchors.left: parent.left
-                    anchors.leftMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 10
-                    height: 10
+                    id: btnItem
+                    required property var modelData
+                    required property int index
+
+                    readonly property bool isSelected: root.selectedDroneIndex === btnItem.modelData.id
+
+                    width: buttonRow.btnWidth
+                    height: buttonRow.height
                     radius: 0
-                    color: droneRow.isConnected ? "#00FF66" : "#E53935"
-                    border.width: 0
-                }
 
-                // 2. Drone Name
-                Text {
-                    id: nameText
-                    anchors.left: radioIndicator.right
-                    anchors.leftMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 60
-                    text: droneRow.modelData.name
-                    font.bold: true
-                    font.pixelSize: 12
-                    color: "#FFFFFF"
-                    elide: Text.ElideRight
-                }
-
-                // 3. Screen Type: Flight Mode
-                Rectangle {
-                    id: modeScreen
-                    anchors.left: nameText.right
-                    anchors.leftMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 68
-                    height: 22
-                    radius: 0
-                    border.width: 0
-
-                    color: droneRow.isConnected ? "#081320" : "#111111"
+                    // Cockpit ash button color
+                    color: isSelected ? "#2D3135" : (btnMouse.containsMouse ? "#484D53" : "#383C41")
+                    border.width: 1
+                    border.color: btnMouse.containsMouse ? "#5A6066" : "#26292D"
 
                     Text {
-                        anchors.centerIn: parent
-                        text: droneRow.modelData.flightMode
-                        font.pixelSize: 10
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.verticalCenterOffset: -3
+                        text: btnItem.modelData.name
+                        font.pixelSize: 11
                         font.bold: true
-                        font.family: "monospace"
-                        color: droneRow.isConnected ? "#00E5FF" : "#888888"
+                        color: btnItem.isSelected ? "#FFFFFF" : (btnMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
                     }
-                }
 
-                // 4. Coordinates
-                Text {
-                    id: coordsText
-                    anchors.left: modeScreen.right
-                    anchors.right: bwText.left
-                    anchors.leftMargin: 14
-                    anchors.rightMargin: 14
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: droneRow.modelData.coordinates
-                    font.pixelSize: 11
-                    font.family: "monospace"
-                    color: droneRow.isConnected ? "#FFFFFF" : "#666666"
-                    elide: Text.ElideRight
-                }
+                    // Green indicator showing whether it is selected
+                    Rectangle {
+                        anchors.bottom: parent.bottom
+                        anchors.bottomMargin: 5
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: 28
+                        height: 4
+                        radius: 0
+                        color: btnItem.isSelected ? "#00FF66" : "#1C201E"
+                        border.width: 0
+                    }
 
-                // 5. Communication Bandwidth
-                Text {
-                    id: bwText
-                    anchors.right: parent.right
-                    anchors.rightMargin: 14
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 65
-                    text: droneRow.modelData.bandwidth
-                    font.pixelSize: 11
-                    font.family: "monospace"
-                    font.bold: true
-                    horizontalAlignment: Text.AlignRight
-                    color: droneRow.isConnected ? "#FFFFFF" : "#666666"
+                    MouseArea {
+                        id: btnMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            root.selectDrone(btnItem.modelData.id, btnItem.modelData.name)
+                        }
+                    }
                 }
             }
         }

@@ -166,7 +166,7 @@ Rectangle {
                     Text {
                         text: "ALT"
                         font.bold: true
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -174,7 +174,7 @@ Rectangle {
                     Text {
                         property real val: root.altHistory.length > 0 ? root.altHistory[root.altHistory.length - 1] : root.altitude
                         text: val.toFixed(1) + " m"
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         font.family: "monospace"
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
@@ -215,7 +215,7 @@ Rectangle {
                     Text {
                         text: "VEL"
                         font.bold: true
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -223,7 +223,7 @@ Rectangle {
                     Text {
                         property real val: root.velHistory.length > 0 ? root.velHistory[root.velHistory.length - 1] : root.groundspeed
                         text: val.toFixed(1) + " m/s"
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         font.family: "monospace"
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
@@ -264,7 +264,7 @@ Rectangle {
                     Text {
                         text: "BAT"
                         font.bold: true
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -272,7 +272,7 @@ Rectangle {
                     Text {
                         property real val: root.batHistory.length > 0 ? root.batHistory[root.batHistory.length - 1] : root.batteryVoltage
                         text: val.toFixed(1) + " V"
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         font.family: "monospace"
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
@@ -313,7 +313,7 @@ Rectangle {
                     Text {
                         text: "HDG"
                         font.bold: true
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -321,7 +321,7 @@ Rectangle {
                     Text {
                         property real val: root.hdgHistory.length > 0 ? root.hdgHistory[root.hdgHistory.length - 1] : root.heading
                         text: Math.round(((val % 360.0) + 360.0) % 360.0) + "°"
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         font.family: "monospace"
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
@@ -362,7 +362,7 @@ Rectangle {
                     Text {
                         text: "PITCH"
                         font.bold: true
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -370,7 +370,7 @@ Rectangle {
                     Text {
                         property real val: root.pitchHistory.length > 0 ? root.pitchHistory[root.pitchHistory.length - 1] : root.pitch
                         text: (val >= 0 ? "+" : "") + val.toFixed(1) + "°"
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         font.family: "monospace"
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
@@ -411,7 +411,7 @@ Rectangle {
                     Text {
                         text: "ROLL"
                         font.bold: true
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter
                     }
@@ -419,7 +419,7 @@ Rectangle {
                     Text {
                         property real val: root.rollHistory.length > 0 ? root.rollHistory[root.rollHistory.length - 1] : root.roll
                         text: (val >= 0 ? "+" : "") + val.toFixed(1) + "°"
-                        font.pixelSize: 9
+                        font.pixelSize: 11
                         font.family: "monospace"
                         color: "#FFFFFF"
                         anchors.verticalCenter: parent.verticalCenter

@@ -13,5 +13,6 @@ Rectangle {
         anchors.centerIn: parent
         text: parent.label
         color: "#8A8A8A"
+        font.pixelSize: 11
     }
 }

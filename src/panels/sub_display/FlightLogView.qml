@@ -99,7 +99,7 @@ Item {
                 Text {
                     text: "MAVLINK STREAM LOGS"
                     font.bold: true
-                    font.pixelSize: 9
+                    font.pixelSize: 11
                     color: "#FFFFFF"
                     anchors.verticalCenter: parent.verticalCenter
                 }
@@ -111,7 +111,7 @@ Item {
                 anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
                 text: logModel.count + " LINES"
-                font.pixelSize: 8
+                font.pixelSize: 11
                 font.family: "monospace"
                 color: "#666666"
             }
@@ -169,7 +169,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: model.logText
                     font.family: "monospace"
-                    font.pixelSize: 10
+                    font.pixelSize: 11
                     wrapMode: Text.NoWrap
                     elide: Text.ElideNone
 
@@ -198,7 +198,7 @@ Item {
                 anchors.centerIn: parent
                 text: "Waiting for MAVLink stream logs..."
                 color: "#555555"
-                font.pixelSize: 10
+                font.pixelSize: 11
                 font.family: "monospace"
                 visible: logModel.count === 0
             }

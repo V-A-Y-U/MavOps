@@ -68,7 +68,7 @@ Panel {
                 anchors.centerIn: parent
                 text: "Waypoints / Mission Plan — 0 waypoints"
                 color: "#8A9099"
-                font.pixelSize: 13
+                font.pixelSize: 11
             }
         }
     }
@@ -95,16 +95,31 @@ Panel {
                 height: (buttonColumn.height - (root.tabs.length - 1) * buttonColumn.spacing) / root.tabs.length
                 radius: 0
 
-                color: isSelected ? "#1E3A24" : (btnMouse.containsMouse ? "#2A2A2A" : "#1A1A1A")
+                // Cockpit ash button color
+                color: isSelected ? "#2D3135" : (btnMouse.containsMouse ? "#484D53" : "#383C41")
                 border.width: 1
-                border.color: isSelected ? "#228B22" : (btnMouse.containsMouse ? "#555555" : "#242930")
+                border.color: btnMouse.containsMouse ? "#5A6066" : "#26292D"
 
                 Text {
-                    anchors.centerIn: parent
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: -3
                     text: tabBtn.modelData
                     font.pixelSize: 11
                     font.bold: true
-                    color: tabBtn.isSelected ? "#47FF3D" : (btnMouse.containsMouse ? "#FFFFFF" : "#AAAAAA")
+                    color: tabBtn.isSelected ? "#FFFFFF" : (btnMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
+                }
+
+                // Green indicator showing whether it is selected
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 5
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 28
+                    height: 4
+                    radius: 0
+                    color: tabBtn.isSelected ? "#00FF66" : "#1C201E"
+                    border.width: 0
                 }
 
                 MouseArea {

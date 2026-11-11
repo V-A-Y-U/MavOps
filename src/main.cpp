@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
         QFont font(QFontDatabase::applicationFontFamilies(fontId).at(0));
 
         font.setWeight(QFont::DemiBold);
-        font.setPixelSize(14);
+        font.setPixelSize(11);
         app.setFont(font);
     }
 
