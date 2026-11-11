@@ -1,4 +1,4 @@
-// Drone Fleet Channel Selector Panel: simple cockpit-ash pushbuttons in the lower row.
+// Drone Fleet Channel Selector Panel: 3x5 grid of cockpit buttons and status annunciators.
 import QtQuick
 
 pragma ComponentBehavior: Bound
@@ -15,6 +15,11 @@ Panel {
     property int selectedDroneIndex: 1
     signal droneSelected(int droneIndex, string droneName)
 
+    property bool isArmed: false
+    property bool isRtl: false
+    signal armClicked(bool armed)
+    signal rtlClicked(bool rtl)
+
     function selectDrone(droneIndex, droneName) {
         root.selectedDroneIndex = droneIndex
         root.droneSelected(droneIndex, droneName)
@@ -24,25 +29,231 @@ Panel {
         { id: 1, name: "Drishti" },
         { id: 2, name: "Rakshak" },
         { id: 3, name: "Sagar" },
-        { id: 4, name: "Jatayu" }
+        { id: 4, name: "Jatayu" },
+        { id: 5, name: "Garud" }
     ]
 
-    // Rest of the channel selector panel is kept empty for now
+    // 3 x 5 Grid layout filling the channel selector panel
+    Column {
+        id: gridLayout
+        anchors.fill: parent
+        spacing: 6
 
-    // Lower row with 4 simple cockpit ash buttons spanning full width with padding between buttons
-    Item {
-        id: lowerRow
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: 44
+        readonly property real cellWidth: (width - 4 * spacing) / 5
+        readonly property real cellHeight: (height - 2 * spacing) / 3
 
+        // =====================================================================
+        // Row 0: 5 unlabelled buttons
+        // =====================================================================
         Row {
-            id: buttonRow
-            anchors.fill: parent
-            spacing: 6
+            width: gridLayout.width
+            height: gridLayout.cellHeight
+            spacing: gridLayout.spacing
 
-            readonly property real btnWidth: (width - (root.drones.length - 1) * spacing) / root.drones.length
+            Repeater {
+                model: 5
+
+                Rectangle {
+                    required property int index
+                    width: gridLayout.cellWidth
+                    height: gridLayout.cellHeight
+                    radius: 0
+                    color: r0Mouse.containsMouse ? "#484D53" : "#383C41"
+                    border.width: 1
+                    border.color: r0Mouse.containsMouse ? "#5A6066" : "#26292D"
+
+                    MouseArea {
+                        id: r0Mouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                    }
+                }
+            }
+        }
+
+        // =====================================================================
+        // Row 1: BAT (red), GPS (green), COM (yellow), ARM, RTL
+        // =====================================================================
+        Row {
+            width: gridLayout.width
+            height: gridLayout.cellHeight
+            spacing: gridLayout.spacing
+
+            // Col 0: BAT (Red)
+            Rectangle {
+                id: batBtn
+                width: gridLayout.cellWidth
+                height: gridLayout.cellHeight
+                radius: 0
+                color: batMouse.containsMouse ? "#4A2424" : "#3A1E1E"
+                border.width: 1
+                border.color: batMouse.containsMouse ? "#E53935" : "#D32F2F"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "BAT"
+                    font.pixelSize: 11
+                    font.bold: true
+                    color: batMouse.containsMouse ? "#FF6E6E" : "#FF5252"
+                }
+
+                MouseArea {
+                    id: batMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
+
+            // Col 1: GPS (Green)
+            Rectangle {
+                id: gpsBtn
+                width: gridLayout.cellWidth
+                height: gridLayout.cellHeight
+                radius: 0
+                color: gpsMouse.containsMouse ? "#25482D" : "#1E3A24"
+                border.width: 1
+                border.color: gpsMouse.containsMouse ? "#2ECC71" : "#228B22"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "GPS"
+                    font.pixelSize: 11
+                    font.bold: true
+                    color: gpsMouse.containsMouse ? "#69F0AE" : "#47FF3D"
+                }
+
+                MouseArea {
+                    id: gpsMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
+
+            // Col 2: COM (Yellow)
+            Rectangle {
+                id: comBtn
+                width: gridLayout.cellWidth
+                height: gridLayout.cellHeight
+                radius: 0
+                color: comMouse.containsMouse ? "#4A4224" : "#3A351E"
+                border.width: 1
+                border.color: comMouse.containsMouse ? "#FFD54F" : "#FBC02D"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "COM"
+                    font.pixelSize: 11
+                    font.bold: true
+                    color: comMouse.containsMouse ? "#FFF59D" : "#FFEB3B"
+                }
+
+                MouseArea {
+                    id: comMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                }
+            }
+
+            // Col 3: ARM Button with green indicator like the last row
+            Rectangle {
+                id: armBtn
+                width: gridLayout.cellWidth
+                height: gridLayout.cellHeight
+                radius: 0
+                color: root.isArmed ? "#2D3135" : (armMouse.containsMouse ? "#484D53" : "#383C41")
+                border.width: 1
+                border.color: armMouse.containsMouse ? "#5A6066" : "#26292D"
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: -3
+                    text: "ARM"
+                    font.pixelSize: 11
+                    font.bold: true
+                    color: root.isArmed ? "#FFFFFF" : (armMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
+                }
+
+                // Green indicator showing whether it is active
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 5
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 28
+                    height: 4
+                    radius: 0
+                    color: root.isArmed ? "#00FF66" : "#1C201E"
+                    border.width: 0
+                }
+
+                MouseArea {
+                    id: armMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.isArmed = !root.isArmed
+                        root.armClicked(root.isArmed)
+                    }
+                }
+            }
+
+            // Col 4: RTL Button with green indicator like the last row
+            Rectangle {
+                id: rtlBtn
+                width: gridLayout.cellWidth
+                height: gridLayout.cellHeight
+                radius: 0
+                color: root.isRtl ? "#2D3135" : (rtlMouse.containsMouse ? "#484D53" : "#383C41")
+                border.width: 1
+                border.color: rtlMouse.containsMouse ? "#5A6066" : "#26292D"
+
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenterOffset: -3
+                    text: "RTL"
+                    font.pixelSize: 11
+                    font.bold: true
+                    color: root.isRtl ? "#FFFFFF" : (rtlMouse.containsMouse ? "#FFFFFF" : "#B5B8BC")
+                }
+
+                // Green indicator showing whether it is active
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 5
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: 28
+                    height: 4
+                    radius: 0
+                    color: root.isRtl ? "#00FF66" : "#1C201E"
+                    border.width: 0
+                }
+
+                MouseArea {
+                    id: rtlMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        root.isRtl = !root.isRtl
+                        root.rtlClicked(root.isRtl)
+                    }
+                }
+            }
+        }
+
+        // =====================================================================
+        // Row 2: 5 fleet channel buttons (Drishti, Rakshak, Sagar, Jatayu, Garud)
+        // =====================================================================
+        Row {
+            width: gridLayout.width
+            height: gridLayout.cellHeight
+            spacing: gridLayout.spacing
 
             Repeater {
                 model: root.drones
@@ -54,8 +265,8 @@ Panel {
 
                     readonly property bool isSelected: root.selectedDroneIndex === btnItem.modelData.id
 
-                    width: buttonRow.btnWidth
-                    height: buttonRow.height
+                    width: gridLayout.cellWidth
+                    height: gridLayout.cellHeight
                     radius: 0
 
                     // Cockpit ash button color
