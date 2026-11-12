@@ -1,156 +1,129 @@
-#include <MavOps/flog/flog.hpp>
-#include <mavsdk/log_callback.hpp>
-#include <mavsdk/plugins/telemetry/telemetry.hpp>
-
-#include <QCoreApplication>
-#include <QDateTime>
-#include <QDebug>
+#include <MavOps/flog/internal.hpp>
+#include <algorithm>
 #include <QMetaObject>
-#include <QPointer>
 #include <QStringList>
-#include <QTime>
 #include <QVariant>
-
-#include <deque>
-#include <filesystem>
-#include <mutex>
-#include <string>
 
 using namespace mavsdk;
 
-struct FlogContext {
-    QPointer<QObject> target{nullptr};
-    std::shared_ptr<System> system{nullptr};
-    std::unique_ptr<Telemetry> telemetry{nullptr};
-    std::deque<QString> logBuffer{};
-    std::mutex mutex{};
-    bool initialized{false};
-};
-
-static FlogContext &get_flog_context()
+FlogContext &get_flog_context()
 {
     static FlogContext s_ctx{};
     return s_ctx;
 }
 
-void appendFlogMessage(const QString &msg)
+FlogSlot &get_flog_slot(int droneId)
 {
-    auto &ctx = get_flog_context();
+    int idx = std::clamp(droneId - 1, 0, 4);
+    return get_flog_context().flogSlots[idx];
+}
+
+QObject *find_flog_view(QObject *root)
+{
+    if (!root)
+        return nullptr;
+    if (root->objectName() == QLatin1String("flightLogView"))
+        return root;
+    QObject *target = root->findChild<QObject *>(QStringLiteral("flightLogView"));
+    if (target)
+        return target;
+    const auto children = root->findChildren<QObject *>();
+    for (auto *child : children) {
+        if (child->objectName() == QLatin1String("flightLogView"))
+            return child;
+    }
+    return nullptr;
+}
+
+void appendFlogMessage(int droneId, const QString &msg)
+{
+    if (droneId < 1 || droneId > 5)
+        return;
+    auto &slot = get_flog_slot(droneId);
     {
-        std::lock_guard<std::mutex> lock(ctx.mutex);
-        ctx.logBuffer.push_back(msg);
-        if (ctx.logBuffer.size() > 1000) {
-            ctx.logBuffer.pop_front();
-        }
+        std::lock_guard<std::mutex> lock(slot.mutex);
+        slot.logBuffer.push_back(msg);
+        if (slot.logBuffer.size() > 1000)
+            slot.logBuffer.pop_front();
     }
 
-    if (ctx.target) {
+    auto &ctx = get_flog_context();
+    if (droneId == ctx.activeDroneId && ctx.target) {
         QPointer<QObject> target = ctx.target;
         QMetaObject::invokeMethod(target, [target, msg]() {
-            if (target) {
+            if (target)
                 QMetaObject::invokeMethod(target.data(), "appendLog", Q_ARG(QVariant, msg));
-            }
         }, Qt::QueuedConnection);
     }
 }
 
-void initMavsdkLogging()
+void selectFlogDrone(int droneId)
 {
-    auto &ctx = get_flog_context();
-    if (ctx.initialized)
+    if (droneId < 1 || droneId > 5)
         return;
-    ctx.initialized = true;
+    auto &ctx = get_flog_context();
+    ctx.activeDroneId = droneId;
+    if (!ctx.target)
+        return;
 
-    mavsdk::log::subscribe([](mavsdk::log::Level level, const std::string &message, const std::string &file, int line) -> bool {
-        const char *lvlStr = "Info ";
-        switch (level) {
-        case mavsdk::log::Level::Debug: lvlStr = "Debug"; break;
-        case mavsdk::log::Level::Info:  lvlStr = "Info "; break;
-        case mavsdk::log::Level::Warn:  lvlStr = "Warn "; break;
-        case mavsdk::log::Level::Err:   lvlStr = "Err  "; break;
-        }
-
-        std::string filename = std::filesystem::path(file).filename().string();
-        QString timeStr = QTime::currentTime().toString(QStringLiteral("hh:mm:ss"));
-        QString formatted = QStringLiteral("[%1|%2] %3 (%4:%5)")
-            .arg(timeStr, QString::fromLatin1(lvlStr), QString::fromStdString(message), QString::fromStdString(filename))
-            .arg(line);
-
-        appendFlogMessage(formatted);
-        return false;
-    });
-}
-
-static QObject *find_flog_view(QObject *root)
-{
-    if (!root)
-        return nullptr;
-
-    if (root->objectName() == QLatin1String("flightLogView"))
-        return root;
-
-    QObject *target = root->findChild<QObject *>(QStringLiteral("flightLogView"));
-    if (target)
-        return target;
-
-    const auto children = root->findChildren<QObject *>();
-    for (auto *child : children) {
-        if (child->objectName() == QLatin1String("flightLogView")) {
-            return child;
-        }
+    auto &slot = get_flog_slot(droneId);
+    QStringList lines;
+    {
+        std::lock_guard<std::mutex> lock(slot.mutex);
+        lines.reserve(static_cast<qsizetype>(slot.logBuffer.size()));
+        for (const auto &item : slot.logBuffer)
+            lines.append(item);
     }
 
-    return nullptr;
+    QPointer<QObject> target = ctx.target;
+    QMetaObject::invokeMethod(target, [target, lines]() {
+        if (target)
+            QMetaObject::invokeMethod(target.data(), "setLogLines", Q_ARG(QVariant, QVariant::fromValue(lines)));
+    }, Qt::QueuedConnection);
 }
 
-bool attachSubDisplayFlog(QObject *window, std::shared_ptr<System> system)
+void resetFlog(int droneId)
 {
-    if (!window)
-        return false;
-
-    QObject *target = find_flog_view(window);
-    if (!target) {
-        qWarning() << "attachSubDisplayFlog: flightLogView object not found in window hierarchy.";
-        return false;
+    if (droneId < 1 || droneId > 5)
+        return;
+    auto &slot = get_flog_slot(droneId);
+    {
+        std::lock_guard<std::mutex> lock(slot.mutex);
+        slot.logBuffer.clear();
     }
 
     auto &ctx = get_flog_context();
-    ctx.target = target;
-    ctx.system = system;
-
-    QStringList initialLogs;
-    {
-        std::lock_guard<std::mutex> lock(ctx.mutex);
-        initialLogs.reserve(static_cast<qsizetype>(ctx.logBuffer.size()));
-        for (const auto &item : ctx.logBuffer) {
-            initialLogs.append(item);
-        }
+    if (droneId == ctx.activeDroneId && ctx.target) {
+        QPointer<QObject> target = ctx.target;
+        QMetaObject::invokeMethod(target, [target]() {
+            if (target)
+                QMetaObject::invokeMethod(target.data(), "setLogLines", Q_ARG(QVariant, QVariant::fromValue(QStringList{})));
+        }, Qt::QueuedConnection);
     }
+}
 
-    QMetaObject::invokeMethod(target, [target, initialLogs]() {
-        QMetaObject::invokeMethod(target, "setLogLines", Q_ARG(QVariant, QVariant::fromValue(initialLogs)));
-    }, Qt::QueuedConnection);
+bool attachSubDisplayFlog(QObject *window, std::shared_ptr<System> system, int droneId)
+{
+    Q_UNUSED(system);
+    if (!window || droneId < 1 || droneId > 5)
+        return false;
 
-    if (system) {
-        ctx.telemetry = std::make_unique<Telemetry>(system);
-        ctx.telemetry->subscribe_status_text([](Telemetry::StatusText status_text) {
-            QString timeStr = QTime::currentTime().toString(QStringLiteral("hh:mm:ss"));
-            QString msg = QStringLiteral("[%1|MAVLink] %2").arg(timeStr, QString::fromStdString(status_text.text));
-            appendFlogMessage(msg);
-        });
-    }
+    auto &ctx = get_flog_context();
+    if (!ctx.target)
+        ctx.target = find_flog_view(window);
 
-    QObject::connect(target, &QObject::destroyed, []() {
-        detachSubDisplayFlog();
-    });
-
+    if (droneId == ctx.activeDroneId)
+        selectFlogDrone(droneId);
     return true;
 }
 
-void detachSubDisplayFlog()
+void detachSubDisplayFlog(int droneId)
+{
+    Q_UNUSED(droneId);
+}
+
+void detachAllSubDisplayFlog()
 {
     auto &ctx = get_flog_context();
     ctx.target = nullptr;
-    ctx.telemetry.reset();
-    ctx.system.reset();
 }

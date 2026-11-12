@@ -1,23 +1,28 @@
 #include <MavOps/params/internal.hpp>
+#include <MavOps/flog/flog.hpp>
 
-void fetch_fc_params_async()
+using namespace mavsdk;
+
+void fetch_fc_params_async(int droneId)
 {
-    auto &ctx = get_param_context();
-    auto plugin = ctx.paramPlugin;
+    auto &slot = get_param_slot(droneId);
+    auto plugin = slot.paramPlugin;
     if (!plugin) {
-        ctx.statusText = QStringLiteral("FC not connected — displaying curated offline parameters");
-        sync_param_list();
+        slot.statusText = QStringLiteral("FC not connected — displaying curated offline parameters");
+        if (droneId == get_param_context().activeDroneId)
+            sync_param_list();
         return;
     }
 
-    if (ctx.isLoading)
+    if (slot.isLoading)
         return;
 
-    ctx.isLoading = true;
-    ctx.statusText = QStringLiteral("Fetching curated parameters from FC...");
-    sync_param_list();
+    slot.isLoading = true;
+    slot.statusText = QStringLiteral("Fetching curated parameters from FC...");
+    if (droneId == get_param_context().activeDroneId)
+        sync_param_list();
 
-    std::thread([plugin]() {
+    std::thread([plugin, droneId]() {
         try {
             auto all = plugin->get_all_params();
             std::vector<ParamItem> items;
@@ -39,32 +44,33 @@ void fetch_fc_params_async()
                 }
             }
 
-            if (items.empty()) {
+            if (items.empty())
                 load_sample_params(items);
-            }
 
             std::sort(items.begin(), items.end(), [](const ParamItem &a, const ParamItem &b) {
                 return a.name < b.name;
             });
 
-            QMetaObject::invokeMethod(qApp, [items = std::move(items)]() mutable {
-                auto &ctx = get_param_context();
+            QMetaObject::invokeMethod(qApp, [items = std::move(items), droneId]() mutable {
+                auto &s = get_param_slot(droneId);
                 if (!items.empty()) {
-                    ctx.params = std::move(items);
-                    ctx.hasRealParams = true;
-                    ctx.statusText = QStringLiteral("Loaded %1 curated parameters from FC").arg(ctx.params.size());
+                    s.params = std::move(items);
+                    s.hasRealParams = true;
+                    s.statusText = QStringLiteral("Loaded %1 curated parameters from FC").arg(s.params.size());
                 } else {
-                    ctx.statusText = QStringLiteral("FC returned 0 parameters");
+                    s.statusText = QStringLiteral("FC returned 0 parameters");
                 }
-                ctx.isLoading = false;
-                sync_param_list();
+                s.isLoading = false;
+                if (droneId == get_param_context().activeDroneId)
+                    sync_param_list();
             }, Qt::QueuedConnection);
         } catch (const std::exception &e) {
-            QMetaObject::invokeMethod(qApp, [msg = QString::fromUtf8(e.what())]() {
-                auto &ctx = get_param_context();
-                ctx.isLoading = false;
-                ctx.statusText = QStringLiteral("Error fetching parameters: %1").arg(msg);
-                sync_param_list();
+            QMetaObject::invokeMethod(qApp, [msg = QString::fromUtf8(e.what()), droneId]() {
+                auto &s = get_param_slot(droneId);
+                s.isLoading = false;
+                s.statusText = QStringLiteral("Error fetching parameters: %1").arg(msg);
+                if (droneId == get_param_context().activeDroneId)
+                    sync_param_list();
             }, Qt::QueuedConnection);
         }
     }).detach();

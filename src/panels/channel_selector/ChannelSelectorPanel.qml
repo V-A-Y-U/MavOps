@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 
 Panel {
     id: root
+    objectName: "channelSelectorPanel"
 
     radius: 0
     color: "#000000"
@@ -18,6 +19,19 @@ Panel {
     property bool isRtl: false
     signal armClicked(bool armed)
     signal rtlClicked(bool rtl)
+
+    property int connectedMask: 0
+    property color batBorderColor: "#D32F2F"
+    property color batBgColor: "#3A1E1E"
+    property color batTextColor: "#FF5252"
+
+    property color gpsBorderColor: "#228B22"
+    property color gpsBgColor: "#1E3A24"
+    property color gpsTextColor: "#47FF3D"
+
+    property color comBorderColor: "#D32F2F"
+    property color comBgColor: "#3A1E1E"
+    property color comTextColor: "#FF5252"
 
     property string weatherWind: "080° / 12 KT"
     property string weatherTemp: "24°C"
@@ -380,16 +394,16 @@ Panel {
                 width: gridLayout.cellWidth
                 height: gridLayout.cellHeight
                 radius: 0
-                color: batMouse.containsMouse ? "#4A2424" : "#3A1E1E"
+                color: batMouse.containsMouse ? Qt.lighter(root.batBgColor, 1.2) : root.batBgColor
                 border.width: 1
-                border.color: batMouse.containsMouse ? "#E53935" : "#D32F2F"
+                border.color: batMouse.containsMouse ? Qt.lighter(root.batBorderColor, 1.2) : root.batBorderColor
 
                 Text {
                     anchors.centerIn: parent
                     text: "BAT"
                     font.pixelSize: 11
                     font.bold: true
-                    color: batMouse.containsMouse ? "#FF6E6E" : "#FF5252"
+                    color: batMouse.containsMouse ? Qt.lighter(root.batTextColor, 1.2) : root.batTextColor
                 }
 
                 MouseArea {
@@ -405,16 +419,16 @@ Panel {
                 width: gridLayout.cellWidth
                 height: gridLayout.cellHeight
                 radius: 0
-                color: gpsMouse.containsMouse ? "#25482D" : "#1E3A24"
+                color: gpsMouse.containsMouse ? Qt.lighter(root.gpsBgColor, 1.2) : root.gpsBgColor
                 border.width: 1
-                border.color: gpsMouse.containsMouse ? "#2ECC71" : "#228B22"
+                border.color: gpsMouse.containsMouse ? Qt.lighter(root.gpsBorderColor, 1.2) : root.gpsBorderColor
 
                 Text {
                     anchors.centerIn: parent
                     text: "GPS"
                     font.pixelSize: 11
                     font.bold: true
-                    color: gpsMouse.containsMouse ? "#69F0AE" : "#47FF3D"
+                    color: gpsMouse.containsMouse ? Qt.lighter(root.gpsTextColor, 1.2) : root.gpsTextColor
                 }
 
                 MouseArea {
@@ -430,16 +444,16 @@ Panel {
                 width: gridLayout.cellWidth
                 height: gridLayout.cellHeight
                 radius: 0
-                color: comMouse.containsMouse ? "#4A4224" : "#3A351E"
+                color: comMouse.containsMouse ? Qt.lighter(root.comBgColor, 1.2) : root.comBgColor
                 border.width: 1
-                border.color: comMouse.containsMouse ? "#FFD54F" : "#FBC02D"
+                border.color: comMouse.containsMouse ? Qt.lighter(root.comBorderColor, 1.2) : root.comBorderColor
 
                 Text {
                     anchors.centerIn: parent
                     text: "COM"
                     font.pixelSize: 11
                     font.bold: true
-                    color: comMouse.containsMouse ? "#FFF59D" : "#FFEB3B"
+                    color: comMouse.containsMouse ? Qt.lighter(root.comTextColor, 1.2) : root.comTextColor
                 }
 
                 MouseArea {
@@ -549,6 +563,7 @@ Panel {
                     required property int index
 
                     readonly property bool isSelected: root.selectedDroneIndex === btnItem.modelData.id
+                    readonly property bool isConnected: (root.connectedMask & (1 << (btnItem.modelData.id - 1))) !== 0
 
                     width: gridLayout.cellWidth
                     height: gridLayout.cellHeight
@@ -557,6 +572,18 @@ Panel {
                     color: isSelected ? "#2D3135" : (btnMouse.containsMouse ? "#484D53" : "#383C41")
                     border.width: 1
                     border.color: btnMouse.containsMouse ? "#5A6066" : "#26292D"
+
+                    Rectangle {
+                        anchors.top: parent.top
+                        anchors.topMargin: 4
+                        anchors.right: parent.right
+                        anchors.rightMargin: 4
+                        width: 5
+                        height: 5
+                        radius: 2.5
+                        color: btnItem.isConnected ? "#00FF66" : "#444950"
+                        border.width: 0
+                    }
 
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter

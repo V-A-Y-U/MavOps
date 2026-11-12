@@ -1,10 +1,10 @@
 #pragma once
 
 #include <memory>
+#include <QObject>
 #include <QString>
 #include <mavsdk.hpp>
 
-class QObject;
 using namespace mavsdk;
 
 struct HudTelemetryData {
@@ -25,9 +25,11 @@ struct HudTelemetryData {
     double turnRate{0.0};
 };
 
-bool attachHudTelemetry(QObject *window, std::shared_ptr<System> system);
-void detachHudTelemetry();
-HudTelemetryData getHudTelemetryData();
-
-QString calculateFlightTime();
+bool attachHudTelemetry(QObject *window, std::shared_ptr<System> system, int droneId);
+void detachHudTelemetry(int droneId);
+void detachAllHudTelemetry();
+void selectHudDrone(int droneId);
+int get_active_hud_drone_id();
+HudTelemetryData getHudTelemetryData(int droneId);
+QString calculateFlightTime(int droneId);
 void setHudTargetAltitude(double alt);

@@ -47,7 +47,7 @@ void sync_hud_all_properties()
     if (!target)
         return;
 
-    const auto &d = ctx.data;
+    const auto &d = get_telem_slot(ctx.activeDroneId).data;
     QMetaObject::invokeMethod(target, [target, d]() {
         target->setProperty("roll", d.roll);
         target->setProperty("pitch", d.pitch);

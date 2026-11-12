@@ -51,11 +51,19 @@ qt_add_executable(mavops
     src/panels/hud/telem/status.cpp
     src/panels/hud/telem/updater.cpp
 
+    src/panels/fleet/fleet.cpp
+    src/panels/fleet/fleet_context.cpp
+    src/panels/fleet/fleet_sync.cpp
+    src/panels/fleet/fleet_annunciator.cpp
+    src/panels/fleet/fleet_actions.cpp
+    src/panels/fleet/fleet_listener.cpp
+
     src/panels/sub_display/params/params.cpp
     src/panels/sub_display/params/sync.cpp
     src/panels/sub_display/params/updater.cpp
     src/panels/sub_display/params/sample.cpp
     src/panels/sub_display/flog/flog.cpp
+    src/panels/sub_display/flog/logger.cpp
 
     src/panels/map/map_view.cpp
     src/panels/map/fence/parser.cpp
@@ -68,8 +76,13 @@ qt_add_executable(mavops
     src/panels/map/geotag/drone.cpp
 
     include/MavOps/hud/telem.hpp
+    include/MavOps/hud/internal.hpp
+    include/MavOps/fleet/fleet.hpp
+    include/MavOps/fleet/internal.hpp
     include/MavOps/params/params.hpp
+    include/MavOps/params/internal.hpp
     include/MavOps/flog/flog.hpp
+    include/MavOps/flog/internal.hpp
     include/MavOps/map/fence/parser.hpp
     include/MavOps/map/fence/fence.hpp
     include/MavOps/map/util/utility.hpp

@@ -44,10 +44,11 @@ void sync_param_list()
     if (!target)
         return;
 
+    auto &slot = get_param_slot(ctx.activeDroneId);
     QVariantList qlist;
-    qlist.reserve(static_cast<qsizetype>(ctx.params.size()));
+    qlist.reserve(static_cast<qsizetype>(slot.params.size()));
 
-    for (const auto &item : ctx.params) {
+    for (const auto &item : slot.params) {
         QVariantMap map;
         map[QStringLiteral("name")] = item.name;
         map[QStringLiteral("type")] = item.type;
@@ -55,8 +56,8 @@ void sync_param_list()
         qlist.append(map);
     }
 
-    bool loading = ctx.isLoading;
-    QString status = ctx.statusText;
+    bool loading = slot.isLoading;
+    QString status = slot.statusText;
 
     QMetaObject::invokeMethod(target, [target, qlist, loading, status]() {
         target->setProperty("paramList", qlist);

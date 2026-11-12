@@ -8,6 +8,7 @@
 #include "LicenseResult.h"
 #include "MapQuickView.h"
 #include <MavOps/map/map_view.hpp>
+#include <MavOps/fleet/fleet.hpp>
 #include <MavOps/hud/telem.hpp>
 #include <MavOps/params/params.hpp>
 #include <MavOps/flog/flog.hpp>
@@ -25,9 +26,10 @@ using namespace mavsdk;
 
 int main(int argc, char *argv[])
 {
+    Q_UNUSED(argc);
+    Q_UNUSED(argv);
     initMavsdkLogging();
     QGuiApplication app(argc, argv);
-    const char *connection_url = (argc > 1) ? argv[1] : CONNECTION_URL;
 
     const QString licenseString = "nativelite,3000,rudbcb4p500w,none,XXM9LNBHXPL7RJE15016";
     LicenseResult result = ArcGISRuntimeEnvironment::setLicense(licenseString);
@@ -43,22 +45,6 @@ int main(int argc, char *argv[])
 
     qmlRegisterType<Esri::ArcGISRuntime::MapQuickView>("Esri.Mapping", 1, 0, "MapView");
 
-    Mavsdk mavsdk{Mavsdk::Configuration{ComponentType::GroundStation}};
-    ConnectionResult conn_result = mavsdk.add_any_connection(connection_url);
-    if (conn_result != ConnectionResult::Success) {
-        std::cerr << "Failed to connect to " << connection_url << ": " << conn_result << "\n";
-        return 1;
-    }
-
-    std::cout << "Waiting for autopilot connection...\n";
-    auto opt_system = mavsdk.first_autopilot(5.0);
-    if (!opt_system) {
-        std::cerr << "Timed out waiting for autopilot.\n";
-        return 1;
-    }
-    std::shared_ptr<System> system = opt_system.value();
-    std::cout << "Connected to autopilot system.\n";
-
     QQmlApplicationEngine engine;
     engine.loadFromModule("frontend", "Dashboard");
     if (engine.rootObjects().isEmpty()) return -1;
@@ -73,21 +59,11 @@ int main(int argc, char *argv[])
     if (!drawGeofence(engine.rootObjects().first(), kml_waypoints))
         qWarning() << "Map view not found: the geofence will not be drawn.";
 
-    if (!attachHudTelemetry(engine.rootObjects().first(), system))
-        qWarning() << "HUD view not found: telemetry will not update the HUD.";
-
-    if (!attachSubDisplayParams(engine.rootObjects().first(), system))
-        qWarning() << "SubDisplay param view not found: parameters will not update.";
-
-    if (!attachSubDisplayFlog(engine.rootObjects().first(), system))
-        qWarning() << "SubDisplay flog view not found: stream logs will not update.";
+    if (!init_fleet_manager(engine.rootObjects().first()))
+        qWarning() << "Fleet manager failed to initialize.";
 
     int ret = app.exec();
 
-    detachSubDisplayFlog();
-    detachSubDisplayParams();
-    detachHudTelemetry();
-    system.reset();
-
+    stop_fleet_manager();
     return ret;
 }

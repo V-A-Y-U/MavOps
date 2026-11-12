@@ -3,12 +3,15 @@
 #include <memory>
 #include <QObject>
 #include <QString>
+#include <mavsdk.hpp>
 
-namespace mavsdk {
-class System;
-}
+using namespace mavsdk;
 
 void initMavsdkLogging();
-bool attachSubDisplayFlog(QObject *window, std::shared_ptr<mavsdk::System> system);
-void detachSubDisplayFlog();
-void appendFlogMessage(const QString &msg);
+bool attachSubDisplayFlog(QObject *window, std::shared_ptr<System> system, int droneId);
+void detachSubDisplayFlog(int droneId);
+void detachAllSubDisplayFlog();
+void selectFlogDrone(int droneId);
+void resetFlog(int droneId);
+void appendFlogMessage(int droneId, const QString &msg);
+void appendGlobalFlog(const QString &msg);

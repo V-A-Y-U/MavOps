@@ -2,10 +2,10 @@
 
 #include <memory>
 #include <vector>
+#include <QObject>
 #include <QString>
 #include <mavsdk.hpp>
 
-class QObject;
 using namespace mavsdk;
 
 struct ParamItem {
@@ -20,8 +20,9 @@ enum ParamType {
     PARAM_TYPE_CUSTOM = 2
 };
 
-bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system);
-void detachSubDisplayParams();
-void refreshFcParams();
-
-std::vector<ParamItem> getFcParamList();
+bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system, int droneId);
+void detachSubDisplayParams(int droneId);
+void detachAllSubDisplayParams();
+void selectParamsDrone(int droneId);
+void refreshFcParams(int droneId);
+std::vector<ParamItem> getFcParamList(int droneId);

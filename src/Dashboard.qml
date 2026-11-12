@@ -52,6 +52,8 @@ Window {
     }
 
     ChannelSelectorPanel {
+        id: channelSelectorPanel
+        objectName: "channelSelectorPanel"
         x: window.rightX
         y: cameraPanel.y + cameraPanel.height + window.gap
         width: window.rightWidth
