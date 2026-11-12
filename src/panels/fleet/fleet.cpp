@@ -3,6 +3,7 @@
 #include <MavOps/hud/telem.hpp>
 #include <MavOps/params/params.hpp>
 #include <MavOps/flog/flog.hpp>
+#include <QDateTime>
 #include <QVariant>
 
 using namespace mavsdk;
@@ -50,15 +51,44 @@ bool init_fleet_manager(QObject *window)
             auto &slot = ctx.droneSlots[activeIdx];
 
             bool qmlArmed = panel->property("isArmed").toBool();
-            if (qmlArmed != slot.isArmed) {
-                arm_active_drone(qmlArmed);
-                slot.isArmed = qmlArmed;
+            bool effectiveArmed = slot.isArmed || slot.isArmPending;
+            if (qmlArmed != effectiveArmed) {
+                if (slot.isConnected) {
+                    if (qmlArmed) {
+                        slot.isArmPending = true;
+                        slot.armRequestTimeMs = QDateTime::currentMSecsSinceEpoch();
+                        arm_active_drone(true);
+                    } else {
+                        slot.isArmPending = false;
+                        slot.isArmed = false;
+                        arm_active_drone(false);
+                    }
+                } else {
+                    slot.isArmed = false;
+                    slot.isArmPending = false;
+                    panel->setProperty("isArmed", false);
+                }
+            }
+
+            if (slot.isArmPending) {
+                if (slot.isArmed) {
+                    slot.isArmPending = false;
+                } else if (QDateTime::currentMSecsSinceEpoch() - slot.armRequestTimeMs >= 1000) {
+                    slot.isArmPending = false;
+                    slot.isArmed = false;
+                    panel->setProperty("isArmed", false);
+                }
             }
 
             bool qmlRtl = panel->property("isRtl").toBool();
             if (qmlRtl != slot.isRtl) {
-                rtl_active_drone(qmlRtl);
-                slot.isRtl = qmlRtl;
+                if (slot.isConnected) {
+                    rtl_active_drone(qmlRtl);
+                    slot.isRtl = qmlRtl;
+                } else {
+                    slot.isRtl = false;
+                    panel->setProperty("isRtl", false);
+                }
             }
 
             sync_active_drone_annunciators();

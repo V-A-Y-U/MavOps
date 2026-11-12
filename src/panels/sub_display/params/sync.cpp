@@ -22,9 +22,10 @@ void fetch_fc_params_async(int droneId)
     if (droneId == get_param_context().activeDroneId)
         sync_param_list();
 
-    std::thread([plugin, droneId]() {
+    std::thread([plugin, droneId]() mutable {
         try {
             auto all = plugin->get_all_params();
+            plugin.reset();
             std::vector<ParamItem> items;
             items.reserve(256);
 
@@ -56,6 +57,7 @@ void fetch_fc_params_async(int droneId)
                 if (!items.empty()) {
                     s.params = std::move(items);
                     s.hasRealParams = true;
+                    cache_param_qlist(s);
                     s.statusText = QStringLiteral("Loaded %1 curated parameters from FC").arg(s.params.size());
                 } else {
                     s.statusText = QStringLiteral("FC returned 0 parameters");

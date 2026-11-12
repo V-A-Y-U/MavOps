@@ -66,6 +66,7 @@ Window {
         width: window.leftWidth
         height: window.subDisplayHeight
 
+        activeDroneId: controlPanel.selectedDroneIndex
         altitude: hudPanel.altitude
         groundspeed: hudPanel.groundspeed
         airspeed: hudPanel.airspeed

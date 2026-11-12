@@ -8,6 +8,7 @@ Panel {
     border.width: 0
 
     property string currentTab: "TELEM"
+    property int activeDroneId: 1
     signal tabSelected(string tab)
 
     property real altitude: 0.0
@@ -41,8 +42,10 @@ Panel {
         }
 
         TelemGraphView {
+            objectName: "telemGraphView"
             anchors.fill: parent
             visible: root.currentTab === "TELEM"
+            activeDroneId: root.activeDroneId
             altitude: root.altitude
             groundspeed: root.groundspeed
             batteryVoltage: root.batteryVoltage

@@ -50,6 +50,7 @@ qt_add_executable(mavops
     src/panels/hud/telem/motion.cpp
     src/panels/hud/telem/status.cpp
     src/panels/hud/telem/updater.cpp
+    src/panels/hud/telem/history.cpp
 
     src/panels/fleet/fleet.cpp
     src/panels/fleet/context.cpp

@@ -18,6 +18,7 @@ Panel {
 
     property bool isArmed: false
     property bool isRtl: false
+    property bool isConnected: false
     signal armClicked(bool armed)
     signal rtlClicked(bool rtl)
 
@@ -68,6 +69,7 @@ Panel {
 
             isArmed: root.isArmed
             isRtl: root.isRtl
+            isConnected: root.isConnected || ((root.connectedMask & (1 << (root.selectedDroneIndex - 1))) !== 0)
 
             onArmClicked: function(armed) {
                 root.isArmed = armed

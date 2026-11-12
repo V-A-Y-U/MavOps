@@ -54,8 +54,10 @@ bool attachHudTelemetry(QObject *window, std::shared_ptr<System> system, int dro
     init_status_subscriptions(*slot.telemetry, droneId);
     request_native_rates(*slot.telemetry);
 
-    if (droneId == ctx.activeDroneId)
+    if (droneId == ctx.activeDroneId) {
         sync_hud_all_properties();
+        sync_telem_graph_history(droneId);
+    }
 
     if (!ctx.flightTimer && ctx.hudTarget) {
         QMetaObject::invokeMethod(qApp, []() {
@@ -79,6 +81,7 @@ void selectHudDrone(int droneId)
     auto &ctx = get_telem_context();
     ctx.activeDroneId = droneId;
     sync_hud_all_properties();
+    sync_telem_graph_history(droneId);
 }
 
 void detachHudTelemetry(int droneId)

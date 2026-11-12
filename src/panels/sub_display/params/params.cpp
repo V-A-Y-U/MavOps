@@ -29,8 +29,10 @@ bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system, int
     if (system)
         slot.paramPlugin = std::make_shared<Param>(system);
 
-    if (!slot.hasRealParams && slot.params.empty())
+    if (!slot.hasRealParams && slot.params.empty()) {
         load_sample_params(slot.params);
+        cache_param_qlist(slot);
+    }
 
     if (droneId == ctx.activeDroneId)
         sync_param_list();

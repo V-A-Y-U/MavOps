@@ -2,6 +2,7 @@ import QtQuick
 
 Rectangle {
     id: root
+    objectName: "telemGraphView"
 
     property real altitude: 0.0
     property real groundspeed: 0.0
@@ -18,6 +19,8 @@ Rectangle {
     property bool showPitch: true
     property bool showRoll: true
 
+    property int activeDroneId: 1
+
     property var altHistory: []
     property var velHistory: []
     property var batHistory: []
@@ -25,50 +28,29 @@ Rectangle {
     property var pitchHistory: []
     property var rollHistory: []
 
+    function setHistory(alt, vel, bat, hdg, pitch, roll) {
+        root.altHistory = alt || [];
+        root.velHistory = vel || [];
+        root.batHistory = bat || [];
+        root.hdgHistory = hdg || [];
+        root.pitchHistory = pitch || [];
+        root.rollHistory = roll || [];
+        if (root.visible) {
+            canvas.requestPaint();
+        }
+    }
+
+    onVisibleChanged: {
+        if (visible) {
+            canvas.requestPaint();
+        }
+    }
+
     color: "#000000"
     border.width: 1
     border.color: "#2E2E2E"
     radius: 0
     clip: true
-
-    Component.onCompleted: {
-        root.sampleTelemetry();
-    }
-
-    Timer {
-        id: sampleTimer
-        interval: 1000
-        running: true
-        repeat: true
-        onTriggered: {
-            root.sampleTelemetry();
-        }
-    }
-
-    function sampleTelemetry() {
-        var curAlt = root.altitude;
-        var curVel = root.groundspeed;
-        var curBatVolt = root.batteryVoltage;
-        var curHdg = root.heading;
-        var curPitch = root.pitch;
-        var curRoll = root.roll;
-
-        function pushSample(arr, val) {
-            var next = arr.slice();
-            next.push(val);
-            if (next.length > 60) next.shift();
-            return next;
-        }
-
-        root.altHistory = pushSample(root.altHistory, curAlt);
-        root.velHistory = pushSample(root.velHistory, curVel);
-        root.batHistory = pushSample(root.batHistory, curBatVolt);
-        root.hdgHistory = pushSample(root.hdgHistory, curHdg);
-        root.pitchHistory = pushSample(root.pitchHistory, curPitch);
-        root.rollHistory = pushSample(root.rollHistory, curRoll);
-
-        canvas.requestPaint();
-    }
 
     function normalizeProfile(profId, val) {
         var norm = 0.0;

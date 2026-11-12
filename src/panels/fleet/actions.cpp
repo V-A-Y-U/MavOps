@@ -12,15 +12,8 @@ void select_active_drone(int droneId)
     if (ctx.activeDroneId == droneId)
         return;
 
-    qInfo() << "Switching active drone from" << ctx.activeDroneId << "to" << droneId;
     ctx.activeDroneId = droneId;
     sync_active_drone_all();
-
-    if (ctx.window) {
-        auto telem = getHudTelemetryData(droneId);
-        int idx = drone_id_to_index(droneId);
-        drawFleetDrone(ctx.window, droneId, ctx.droneSlots[idx].name, 0.0, 0.0, telem.heading, true);
-    }
 }
 
 void arm_active_drone(bool arm)
@@ -29,8 +22,8 @@ void arm_active_drone(bool arm)
     int idx = drone_id_to_index(ctx.activeDroneId);
     auto &slot = ctx.droneSlots[idx];
 
-    if (!slot.action) {
-        qWarning() << "arm_active_drone: No action plugin for drone" << slot.name;
+    if (!slot.action || !slot.isConnected) {
+        qWarning() << "arm_active_drone: drone" << slot.name << "is not connected";
         return;
     }
 
@@ -53,8 +46,8 @@ void rtl_active_drone(bool rtl)
     int idx = drone_id_to_index(ctx.activeDroneId);
     auto &slot = ctx.droneSlots[idx];
 
-    if (!slot.action) {
-        qWarning() << "rtl_active_drone: No action plugin for drone" << slot.name;
+    if (!slot.action || !slot.isConnected) {
+        qWarning() << "rtl_active_drone: drone" << slot.name << "is not connected";
         return;
     }
 

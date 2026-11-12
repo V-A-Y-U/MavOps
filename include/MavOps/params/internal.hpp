@@ -23,6 +23,7 @@ struct ParamSlot {
     std::shared_ptr<System> system{nullptr};
     std::shared_ptr<Param> paramPlugin{nullptr};
     std::vector<ParamItem> params{};
+    QVariantList qlist{};
     bool isLoading{false};
     bool hasRealParams{false};
     QString statusText{QStringLiteral("Ready")};
@@ -45,3 +46,4 @@ void sync_param_list();
 void load_sample_params(std::vector<ParamItem> &out);
 bool is_curated_fc_param(const std::string &name);
 void fetch_fc_params_async(int droneId);
+void cache_param_qlist(ParamSlot &slot);

@@ -5,20 +5,23 @@ Item {
     id: root
     objectName: "flightLogView"
 
+    property var logLines: []
+
     function setLogLines(lines) {
-        logModel.clear();
-        for (var i = 0; i < lines.length; i++) {
-            logModel.append({ "logText": lines[i] });
-        }
-        logListView.positionViewAtEnd();
+        root.logLines = lines || [];
+        Qt.callLater(function() {
+            logListView.positionViewAtEnd();
+        });
     }
 
     function appendLog(line) {
-        logModel.append({ "logText": line });
-        if (logModel.count > 1000) {
-            logModel.remove(0);
-        }
-        logListView.positionViewAtEnd();
+        var next = root.logLines.slice();
+        next.push(line);
+        if (next.length > 1000) next.shift();
+        root.logLines = next;
+        Qt.callLater(function() {
+            logListView.positionViewAtEnd();
+        });
     }
 
     Rectangle {
@@ -31,43 +34,13 @@ Item {
         clip: true
 
         Rectangle {
-            id: tableLeftBorder
-            anchors.left: parent.left
-            anchors.top: parent.top
-            anchors.bottom: parent.bottom
-            width: 1
-            color: "#2E2E2E"
-            z: 10
-        }
-
-        Rectangle {
-            id: tableBottomBorder
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
-            height: 1
-            color: "#2E2E2E"
-            z: 10
-        }
-
-        Rectangle {
-            id: tableOuterFrame
-            anchors.fill: parent
-            color: "transparent"
-            border.width: 1
-            border.color: "#2E2E2E"
-            radius: 0
-            z: 10
-        }
-
-        Rectangle {
             id: headerBar
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
             height: 22
             color: "#161616"
-            radius: 0
+            z: 5
 
             Rectangle {
                 anchors.bottom: parent.bottom
@@ -84,18 +57,13 @@ Item {
                 spacing: 6
 
                 Rectangle {
-                    width: 5
-                    height: 5
-                    color: "#00E5FF"
-                    radius: 0
+                    width: 6; height: 6; color: "#00FF66"; radius: 0
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
                 Text {
                     text: "MAVLINK STREAM LOGS"
-                    font.bold: true
-                    font.pixelSize: 11
-                    color: "#FFFFFF"
+                    font.bold: true; font.pixelSize: 11; color: "#FFFFFF"
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }
@@ -104,15 +72,9 @@ Item {
                 anchors.right: parent.right
                 anchors.rightMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
-                text: logModel.count + " LINES"
-                font.pixelSize: 11
-                font.family: "monospace"
-                color: "#666666"
+                text: root.logLines.length + " LINES"
+                font.pixelSize: 11; font.family: "monospace"; color: "#666666"
             }
-        }
-
-        ListModel {
-            id: logModel
         }
 
         ListView {
@@ -123,12 +85,7 @@ Item {
             anchors.bottom: parent.bottom
             anchors.margins: 4
             clip: true
-
-            model: logModel
-
-            onCountChanged: {
-                logListView.positionViewAtEnd();
-            }
+            model: root.logLines
 
             ScrollBar.vertical: ScrollBar {
                 id: vbar
@@ -154,25 +111,19 @@ Item {
 
                 Text {
                     id: lineText
-                    anchors.left: parent.left
-                    anchors.leftMargin: 6
-                    anchors.right: parent.right
-                    anchors.rightMargin: 6
+                    anchors.left: parent.left; anchors.leftMargin: 6
+                    anchors.right: parent.right; anchors.rightMargin: 6
                     anchors.verticalCenter: parent.verticalCenter
-                    text: model.logText
-                    font.family: "monospace"
-                    font.pixelSize: 11
-                    wrapMode: Text.NoWrap
-                    elide: Text.ElideNone
+                    text: modelData
+                    font.family: "monospace"; font.pixelSize: 11
+                    wrapMode: Text.NoWrap; elide: Text.ElideNone
 
                     color: {
-                        var t = model.logText;
-                        if (t.indexOf("|Err  ]") !== -1 || t.indexOf("|Error]") !== -1 || t.indexOf("|ERR") !== -1) {
+                        var t = modelData || "";
+                        if (t.indexOf("|Err  ]") !== -1 || t.indexOf("|Error]") !== -1 || t.indexOf("|ERR") !== -1)
                             return "#FF5252";
-                        }
-                        if (t.indexOf("|Warn ]") !== -1 || t.indexOf("|WARN") !== -1) {
+                        if (t.indexOf("|Warn ]") !== -1 || t.indexOf("|WARN") !== -1)
                             return "#FFEB3B";
-                        }
                         return "#FFFFFF";
                     }
                 }
@@ -188,9 +139,8 @@ Item {
                 anchors.centerIn: parent
                 text: "Waiting for MAVLink stream logs..."
                 color: "#555555"
-                font.pixelSize: 11
-                font.family: "monospace"
-                visible: logModel.count === 0
+                font.pixelSize: 11; font.family: "monospace"
+                visible: root.logLines.length === 0
             }
         }
     }

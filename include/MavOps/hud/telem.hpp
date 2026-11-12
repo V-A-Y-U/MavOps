@@ -33,3 +33,4 @@ int get_active_hud_drone_id();
 HudTelemetryData getHudTelemetryData(int droneId);
 QString calculateFlightTime(int droneId);
 void setHudTargetAltitude(double alt);
+void sync_telem_graph_history(int droneId);

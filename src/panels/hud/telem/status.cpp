@@ -65,12 +65,6 @@ QString calculateFlightTime(int droneId)
     return slot.data.flightTime;
 }
 
-void on_flight_timer_tick()
-{
-    for (int i = 1; i <= 5; ++i)
-        calculateFlightTime(i);
-}
-
 void init_status_subscriptions(Telemetry &telem, int droneId)
 {
     telem.subscribe_status_text([droneId](Telemetry::StatusText status_text) {

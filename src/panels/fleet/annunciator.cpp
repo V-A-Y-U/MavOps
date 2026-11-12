@@ -44,14 +44,16 @@ void sync_active_drone_annunciators()
             gpsBorder = QStringLiteral("#FBC02D"); gpsBg = QStringLiteral("#3A351E"); gpsText = QStringLiteral("#FFEB3B");
         }
 
-        armed = slot.isArmed;
+        armed = slot.isArmed || slot.isArmPending;
         rtl = slot.isRtl;
     }
 
     int curId = ctx.activeDroneId;
-    auto applyProps = [panel, curId, mask, batBorder, batBg, batText, gpsBorder, gpsBg, gpsText, comBorder, comBg, comText, armed, rtl]() {
+    bool isConnected = slot.isConnected;
+    auto applyProps = [panel, curId, mask, batBorder, batBg, batText, gpsBorder, gpsBg, gpsText, comBorder, comBg, comText, armed, rtl, isConnected]() {
         panel->setProperty("selectedDroneIndex", curId);
         panel->setProperty("connectedMask", mask);
+        panel->setProperty("isConnected", isConnected);
         panel->setProperty("batBorderColor", batBorder);
         panel->setProperty("batBgColor", batBg);
         panel->setProperty("batTextColor", batText);

@@ -31,6 +31,8 @@ struct DroneSlot {
     bool isConnected{false};
     bool isArmed{false};
     bool isRtl{false};
+    bool isArmPending{false};
+    int64_t armRequestTimeMs{0};
 };
 
 struct FleetContext {
