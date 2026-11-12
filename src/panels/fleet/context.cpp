@@ -36,12 +36,14 @@ QObject *find_channel_panel(QObject *root)
 {
     if (!root)
         return nullptr;
-    if (root->objectName() == QLatin1String("channelSelectorPanel"))
+    if (root->objectName() == QLatin1String("controlPanel"))
         return root;
-    QObject *target = root->findChild<QObject *>(QStringLiteral("channelSelectorPanel"));
-    if (target)
-        return target;
+
     const auto children = root->findChildren<QObject *>();
+    for (auto *child : children) {
+        if (child->objectName() == QLatin1String("controlPanel"))
+            return child;
+    }
     for (auto *child : children) {
         if (child->property("selectedDroneIndex").isValid())
             return child;

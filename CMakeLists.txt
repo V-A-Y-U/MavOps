@@ -52,11 +52,11 @@ qt_add_executable(mavops
     src/panels/hud/telem/updater.cpp
 
     src/panels/fleet/fleet.cpp
-    src/panels/fleet/fleet_context.cpp
-    src/panels/fleet/fleet_sync.cpp
-    src/panels/fleet/fleet_annunciator.cpp
-    src/panels/fleet/fleet_actions.cpp
-    src/panels/fleet/fleet_listener.cpp
+    src/panels/fleet/context.cpp
+    src/panels/fleet/sync.cpp
+    src/panels/fleet/annunciator.cpp
+    src/panels/fleet/actions.cpp
+    src/panels/fleet/listener.cpp
 
     src/panels/sub_display/params/params.cpp
     src/panels/sub_display/params/sync.cpp
@@ -119,7 +119,10 @@ qt_add_qml_module(mavops
         src/panels/hud/StatusOverlay.qml
 
         src/panels/camera/CameraPanel.qml
-        src/panels/channel_selector/ChannelSelectorPanel.qml
+        src/panels/control/ControlPanel.qml
+        src/panels/control/WeatherPanel.qml
+        src/panels/control/AnnunciatorPanel.qml
+        src/panels/control/VehicleSelector.qml
 
         src/panels/sub_display/SubDisplayPanel.qml
         src/panels/sub_display/ParamListView.qml

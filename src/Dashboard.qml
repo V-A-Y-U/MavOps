@@ -51,9 +51,9 @@ Window {
         height: (window.rightTopHeight - window.gap) * 0.65
     }
 
-    ChannelSelectorPanel {
-        id: channelSelectorPanel
-        objectName: "channelSelectorPanel"
+    ControlPanel {
+        id: controlPanel
+        objectName: "controlPanel"
         x: window.rightX
         y: cameraPanel.y + cameraPanel.height + window.gap
         width: window.rightWidth
