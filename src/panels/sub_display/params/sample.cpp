@@ -27,17 +27,11 @@ static bool parse_param_file(const QString &path, std::vector<ParamItem> &items,
             parts = line.split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
         }
 
-        if (parts.size() >= 3) {
+        if (parts.size() >= 2) {
             QString name = parts[0].trimmed().toUpper();
             QString type = parts[1].trimmed().toUpper();
-            QString val = parts[2].trimmed();
-            items.push_back({name, type, val});
-            keys.insert(name.toStdString());
-        } else if (parts.size() == 2) {
-            QString name = parts[0].trimmed().toUpper();
-            QString val = parts[1].trimmed();
-            QString type = val.contains(QLatin1Char('.')) ? QStringLiteral("FLOAT") : QStringLiteral("INT");
-            items.push_back({name, type, val});
+            // Offline/unconnected parameter templates have no values, only names and types
+            items.push_back({name, type, QString()});
             keys.insert(name.toStdString());
         }
     }

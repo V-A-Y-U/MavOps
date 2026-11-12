@@ -66,6 +66,8 @@ qt_add_executable(mavops
     src/panels/sub_display/flog/flog.cpp
     src/panels/sub_display/flog/logger.cpp
 
+    src/panels/control/weather.cpp
+
     src/panels/map/map_view.cpp
     src/panels/map/fence/parser.cpp
     src/panels/map/fence/fence.cpp
@@ -76,6 +78,7 @@ qt_add_executable(mavops
     src/panels/map/geotag/survivor.cpp
     src/panels/map/geotag/drone.cpp
 
+    include/MavOps/control/weather.hpp
     include/MavOps/hud/telem.hpp
     include/MavOps/hud/internal.hpp
     include/MavOps/fleet/fleet.hpp
@@ -137,6 +140,7 @@ qt_add_qml_module(mavops
         assets/fonts/OpenSans-SemiBold.ttf
         assets/params/curated.csv
         assets/fence/mission.kml
+        assets/airports.json
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE

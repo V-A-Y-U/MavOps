@@ -4,22 +4,108 @@ pragma ComponentBehavior: Bound
 
 Rectangle {
     id: weatherRow
+    objectName: "weatherPanel"
     radius: 0
     color: "#000000"
     border.width: 1
     border.color: "#FFFFFF"
     clip: true
 
+    property string icaoCode: "VECC"
+    property string airportName: "Netaji Subhas Chandra Bose International Airport"
+    property real airportDistanceKm: 0.0
+
     property string weatherWind: "080° / 12 KT"
     property string weatherTemp: "24°C"
     property string weatherBaro: "1013 hPa"
     property string weatherVis: "10 KM"
     property string weatherCondition: "CLEAR"
-    property string weatherApiUrl: "https://aviationweather.gov/api/data/metar?ids=VECC&hours=0"
+    property string weatherApiUrl: "https://aviationweather.gov/api/data/metar?ids=" + icaoCode + "&hours=0"
     property int weatherUpdateInterval: 3600000
     property real spacing: 6
 
     readonly property real cellWidth: (width - 4 * spacing) / 5
+
+    function setIcaoCode(code) {
+        if (!code) return;
+        weatherRow.icaoCode = code;
+        weatherRow.fetchWeather();
+    }
+
+    function calculateHaversineDistanceKm(lat1, lon1, lat2, lon2) {
+        var toRad = Math.PI / 180.0;
+        var dLat = (lat2 - lat1) * toRad;
+        var dLon = (lon2 - lon1) * toRad;
+        var rLat1 = lat1 * toRad;
+        var rLat2 = lat2 * toRad;
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(rLat1) * Math.cos(rLat2) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        if (a > 1.0) a = 1.0;
+        if (a < 0.0) a = 0.0;
+        var c = 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0 - a));
+        return 6371.0 * c;
+    }
+
+    property var airportsList: []
+
+    function loadAirports(callback) {
+        if (weatherRow.airportsList && weatherRow.airportsList.length > 0) {
+            if (callback) callback(weatherRow.airportsList);
+            return;
+        }
+        var xhr = new XMLHttpRequest();
+        // Candidate URLs: Qt resource path or relative filesystem path
+        var url = Qt.resolvedUrl("../../../assets/airports.json");
+        xhr.open("GET", url);
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200 || xhr.status === 0) {
+                    try {
+                        weatherRow.airportsList = JSON.parse(xhr.responseText);
+                        if (callback) callback(weatherRow.airportsList);
+                    } catch (e) {
+                        console.error("[WeatherPanel] JSON parse error in airports.json:", e);
+                    }
+                } else {
+                    // Fallback to QRC resource if relative path fails
+                    var qrcXhr = new XMLHttpRequest();
+                    qrcXhr.open("GET", "qrc:/qt/qml/frontend/assets/airports.json");
+                    qrcXhr.onreadystatechange = function() {
+                        if (qrcXhr.readyState === XMLHttpRequest.DONE && (qrcXhr.status === 200 || qrcXhr.status === 0)) {
+                            try {
+                                weatherRow.airportsList = JSON.parse(qrcXhr.responseText);
+                                if (callback) callback(weatherRow.airportsList);
+                            } catch (err) {
+                                console.error("[WeatherPanel] QRC parse error:", err);
+                            }
+                        }
+                    };
+                    qrcXhr.send();
+                }
+            }
+        };
+        xhr.send();
+    }
+
+    function updateClosestAirportFromWaypoint(lat, lon) {
+        loadAirports(function(airports) {
+            if (!airports || airports.length === 0) return;
+            var bestAirport = airports[0];
+            var minD = weatherRow.calculateHaversineDistanceKm(lat, lon, airports[0].lat, airports[0].lon);
+            for (var i = 1; i < airports.length; ++i) {
+                var d = weatherRow.calculateHaversineDistanceKm(lat, lon, airports[i].lat, airports[i].lon);
+                if (d < minD) {
+                    minD = d;
+                    bestAirport = airports[i];
+                }
+            }
+            weatherRow.icaoCode = bestAirport.icao;
+            weatherRow.airportName = bestAirport.name;
+            weatherRow.airportDistanceKm = minD;
+            weatherRow.fetchWeather();
+        });
+    }
 
     function fetchWeather() {
         var xhr = new XMLHttpRequest();

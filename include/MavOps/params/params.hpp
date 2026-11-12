@@ -25,4 +25,5 @@ void detachSubDisplayParams(int droneId);
 void detachAllSubDisplayParams();
 void selectParamsDrone(int droneId);
 void refreshFcParams(int droneId);
+void setParamsDroneConnected(int droneId, bool connected);
 std::vector<ParamItem> getFcParamList(int droneId);

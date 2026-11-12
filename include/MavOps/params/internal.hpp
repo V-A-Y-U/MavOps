@@ -26,6 +26,7 @@ struct ParamSlot {
     QVariantList qlist{};
     bool isLoading{false};
     bool hasRealParams{false};
+    bool isConnected{false};
     QString statusText{QStringLiteral("Ready")};
 };
 

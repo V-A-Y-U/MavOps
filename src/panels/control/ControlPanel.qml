@@ -44,6 +44,7 @@ Panel {
 
         WeatherPanel {
             id: weatherPanel
+            objectName: "weatherPanel"
             width: gridLayout.width
             height: gridLayout.cellHeight
             spacing: gridLayout.spacing

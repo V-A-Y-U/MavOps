@@ -73,9 +73,11 @@ void start_slot_listener(int slotIdx)
             QString timeStr = QTime::currentTime().toString(QStringLiteral("hh:mm:ss"));
             if (!connected) {
                 resetFlog(slot.id);
+                setParamsDroneConnected(slot.id, false);
             } else {
                 QString msg = QStringLiteral("[%1|%2] Connection state: Connected").arg(timeStr, slot.name);
                 appendFlogMessage(slot.id, msg);
+                setParamsDroneConnected(slot.id, true);
             }
 
             sync_active_drone_annunciators();

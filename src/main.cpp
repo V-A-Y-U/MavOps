@@ -14,6 +14,7 @@
 #include <MavOps/flog/flog.hpp>
 #include <Drishti/planner/parser.hpp>
 #include <MavOps/map/fence/fence.hpp>
+#include <MavOps/control/weather.hpp>
 
 #include <iostream>
 #include <mavsdk.hpp>
@@ -58,6 +59,9 @@ int main(int argc, char *argv[])
 
     if (!drawGeofence(engine.rootObjects().first(), kml_waypoints))
         qWarning() << "Map view not found: the geofence will not be drawn.";
+
+    if (!init_weather_service(engine.rootObjects().first(), kml_waypoints))
+        qWarning() << "Weather service failed to initialize.";
 
     if (!init_fleet_manager(engine.rootObjects().first()))
         qWarning() << "Fleet manager failed to initialize.";

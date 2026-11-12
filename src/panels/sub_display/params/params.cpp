@@ -26,18 +26,28 @@ bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system, int
 
     auto &slot = get_param_slot(droneId);
     slot.system = system;
-    if (system)
+    if (system) {
         slot.paramPlugin = std::make_shared<Param>(system);
+        slot.isConnected = true;
+    } else {
+        slot.paramPlugin.reset();
+        slot.isConnected = false;
+        slot.hasRealParams = false;
+    }
 
-    if (!slot.hasRealParams && slot.params.empty()) {
+    if (slot.params.empty()) {
         load_sample_params(slot.params);
+        cache_param_qlist(slot);
+    } else if (!slot.isConnected || !slot.hasRealParams) {
+        for (auto &item : slot.params)
+            item.value.clear();
         cache_param_qlist(slot);
     }
 
     if (droneId == ctx.activeDroneId)
         sync_param_list();
 
-    if (slot.paramPlugin)
+    if (slot.paramPlugin && slot.isConnected)
         fetch_fc_params_async(droneId);
 
     if (!ctx.syncTimer && ctx.target) {
@@ -47,7 +57,9 @@ bool attachSubDisplayParams(QObject *window, std::shared_ptr<System> system, int
                 ctx.syncTimer = new QTimer(ctx.target.data());
                 QObject::connect(ctx.syncTimer, &QTimer::timeout, ctx.target.data(), []() {
                     auto &c = get_param_context();
-                    refreshFcParams(c.activeDroneId);
+                    auto &s = get_param_slot(c.activeDroneId);
+                    if (s.isConnected && s.paramPlugin)
+                        refreshFcParams(c.activeDroneId);
                 });
                 ctx.syncTimer->start(15000);
             }
@@ -62,6 +74,13 @@ void selectParamsDrone(int droneId)
         return;
     auto &ctx = get_param_context();
     ctx.activeDroneId = droneId;
+
+    auto &slot = get_param_slot(droneId);
+    if (!slot.isConnected || !slot.hasRealParams) {
+        for (auto &item : slot.params)
+            item.value.clear();
+        cache_param_qlist(slot);
+    }
     sync_param_list();
 }
 
@@ -72,6 +91,37 @@ void detachSubDisplayParams(int droneId)
     auto &slot = get_param_slot(droneId);
     slot.paramPlugin.reset();
     slot.system.reset();
+    slot.isConnected = false;
+    slot.hasRealParams = false;
+    for (auto &item : slot.params)
+        item.value.clear();
+    cache_param_qlist(slot);
+
+    auto &ctx = get_param_context();
+    if (droneId == ctx.activeDroneId)
+        sync_param_list();
+}
+
+void setParamsDroneConnected(int droneId, bool connected)
+{
+    if (droneId < 1 || droneId > 5)
+        return;
+
+    auto &slot = get_param_slot(droneId);
+    slot.isConnected = connected;
+
+    if (!connected) {
+        slot.hasRealParams = false;
+        slot.statusText = QStringLiteral("Vehicle disconnected");
+        for (auto &item : slot.params)
+            item.value.clear();
+        cache_param_qlist(slot);
+        if (droneId == get_param_context().activeDroneId)
+            sync_param_list();
+    } else {
+        if (slot.paramPlugin)
+            fetch_fc_params_async(droneId);
+    }
 }
 
 void detachAllSubDisplayParams()

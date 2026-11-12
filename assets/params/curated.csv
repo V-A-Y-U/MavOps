@@ -1,132 +1,145 @@
 # MavOps Curated Flight Controller Parameters
-# Format: NAME,TYPE,VALUE,DESCRIPTION
-ARMING_CHECK,INT,1,Pre-arm sensor and safety check bitmask
-BAT1_A_PER_V,FLOAT,36.5000,Battery current shunt scale (A/V)
+# Format: NAME,TYPE,DEFAULT_VALUE,DESCRIPTION
 BAT1_CAPACITY,FLOAT,5200.0000,Battery 1 total capacity (mAh)
+BAT1_I_OVERWRITE,FLOAT,0.0000,Fixed battery 1 current consumption overwrite (A)
 BAT1_N_CELLS,INT,4,Battery 1 series cell count
 BAT1_R_INTERNAL,FLOAT,0.0050,Battery internal resistance (Ohms)
 BAT1_SOURCE,INT,0,Battery monitoring source
 BAT1_V_CHARGED,FLOAT,4.2000,Battery 1 charged cell voltage (V)
-BAT1_V_DIV,FLOAT,15.3000,Battery voltage divider scale
 BAT1_V_EMPTY,FLOAT,3.5000,Battery 1 empty cell voltage (V)
-BAT1_V_LOAD_DROP,FLOAT,0.0700,Battery voltage drop under 100A load (V)
 BAT2_CAPACITY,FLOAT,0.0000,Secondary battery capacity (mAh)
 BAT2_N_CELLS,INT,0,Secondary battery series cell count
+BAT2_SOURCE,INT,-1,Secondary auxiliary battery monitoring hardware source
+BAT_AVRG_CURRENT,FLOAT,15.0000,Expected average multirotor hover current draw (A)
 BAT_CRIT_THR,FLOAT,0.1000,Critical battery capacity threshold ratio
 BAT_EMERGEN_THR,FLOAT,0.0500,Emergency battery threshold ratio
 BAT_LOW_THR,FLOAT,0.2000,Low battery capacity threshold ratio
-CAL_MAG_ROT,INT,0,Primary magnetometer orientation offset
+CAL_MAG0_ROT,INT,-1,Primary external magnetometer board orientation rotation
+CA_ROTOR_COUNT,INT,4,Multicopter configured rotor count (e.g. 4 for quadcopter)
 CBRK_SUPPLY_CHK,INT,0,Power supply validation check breaker
 CBRK_USB_CHK,INT,0,USB arming check circuit breaker
+COM_ARM_CHK_ESCS,INT,0,Validate ESC telemetry readiness before arming
+COM_ARM_HFLT_CHK,INT,1,Enable high-rate hardware fault checks before arming
 COM_ARM_MAG_ANG,FLOAT,30.0000,Maximum magnetic inclination discrepancy
+COM_ARM_MIS_REQ,INT,0,Require loaded and valid mission before arming
 COM_ARM_WO_GPS,INT,0,Allow arming without 3D GPS lock
+COM_DISARM_LAND,FLOAT,2.0000,Delay after landing detection before auto-disarm (s)
+COM_DISARM_PRFLT,FLOAT,10.0000,Timeout to disarm if throttle not raised after arming (s)
 COM_DL_LOSS_T,FLOAT,2.5000,Telemetry data-link loss timeout (s)
+COM_GNSSLOSS_ACT,INT,0,Failsafe action on complete GNSS navigation loss
 COM_LOW_BAT_ACT,INT,1,Low battery threshold action
-COM_OBL_ACT,INT,2,Offboard companion computer loss action
 COM_OBL_RC_ACT,INT,0,Offboard signal loss RC fallback action
-COM_POSCTL_NAVL,INT,1,Action when position control is lost
+COM_POS_FS_ACT,INT,0,Failsafe action on position estimation loss
+COM_POS_LOW_ACT,INT,3,Failsafe action when position accuracy degrades
 COM_RC_LOSS_T,FLOAT,1.5000,RC transmitter signal loss timeout (s)
-DSHOT_CONFIG,INT,600,DShot ESC protocol configuration
-DSHOT_TEL_CFG,INT,1,DShot bidirectional RPM telemetry enable
+COM_SPOOLUP_TIME,FLOAT,1.0000,Multicopter rotor spoolup ramp duration (s)
+CP_DELAY,FLOAT,0.4000,Collision prevention sensor-to-actuation stop delay (s)
+CP_DIST,FLOAT,-1.0000,Collision prevention minimum clearance distance (m)
+CP_GO_NO_DATA,INT,0,Collision prevention action on sensor data timeout
 EKF2_ABIAS_INIT,FLOAT,0.2000,Accelerometer bias initial uncertainty
 EKF2_ACC_NOISE,FLOAT,0.3500,Accelerometer process noise variance
-EKF2_AID_MASK,INT,1,Sensor fusion aiding source bitmask
+EKF2_BARO_CTRL,INT,1,Barometer fusion mode control bitmask
 EKF2_BARO_NOISE,FLOAT,2.0000,Barometer measurement noise variance
 EKF2_DECL_TYPE,INT,7,Automatic lookup vs manual declination
+EKF2_DRAG_CTRL,INT,0,Multicopter rotor bluff body aerodynamic drag aiding
+EKF2_EV_CTRL,INT,0,External vision position and velocity aiding bitmask
 EKF2_GBIAS_INIT,FLOAT,0.0500,Gyroscope bias initial uncertainty
 EKF2_GPS_CHECK,INT,21,GPS signal quality preflight check mask
-EKF2_GPS_POS_X,FLOAT,0.0000,GPS antenna offset forward from CG (m)
-EKF2_GPS_POS_Y,FLOAT,0.0000,GPS antenna offset right from CG (m)
-EKF2_GPS_POS_Z,FLOAT,-0.1500,GPS antenna offset downward from CG (m)
+EKF2_GPS_CTRL,INT,7,GNSS position, velocity, and heading aiding bitmask
 EKF2_GYR_NOISE,FLOAT,0.0150,Gyroscope process noise variance
-EKF2_HGT_MODE,INT,1,Primary altitude source (Baro/GPS/Range)
+EKF2_HGT_REF,INT,1,Primary altitude reference source (0: Baro, 1: GNSS, 2: Range, 3: EV)
+EKF2_IMU_POS_X,FLOAT,0.0000,Primary IMU antenna offset forward from CG (m)
+EKF2_IMU_POS_Y,FLOAT,0.0000,Primary IMU antenna offset right from CG (m)
+EKF2_IMU_POS_Z,FLOAT,0.0000,Primary IMU antenna offset downward from CG (m)
 EKF2_MAG_DECL,FLOAT,0.0000,Manual magnetic declination (deg)
 EKF2_MAG_NOISE,FLOAT,0.0500,Magnetometer measurement noise variance
 EKF2_MAG_TYPE,INT,1,Magnetometer fusion strategy
+EKF2_OF_CTRL,INT,1,Optical flow sensor fusion control
 EKF2_REQ_EPH,FLOAT,2.5000,Maximum horizontal dilution of precision (m)
 EKF2_REQ_EPV,FLOAT,3.5000,Maximum vertical dilution of precision (m)
 EKF2_REQ_NSATS,INT,8,Minimum GPS satellites required for arming
+EKF2_REQ_PDOP,FLOAT,2.5000,Maximum GNSS PDOP dilution of precision threshold
 EKF2_REQ_SACC,FLOAT,0.8000,Maximum GPS speed accuracy threshold (m/s)
-EKF2_RNG_AID,INT,0,Rangefinder altitude assist near ground
 EKF2_RNG_A_HMAX,FLOAT,5.0000,Maximum height for range assist (m)
 EKF2_RNG_A_VMAX,FLOAT,2.0000,Maximum velocity for range assist (m/s)
-EKF2_WIND_NOISE,FLOAT,0.1000,Wind velocity process noise variance
-FD_ESCS_EN,INT,1,ESC telemetry failure detection enable
+EKF2_RNG_CTRL,INT,1,Distance sensor / rangefinder fusion control mode
+EKF2_WIND_NSD,FLOAT,0.0500,Wind velocity process noise spectral density (m/s/sqrt(s))
 FD_FAIL_P,FLOAT,60.0000,Failure detector max pitch angle (deg)
 FD_FAIL_R,FLOAT,60.0000,Failure detector max roll angle (deg)
-FW_AIRSPD_MAX,FLOAT,25.0000,Never-exceed maximum airspeed (m/s)
-FW_AIRSPD_MIN,FLOAT,10.0000,Stall-safe minimum airspeed (m/s)
-FW_AIRSPD_STALL,FLOAT,8.0000,Critical stall warning airspeed (m/s)
-FW_AIRSPD_TRIM,FLOAT,15.0000,Cruise trim airspeed (m/s)
-FW_PR_FF,FLOAT,0.3500,Pitch rate Feed-Forward gain
-FW_PR_I,FLOAT,0.0500,Pitch rate controller I-gain
-FW_PR_P,FLOAT,0.0800,Pitch rate controller P-gain
-FW_P_TC,FLOAT,0.4000,Pitch rate time constant (s)
-FW_RR_FF,FLOAT,0.3000,Roll rate Feed-Forward gain
-FW_RR_I,FLOAT,0.0300,Roll rate controller I-gain
-FW_RR_P,FLOAT,0.0500,Roll rate controller P-gain
-FW_R_TC,FLOAT,0.4000,Roll rate time constant (s)
-FW_T_CLMB_MAX,FLOAT,5.0000,TEECS maximum climb rate (m/s)
-FW_T_PTCH_MAX,FLOAT,25.0000,Maximum climb pitch angle (deg)
-FW_T_PTCH_MIN,FLOAT,-20.0000,Minimum descent pitch angle (deg)
-FW_T_RLL2THR,FLOAT,15.0000,Roll-to-throttle compensation
-FW_T_SINK_MAX,FLOAT,4.0000,TECS maximum sink rate (m/s)
-FW_T_SINK_MIN,FLOAT,1.5000,TECS minimum sink rate (m/s)
-FW_YR_P,FLOAT,0.0500,Yaw rate rudder coordination P-gain
 GF_ACTION,INT,1,Geofence breach action
-GF_COUNT,INT,2,Consecutive fence violations before action
 GF_MAX_HOR_DIST,FLOAT,500.0000,Maximum geofence horizontal radius (m)
 GF_MAX_VER_DIST,FLOAT,120.0000,Maximum geofence vertical altitude (m)
 GF_SOURCE,INT,0,Geofence altitude reference source
-IMU_ACC_CUTOFF,FLOAT,30.0000,Accelerometer low-pass cutoff frequency (Hz)
+IMU_ACCEL_CUTOFF,FLOAT,30.0000,Accelerometer dynamic low-pass filter cutoff frequency (Hz)
+IMU_DGYRO_CUTOFF,FLOAT,20.0000,Gyro derivative low-pass filter cutoff frequency (Hz)
 IMU_GYRO_CUTOFF,FLOAT,80.0000,Gyro low-pass filter cutoff frequency (Hz)
 IMU_GYRO_NF0_BW,FLOAT,20.0000,Harmonic notch filter bandwidth (Hz)
 IMU_GYRO_NF0_FRQ,FLOAT,120.0000,Harmonic notch filter center frequency (Hz)
-MAV_1_RATE,INT,57600,Primary telemetry link baud rate (bps)
+LNDMC_ALT_GND,FLOAT,2.0000,Multicopter ground contact altitude threshold (m)
+LNDMC_ROT_MAX,FLOAT,20.0000,Multicopter max rotation rate for landed detection (deg/s)
+LNDMC_XY_VEL_MAX,FLOAT,1.5000,Multicopter max horizontal speed for landed detection (m/s)
+LNDMC_Z_VEL_MAX,FLOAT,0.2500,Multicopter max vertical descent speed for landed detection (m/s)
+MC_ACRO_R_MAX,FLOAT,100.0000,Multicopter acro mode max roll rate (deg/s)
+MC_AIRMODE,INT,0,Multicopter airmode enable (0: disabled, 1: roll/pitch, 2: roll/pitch/yaw)
+MC_BAT_SCALE_EN,INT,0,Multicopter battery voltage compensation enable
+MC_MAN_TILT_TAU,FLOAT,0.0000,Multicopter manual tilt filter time constant (s)
+MC_ORBIT_YAW_MOD,INT,0,Multicopter orbit yaw behavior mode
 MC_PITCHRATE_D,FLOAT,0.0030,Pitch angular rate D-gain
 MC_PITCHRATE_FF,FLOAT,0.0000,Pitch angular rate Feed-Forward gain
 MC_PITCHRATE_I,FLOAT,0.2000,Pitch angular rate I-gain
+MC_PITCHRATE_K,FLOAT,1.0000,Multicopter pitch rate gain scale factor
 MC_PITCHRATE_MAX,FLOAT,220.0000,Maximum pitch rate limit (deg/s)
 MC_PITCHRATE_P,FLOAT,0.1500,Pitch angular rate P-gain
 MC_PITCH_P,FLOAT,6.5000,Pitch attitude angle P-gain
+MC_PR_INT_LIM,FLOAT,0.3000,Multicopter pitch rate controller integrator limit
 MC_ROLLRATE_D,FLOAT,0.0030,Roll angular rate D-gain
 MC_ROLLRATE_FF,FLOAT,0.0000,Roll angular rate Feed-Forward gain
 MC_ROLLRATE_I,FLOAT,0.2000,Roll angular rate I-gain
+MC_ROLLRATE_K,FLOAT,1.0000,Multicopter roll rate gain scale factor
 MC_ROLLRATE_MAX,FLOAT,220.0000,Maximum roll rate limit (deg/s)
 MC_ROLLRATE_P,FLOAT,0.1500,Roll angular rate P-gain
 MC_ROLL_P,FLOAT,6.5000,Roll attitude angle P-gain
+MC_RR_INT_LIM,FLOAT,0.3000,Multicopter roll rate controller integrator limit
 MC_YAWRATE_D,FLOAT,0.0000,Yaw angular rate D-gain
 MC_YAWRATE_FF,FLOAT,0.0000,Yaw angular rate Feed-Forward gain
 MC_YAWRATE_I,FLOAT,0.1000,Yaw angular rate I-gain
+MC_YAWRATE_K,FLOAT,1.0000,Multicopter yaw rate gain scale factor
 MC_YAWRATE_MAX,FLOAT,180.0000,Maximum yaw rate limit (deg/s)
 MC_YAWRATE_P,FLOAT,0.2000,Yaw angular rate P-gain
 MC_YAW_P,FLOAT,2.8000,Yaw attitude angle P-gain
-MIS_ALT_RAD,FLOAT,5.0000,Vertical waypoint acceptance band (m)
-MIS_DIST_1WP,FLOAT,900.0000,First waypoint distance check (m)
-MIS_LTRMIN_ALT,FLOAT,15.0000,Minimum safe loiter altitude (m)
+MC_YAW_WEIGHT,FLOAT,0.4000,Multicopter roll/pitch vs yaw priority weighting
+MC_YR_INT_LIM,FLOAT,0.3000,Multicopter yaw rate controller integrator limit
+MIS_LND_ABRT_ALT,INT,30,Mission landing abort safe climb altitude (m)
 MIS_MNT_YAW_CTL,INT,1,Allow mission to control camera yaw
-MIS_REWRITE_ALT,INT,0,Override waypoint altitudes with GCS baseline
 MIS_TAKEOFF_ALT,FLOAT,25.0000,Autonomous mission takeoff altitude (m)
-MIS_TKO_LAND_REQ,INT,0,Require landing waypoint before takeoff
 MIS_YAW_ERR,FLOAT,12.0000,Allowable heading error on waypoint leg (deg)
 MIS_YAW_TMT,FLOAT,60.0000,Mission heading realignment timeout (s)
-MNT_MAN_PITCH,FLOAT,30.0000,Manual gimbal pitch sensitivity
-MNT_MAN_YAW,FLOAT,30.0000,Manual gimbal yaw sensitivity
 MNT_MODE_IN,INT,0,Gimbal control stabilization mode
-MNT_PITCH_MAX,FLOAT,20.0000,Gimbal maximum pitch upward angle (deg)
-MNT_PITCH_MIN,FLOAT,-90.0000,Gimbal minimum pitch downward angle (deg)
-MOT_POLE_COUNT,INT,14,Motor rotor magnet pole count
-MOT_SPIN_ARM,FLOAT,0.1000,Minimum motor spin when armed
-MOT_SPIN_MIN,FLOAT,0.1500,Minimum motor spin in flight
+MPC_ACC_DECOUPLE,INT,1,Multicopter attitude-decoupled acceleration enable
 MPC_ACC_DOWN_MAX,FLOAT,3.0000,Maximum downward acceleration (m/s^2)
 MPC_ACC_HOR,FLOAT,3.0000,Maximum horizontal acceleration (m/s^2)
 MPC_ACC_HOR_MAX,FLOAT,5.0000,Emergency horizontal acceleration (m/s^2)
 MPC_ACC_UP_MAX,FLOAT,4.0000,Maximum upward vertical acceleration (m/s^2)
+MPC_ALT_MODE,INT,2,Multicopter altitude control mode (0: terrain, 1: baro, 2: range/baro)
+MPC_AUTO_NUDGING,INT,0,Multicopter user stick position nudging in auto modes
+MPC_HOLD_MAX_XY,FLOAT,0.8000,Multicopter loiter hold horizontal drift threshold (m)
+MPC_HOLD_MAX_Z,FLOAT,0.6000,Multicopter loiter hold vertical drift threshold (m)
 MPC_JERK_AUTO,FLOAT,4.0000,Trajectory smoothing jerk limit (m/s^3)
+MPC_JERK_MAX,FLOAT,8.0000,Multicopter maximum trajectory jerk limit (m/s^3)
+MPC_LAND_ALT1,FLOAT,10.0000,Multicopter descent speed reduction altitude 1 (m)
+MPC_LAND_ALT2,FLOAT,5.0000,Multicopter final crawl approach altitude 2 (m)
+MPC_LAND_CRWL,FLOAT,0.3000,Multicopter touchdown crawl descent speed (m/s)
 MPC_LAND_SPEED,FLOAT,0.7000,Touchdown landing descent speed (m/s)
+MPC_MANTHR_MIN,FLOAT,0.0800,Multicopter minimum manual throttle in flight
+MPC_MAN_TILT_MAX,FLOAT,35.0000,Multicopter manual control maximum tilt angle (deg)
+MPC_MAN_Y_MAX,FLOAT,150.0000,Multicopter manual control maximum yaw rate (deg/s)
+MPC_POS_MODE,INT,4,Multicopter position control flight mode type
 MPC_THR_HOVER,FLOAT,0.4500,Estimated hover throttle ratio
 MPC_THR_MAX,FLOAT,0.9000,Maximum flight thrust ceiling
 MPC_THR_MIN,FLOAT,0.1200,Minimum flight thrust limit
+MPC_THR_XY_MARG,FLOAT,0.3000,Multicopter throttle margin reserved for attitude control
+MPC_TILTMAX_AIR,FLOAT,45.0000,Multicopter maximum tilt angle in flight (deg)
+MPC_TILTMAX_LND,FLOAT,12.0000,Multicopter maximum tilt angle during landing (deg)
 MPC_TKO_SPEED,FLOAT,1.5000,Takeoff vertical climb speed (m/s)
 MPC_XY_CRUISE,FLOAT,8.0000,Default auto horizontal speed (m/s)
 MPC_XY_P,FLOAT,0.9500,Horizontal position controller P-gain
@@ -142,57 +155,44 @@ MPC_Z_VEL_MAX_DN,FLOAT,1.5000,Maximum vertical descent rate (m/s)
 MPC_Z_VEL_MAX_UP,FLOAT,3.0000,Maximum vertical climb rate (m/s)
 MPC_Z_VEL_P_ACC,FLOAT,4.0000,Vertical velocity to acceleration P-gain
 NAV_ACC_RAD,FLOAT,10.0000,Waypoint acceptance radius (m)
-NAV_CMD_TMT,FLOAT,2.0000,In-flight MAVLink command timeout (s)
 NAV_DLL_ACT,INT,1,GCS data-link loss failsafe action
-NAV_GPSF_ACT,INT,3,GPS signal loss failsafe action
-NAV_GPS_TMT,FLOAT,3.0000,GPS loss timeout before pausing mission (s)
-NAV_HOLD_LAT,FLOAT,0.0000,Position hold latitude lock precision
 NAV_LOITER_RAD,FLOAT,50.0000,Loiter holding orbit radius (m)
-NAV_MAX_FT_HT,FLOAT,500.0000,Maximum flight altitude allowed (m)
-NAV_MIN_FT_HT,FLOAT,2.0000,Minimum flight altitude allowed (m)
+NAV_MC_ALT_RAD,FLOAT,0.8000,Multicopter vertical waypoint acceptance radius (m)
+NAV_MIN_GND_DIST,FLOAT,-1.0000,Minimum clearance distance above terrain (m)
+NAV_MIN_LTR_ALT,FLOAT,-1.0000,Minimum safe loiter altitude (m)
 NAV_RCL_ACT,INT,2,RC loss failsafe action
-NAV_RCL_TIMEOUT,FLOAT,5.0000,Mission pause delay on link loss (s)
-NAV_SPLINE_SMOOTH,FLOAT,0.8000,Spline curve smoothness factor
-NAV_TRAJ_TYPE,INT,1,Navigation trajectory generator type
-NAV_WP_RAD_MIN,FLOAT,3.0000,Minimum cornering turn radius (m)
-PWM_MAIN_RATE,INT,400,Main PWM output update frequency (Hz)
-RC1_DZ,INT,30,Channel 1 Roll deadzone window
+PWM_MAIN_FUNC1,INT,101,Main PWM output channel 1 actuator function assignment
+PWM_MAIN_FUNC2,INT,102,Main PWM output channel 2 actuator function assignment
 RC1_MAX,INT,2000,Channel 1 Roll maximum travel (PWM)
 RC1_MIN,INT,1000,Channel 1 Roll minimum travel (PWM)
+RC1_REV,INT,1,RC Channel 1 roll control reversal flag
 RC1_TRIM,INT,1500,Channel 1 Roll neutral trim (PWM)
-RC2_DZ,INT,30,Channel 2 Pitch deadzone window
 RC2_MAX,INT,2000,Channel 2 Pitch maximum travel (PWM)
 RC2_MIN,INT,1000,Channel 2 Pitch minimum travel (PWM)
+RC2_REV,INT,1,RC Channel 2 pitch control reversal flag
 RC2_TRIM,INT,1500,Channel 2 Pitch neutral trim (PWM)
 RC3_MAX,INT,2000,Channel 3 Throttle maximum travel (PWM)
 RC3_MIN,INT,1000,Channel 3 Throttle minimum travel (PWM)
+RC3_REV,INT,1,RC Channel 3 throttle control reversal flag
 RC3_TRIM,INT,1100,Channel 3 Throttle minimum trim (PWM)
-RC4_DZ,INT,30,Channel 4 Yaw deadzone window
 RC4_MAX,INT,2000,Channel 4 Yaw maximum travel (PWM)
 RC4_MIN,INT,1000,Channel 4 Yaw minimum travel (PWM)
+RC4_REV,INT,1,RC Channel 4 yaw control reversal flag
 RC4_TRIM,INT,1500,Channel 4 Yaw neutral trim (PWM)
-RTL_ALT,FLOAT,30.0000,Return-to-Launch climb altitude (m)
+RC_MAP_ARM_SW,INT,0,RC channel assignment for arm/disarm toggle switch
+RC_MAP_RETURN_SW,INT,0,RC channel assignment for Return-to-Launch switch
+RTL_APPR_FORCE,INT,0,Force RTL approach on destination heading
 RTL_CONE_ANG,FLOAT,45.0000,RTL safety cone half-angle (deg)
 RTL_DESCEND_ALT,FLOAT,10.0000,RTL approach descent altitude (m)
 RTL_LAND_DELAY,FLOAT,-1.0000,RTL touchdown pause delay (s)
-RTL_LOIT_TIME,FLOAT,5.0000,Loiter time over home before land (s)
 RTL_MIN_DIST,FLOAT,5.0000,Minimum distance to trigger RTL climb (m)
+RTL_RETURN_ALT,FLOAT,30.0000,Return-to-Launch return altitude above home (m)
 RTL_TYPE,INT,0,RTL return trajectory type
 SENS_BARO_QNH,FLOAT,1013.2500,Sea level reference pressure calibration (hPa)
+SENS_BOARD_ROT,INT,0,Flight controller board orientation roll/pitch/yaw rotation
+SENS_GPS0_OFFX,FLOAT,0.0000,Primary GNSS antenna forward offset from vehicle CG (m)
 SYS_AUTOSTART,INT,4001,Airframe system profile identifier
-SYS_FAILSAFE,INT,0,Master failsafe enable bitmask
-TERRAIN_ENABLE,INT,0,Terrain altitude following enable
+SYS_FAILURE_EN,INT,1,Master system failure detector failsafe enable
 THR_MDL_FAC,FLOAT,0.3000,Thrust non-linear curve model factor
-TRIG_ACT_POL,INT,1,Camera shutter trigger pin polarity
-TRIG_DISTANCE,FLOAT,15.0000,Camera trigger distance interval (m)
-TRIG_INTERVAL,FLOAT,2.0000,Camera trigger time interval (s)
 TRIG_MODE,INT,1,Camera trigger mode (Distance/Time)
-TRIG_PULSE_WIDTH,FLOAT,100.0000,Camera shutter trigger pulse duration (ms)
-VT_ARSP_BLEND,FLOAT,10.0000,Multirotor assist blend airspeed (m/s)
-VT_ARSP_TRANS,FLOAT,14.0000,Transition complete airspeed (m/s)
-VT_B_TR_T,FLOAT,3.0000,Back transition ramp duration (s)
-VT_ELEV_MC_LOCK,INT,1,Lock elevator in hover flight
-VT_F_TR_T,FLOAT,4.0000,Front transition ramp duration (s)
-VT_TRANS_TIMEOUT,FLOAT,15.0000,Front transition timeout (s)
-WP_NAV_SPEED,FLOAT,8.0000,Waypoint navigation speed target (m/s)
 WV_EN,INT,1,Wind estimation in navigation enable
