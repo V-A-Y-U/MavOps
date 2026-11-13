@@ -1,7 +1,14 @@
-/target
 .env
-build/
 .cache/
 .vscode/
-maps/
+
+target/
+build/
+
 extern/
+extern.tar.gz
+extern.tgz
+
+maps/
+maps.tar.gz
+maps.tgz
