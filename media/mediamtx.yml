@@ -1,0 +1,17 @@
+rtsp: yes
+rtspAddress: :8554
+
+paths:
+    siyi:
+        source: rtsp://192.168.144.25:8554/main.264
+        rtspTransport: tcp
+        sourceOnDemand: no
+
+    camera:
+        source: rtsp://192.168.144.25:8554/main.264
+        rtspTransport: tcp
+        sourceOnDemand: no
+
+        # Optional: Automatically record video to disk
+        # record: yes
+        # recordPath: ./recordings/%Y-%m-%d_%H-%M-%S

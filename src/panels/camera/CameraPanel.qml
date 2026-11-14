@@ -6,7 +6,7 @@ Panel {
     clip: true
     label: player.hasVideo ? "" : "Camera"
 
-    property url streamUrl: "rtsp://192.16.8.144.25:8554/main.264"
+    property url streamUrl: "rtsp://127.0.0.1:8554/siyi"
 
     MediaPlayer {
         id: player

@@ -5,6 +5,12 @@
 target/
 build/
 
+*.crt
+*.key
+media/*.crt
+media/*.key
+mediamtx
+
 extern/
 extern.tar.gz
 extern.tgz

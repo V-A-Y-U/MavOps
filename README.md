@@ -27,7 +27,7 @@ Run [`setup.sh`](file:///home/vayu/MavOps/setup.sh) to automatically download an
 ./setup.sh
 ```
 
-_(You can also run `./setup.sh --deps-only` or `./setup.sh --maps-only`)_
+_(You can also run `./setup.sh --deps-only`, `./setup.sh --maps-only`, or `./setup.sh --media-only`)_
 
 ### 3. Build & Run
 
@@ -40,6 +40,14 @@ cmake --build build -j$(nproc)
 
 # Launch
 ./build/mavops
+```
+
+### 4. Video Streaming (MediaMTX RTSP Relay)
+
+To stream video from the drone camera (e.g. SIYI A8 Mini via HM30) into the MavOps Camera Panel, run MediaMTX from the `media/` directory:
+
+```bash
+cd media && ./mediamtx
 ```
 
 ---
