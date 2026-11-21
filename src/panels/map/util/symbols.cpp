@@ -119,7 +119,7 @@ Symbol *droneSymbol(bool isActive, QObject *parent)
     arrow.closeSubpath();
 
     painter.setPen(QPen(Qt::white, 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-    painter.setBrush(isActive ? kBarrierRed : QColor(Qt::white));
+    painter.setBrush(isActive ? kBarrierRed : QColor("#383C41"));
     painter.drawPath(arrow);
     painter.end();
 
