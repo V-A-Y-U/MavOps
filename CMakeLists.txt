@@ -178,6 +178,7 @@ qt_add_executable(mavops
     src/panels/map/geotag/waypoint.cpp
     src/panels/map/geotag/survivor.cpp
     src/panels/map/geotag/drone.cpp
+    src/panels/map/geotag/trail.cpp
 
     include/MavOps/control/weather.hpp
     include/MavOps/hud/telem.hpp

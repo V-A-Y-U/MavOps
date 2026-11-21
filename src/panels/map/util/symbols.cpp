@@ -77,6 +77,11 @@ Symbol *flightPathSymbol(QObject *parent)
     return new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, kBarrierRed, 2, parent);
 }
 
+Symbol *droneTrailSymbol(QObject *parent)
+{
+    return new SimpleLineSymbol(SimpleLineSymbolStyle::Dash, kBarrierRed, 2, parent);
+}
+
 Symbol *survivorSymbol(QObject *parent)
 {
     auto *triangle = new SimpleMarkerSymbol(SimpleMarkerSymbolStyle::Triangle, kSurvivorGreen, kSurvivorSize, parent);
@@ -95,7 +100,7 @@ Symbol *survivorLabelSymbol(const QString &text, QObject *parent)
     return label;
 }
 
-Symbol *droneSymbol(QObject *parent)
+Symbol *droneSymbol(bool isActive, QObject *parent)
 {
     const int scale = 2;
     QImage image(int(kDroneWidth) * scale, int(kDroneHeight) * scale, QImage::Format_ARGB32_Premultiplied);
@@ -113,12 +118,13 @@ Symbol *droneSymbol(QObject *parent)
     arrow.closeSubpath();
 
     painter.setPen(QPen(Qt::white, 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-    painter.setBrush(kBarrierRed);
+    painter.setBrush(isActive ? kBarrierRed : QColor(Qt::white));
     painter.drawPath(arrow);
     painter.end();
 
     auto *symbol = new PictureMarkerSymbol(image, parent);
     symbol->setWidth(kDroneWidth);
     symbol->setHeight(kDroneHeight);
+    symbol->setAngleAlignment(SymbolAngleAlignment::Map);
     return symbol;
 }

@@ -14,6 +14,7 @@ void select_active_drone(int droneId)
 
     ctx.activeDroneId = droneId;
     sync_active_drone_all();
+    setActiveFleetDrone(ctx.window, droneId);
 }
 
 void arm_active_drone(bool arm)

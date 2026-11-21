@@ -17,4 +17,5 @@ Esri::ArcGISRuntime::Symbol *waypointLabelSymbol(const QString &text, QObject *p
 Esri::ArcGISRuntime::Symbol *flightPathSymbol(QObject *parent);
 Esri::ArcGISRuntime::Symbol *survivorSymbol(QObject *parent);
 Esri::ArcGISRuntime::Symbol *survivorLabelSymbol(const QString &text, QObject *parent);
-Esri::ArcGISRuntime::Symbol *droneSymbol(QObject *parent);
+Esri::ArcGISRuntime::Symbol *droneSymbol(bool isActive, QObject *parent);
+Esri::ArcGISRuntime::Symbol *droneTrailSymbol(QObject *parent);

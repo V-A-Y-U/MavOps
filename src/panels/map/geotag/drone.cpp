@@ -1,4 +1,4 @@
-// Drone: red arrow at each drone's current position; moves markers when updated.
+// Drones: one arrow per drone at its position, rotated to its heading; the selected drone is red, the rest white. Each move also records its trail.
 #include <MavOps/map/geotag/geotag.hpp>
 #include <MavOps/map/geotag/internal.hpp>
 #include <MavOps/map/util/symbols.hpp>
@@ -8,63 +8,81 @@
 #include "GraphicListModel.h"
 #include "GraphicsOverlay.h"
 #include "MapQuickView.h"
-#include "PictureMarkerSymbol.h"
+#include "MarkerSymbol.h"
 #include "Point.h"
 #include "SpatialReference.h"
-#include "SymbolTypes.h"
-#include "TextSymbol.h"
 
 #include <QVariantMap>
 
 using namespace Esri::ArcGISRuntime;
 
-const QString kDroneNumberAttr = QStringLiteral("droneId");
-const QString kDroneLabelAttr = QStringLiteral("droneLabel");
+const QString kDroneIdAttr = QStringLiteral("droneId");
+const QString kDroneActiveAttr = QStringLiteral("isActive");
 
-static bool moveFleetDrone(GraphicsOverlay *overlay, int id, const Point &point, double heading)
+static int s_selectedDroneId = 0;
+
+static Symbol *arrowSymbol(bool isActive, double headingDeg, QObject *parent)
 {
-    bool moved = false;
+    Symbol *symbol = droneSymbol(isActive, parent);
+    if (auto *marker = dynamic_cast<MarkerSymbol *>(symbol))
+        marker->setAngle(static_cast<float>(headingDeg));
+    return symbol;
+}
+
+static Graphic *findDroneArrow(GraphicsOverlay *overlay, int droneId)
+{
     for (int i = 0; i < overlay->graphics()->size(); ++i) {
         Graphic *graphic = overlay->graphics()->at(i);
-        if (graphic->attributes()->attributeValue(kDroneNumberAttr).toInt() == id) {
-            graphic->setGeometry(point);
-            if (auto *pms = dynamic_cast<PictureMarkerSymbol*>(graphic->symbol())) {
-                pms->setAngle(static_cast<float>(heading));
-            }
-            moved = true;
-        } else if (graphic->attributes()->attributeValue(kDroneLabelAttr).toInt() == id) {
-            graphic->setGeometry(point);
-        }
+        if (graphic->attributes()->attributeValue(kDroneIdAttr).toInt() == droneId)
+            return graphic;
     }
-    return moved;
+    return nullptr;
+}
+
+static void colourArrow(Graphic *arrow, bool isActive, double headingDeg)
+{
+    const bool wasActive = arrow->attributes()->attributeValue(kDroneActiveAttr).toBool();
+    if (wasActive == isActive) {
+        if (auto *marker = dynamic_cast<MarkerSymbol *>(arrow->symbol()))
+            marker->setAngle(static_cast<float>(headingDeg));
+        return;
+    }
+    arrow->setSymbol(arrowSymbol(isActive, headingDeg, arrow));
+    arrow->attributes()->replaceAttribute(kDroneActiveAttr, isActive);
 }
 
 bool drawFleetDrone(QObject *window, int droneId, const QString &name, double latDeg, double lonDeg, double headingDeg, bool isActive)
 {
-    Q_UNUSED(isActive);
-    return runOnMap(window, [droneId, name, latDeg, lonDeg, headingDeg](MapQuickView *view) {
+    Q_UNUSED(name);
+    return runOnMap(window, [droneId, latDeg, lonDeg, headingDeg, isActive](MapQuickView *view) {
         GraphicsOverlay *overlay = geotagOverlay(view, kDroneOverlay);
         const Point point(lonDeg, latDeg, SpatialReference::wgs84());
+        const bool active = s_selectedDroneId ? droneId == s_selectedDroneId : isActive;
+        addTrailPoint(view, droneId, latDeg, lonDeg, active);
 
-        if (moveFleetDrone(overlay, droneId, point, headingDeg))
+        if (Graphic *arrow = findDroneArrow(overlay, droneId)) {
+            arrow->setGeometry(point);
+            colourArrow(arrow, active, headingDeg);
             return;
-
-        const QVariantMap idAttr{{kDroneNumberAttr, droneId}};
-        const QVariantMap labelAttr{{kDroneLabelAttr, droneId}};
-
-        Symbol *sym = droneSymbol(overlay);
-        if (auto *pms = dynamic_cast<PictureMarkerSymbol*>(sym)) {
-            pms->setAngle(static_cast<float>(headingDeg));
         }
 
-        overlay->graphics()->append(new Graphic(point, idAttr, sym, overlay));
+        const QVariantMap attributes{{kDroneIdAttr, droneId}, {kDroneActiveAttr, active}};
+        overlay->graphics()->append(new Graphic(point, attributes, arrowSymbol(active, headingDeg, overlay), overlay));
+    });
+}
 
-        TextSymbol *label = new TextSymbol(name, Qt::white, 10, HorizontalAlignment::Center, VerticalAlignment::Top, overlay);
-        label->setFontWeight(FontWeight::Bold);
-        label->setHaloColor(Qt::black);
-        label->setHaloWidth(2);
-        label->setOffsetY(-16);
-        overlay->graphics()->append(new Graphic(point, labelAttr, label, overlay));
+bool setActiveFleetDrone(QObject *window, int droneId)
+{
+    return runOnMap(window, [droneId](MapQuickView *view) {
+        s_selectedDroneId = droneId;
+        showTrail(view, droneId);
+        GraphicsOverlay *overlay = geotagOverlay(view, kDroneOverlay);
+        for (int i = 0; i < overlay->graphics()->size(); ++i) {
+            Graphic *arrow = overlay->graphics()->at(i);
+            const int id = arrow->attributes()->attributeValue(kDroneIdAttr).toInt();
+            const auto *marker = dynamic_cast<MarkerSymbol *>(arrow->symbol());
+            colourArrow(arrow, id == droneId, marker ? marker->angle() : 0.0);
+        }
     });
 }
 
