@@ -21,6 +21,7 @@ using namespace Esri::ArcGISRuntime;
 const QColor kBarrierRed("#E53935");
 const QColor kBarrierWhite("#FFFFFF");
 const QColor kWaypointRed("#B53935");
+const QColor kTrailOrange("#FFA500");
 
 Symbol *fenceOutlineSymbol(QObject *parent)
 {
@@ -79,7 +80,7 @@ Symbol *flightPathSymbol(QObject *parent)
 
 Symbol *droneTrailSymbol(QObject *parent)
 {
-    return new SimpleLineSymbol(SimpleLineSymbolStyle::Dash, kBarrierRed, 2, parent);
+    return new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, kTrailOrange, 2, parent);
 }
 
 Symbol *survivorSymbol(QObject *parent)
