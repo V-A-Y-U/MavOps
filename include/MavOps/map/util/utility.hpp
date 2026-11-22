@@ -16,3 +16,4 @@ inline const QString kFenceOverlay = "fence";
 Esri::ArcGISRuntime::MapQuickView *findMapView(QObject *window);
 Esri::ArcGISRuntime::Point toMapPoint(const Waypt &waypt);
 Esri::ArcGISRuntime::GraphicsOverlay *mapOverlay(Esri::ArcGISRuntime::MapQuickView *view, const QString &overlayId);
+void ensureLayerOrder(Esri::ArcGISRuntime::MapQuickView *view);

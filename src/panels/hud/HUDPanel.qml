@@ -19,6 +19,9 @@ Rectangle {
     property string gpsStatus: "GPS: No Fix"
     property string flightTime: "03:15:31"
     property real turnRate: 0.0
+    property real latitude: 0.0
+    property real longitude: 0.0
+    property real homeDistance: 0.0
 
     color: "#000000"
     border.width: 1

@@ -48,7 +48,9 @@ void showTrail(MapQuickView *view, int droneId)
         overlay->graphics()->at(0)->setGeometry(line);
         return;
     }
-    overlay->graphics()->append(new Graphic(line, droneTrailSymbol(overlay), overlay));
+    auto *trailGraphic = new Graphic(line, droneTrailSymbol(overlay), overlay);
+    trailGraphic->setZIndex(0);
+    overlay->graphics()->append(trailGraphic);
 }
 
 void addTrailPoint(MapQuickView *view, int droneId, double latDeg, double lonDeg, bool isSelected)

@@ -26,7 +26,6 @@ bool runOnMap(QObject *window, std::function<void(MapQuickView *)> task)
 
 GraphicsOverlay *geotagOverlay(MapQuickView *view, const QString &overlayId)
 {
-    for (const QString &id : {kFlightPathOverlay, kWaypointOverlay, kWaypointLabelOverlay, kSurvivorOverlay, kTrailOverlay, kDroneOverlay})
-        mapOverlay(view, id);
+    ensureLayerOrder(view);
     return mapOverlay(view, overlayId);
 }

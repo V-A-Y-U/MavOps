@@ -4,8 +4,43 @@
 
 using namespace mavsdk;
 
+static double calculateDistanceMeters(double lat1, double lon1, double lat2, double lon2)
+{
+    constexpr double kPi = 3.14159265358979323846;
+    constexpr double R = 6371000.0;
+    const double dLat = (lat2 - lat1) * (kPi / 180.0);
+    const double dLon = (lon2 - lon1) * (kPi / 180.0);
+    const double rlat1 = lat1 * (kPi / 180.0);
+    const double rlat2 = lat2 * (kPi / 180.0);
+
+    const double a = std::sin(dLat / 2.0) * std::sin(dLat / 2.0) +
+                     std::cos(rlat1) * std::cos(rlat2) *
+                     std::sin(dLon / 2.0) * std::sin(dLon / 2.0);
+    const double c = 2.0 * std::atan2(std::sqrt(a), std::sqrt(1.0 - a));
+    return R * c;
+}
+
 void init_motion_subscriptions(Telemetry &telem, int droneId)
 {
+    telem.subscribe_home([droneId](Telemetry::HomePosition home) {
+        if (std::isnan(home.latitude_deg) || std::isnan(home.longitude_deg))
+            return;
+        if (std::abs(home.latitude_deg) < 1e-6 && std::abs(home.longitude_deg) < 1e-6)
+            return;
+
+        auto &slot = get_telem_slot(droneId);
+        slot.homeLatitude = home.latitude_deg;
+        slot.homeLongitude = home.longitude_deg;
+        slot.hasHomePosition = true;
+        setDroneHome(droneId, home.latitude_deg, home.longitude_deg);
+
+        if (slot.hasPosition) {
+            slot.homeDistance = calculateDistanceMeters(slot.homeLatitude, slot.homeLongitude,
+                                                       slot.latitude, slot.longitude);
+            if (droneId == get_active_hud_drone_id())
+                update_hud_property("homeDistance", slot.homeDistance);
+        }
+    });
     telem.subscribe_velocity_ned([droneId](Telemetry::VelocityNed vel) {
         if (std::isnan(vel.north_m_s) || std::isnan(vel.east_m_s))
             return;
@@ -59,6 +94,24 @@ void init_motion_subscriptions(Telemetry &telem, int droneId)
             slot.latitude = pos.latitude_deg;
             slot.longitude = pos.longitude_deg;
             slot.hasPosition = true;
+
+            if (!slot.hasHomePosition && (std::abs(pos.latitude_deg) > 1e-6 || std::abs(pos.longitude_deg) > 1e-6)) {
+                slot.homeLatitude = pos.latitude_deg;
+                slot.homeLongitude = pos.longitude_deg;
+                slot.hasHomePosition = true;
+                setDroneHome(droneId, pos.latitude_deg, pos.longitude_deg);
+            }
+
+            if (slot.hasHomePosition) {
+                slot.homeDistance = calculateDistanceMeters(slot.homeLatitude, slot.homeLongitude,
+                                                           slot.latitude, slot.longitude);
+            }
+
+            if (droneId == get_active_hud_drone_id()) {
+                update_hud_property("latitude", pos.latitude_deg);
+                update_hud_property("longitude", pos.longitude_deg);
+                update_hud_property("homeDistance", slot.homeDistance);
+            }
             if (ctx.window) {
                 QString name = QStringLiteral("Drone %1").arg(droneId);
                 drawFleetDrone(ctx.window, droneId, name, slot.latitude, slot.longitude, slot.heading, droneId == ctx.activeDroneId);

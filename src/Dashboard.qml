@@ -37,10 +37,16 @@ Window {
     }
 
     MapPanel {
+        id: mapPanel
+        objectName: "mapPanel"
         x: window.margin
         y: window.margin
         width: window.leftWidth
         height: window.mapHeight
+
+        latitude: hudPanel.latitude
+        longitude: hudPanel.longitude
+        homeDistance: hudPanel.homeDistance
     }
 
     CameraPanel {

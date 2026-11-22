@@ -35,6 +35,10 @@ struct TelemSlot {
     double longitude{0.0};
     double heading{0.0};
     bool hasPosition{false};
+    double homeLatitude{0.0};
+    double homeLongitude{0.0};
+    bool hasHomePosition{false};
+    double homeDistance{0.0};
 };
 
 struct TelemContext {

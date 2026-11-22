@@ -47,8 +47,12 @@ void sync_hud_all_properties()
     if (!target)
         return;
 
-    const auto &d = get_telem_slot(ctx.activeDroneId).data;
-    QMetaObject::invokeMethod(target, [target, d]() {
+    const auto &slot = get_telem_slot(ctx.activeDroneId);
+    const auto &d = slot.data;
+    double lat = slot.latitude;
+    double lon = slot.longitude;
+    double homeDist = slot.homeDistance;
+    QMetaObject::invokeMethod(target, [target, d, lat, lon, homeDist]() {
         target->setProperty("roll", d.roll);
         target->setProperty("pitch", d.pitch);
         target->setProperty("heading", d.heading);
@@ -64,5 +68,8 @@ void sync_hud_all_properties()
         target->setProperty("gpsStatus", d.gpsStatus);
         target->setProperty("flightTime", d.flightTime);
         target->setProperty("turnRate", d.turnRate);
+        target->setProperty("latitude", lat);
+        target->setProperty("longitude", lon);
+        target->setProperty("homeDistance", homeDist);
     }, Qt::QueuedConnection);
 }
