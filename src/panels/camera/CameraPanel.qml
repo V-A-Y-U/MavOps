@@ -11,9 +11,6 @@ Panel {
     MediaPlayer {
         id: player
         videoOutput: videoOutput
-        audioOutput: AudioOutput {
-            muted: true
-        }
         source: root.streamUrl
 
         onErrorOccurred: function(error, errorString) {

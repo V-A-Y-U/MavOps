@@ -1,5 +1,8 @@
 rtsp: yes
 rtspAddress: :8554
+rtspTransports: [tcp]
+writeQueueSize: 2048
+udpReadBufferSize: 1048576
 
 paths:
     siyi:
