@@ -61,6 +61,13 @@ endif()
 if(QT_SDK_DIR)
     set(QT_SDK_DIR "${QT_SDK_DIR}" CACHE PATH "Path to Qt SDK" FORCE)
     list(PREPEND CMAKE_PREFIX_PATH "${QT_SDK_DIR}")
+    if(EXISTS "${QT_SDK_DIR}/lib/cmake/Qt6Qml/QmlPlugins/Qt6QmlAssetDownloaderpluginConfig.cmake"
+       AND NOT EXISTS "${QT_SDK_DIR}/lib/libQt6ExamplesAssetDownloader.a")
+        # The bundled extern/Qt archive omits unused static archives such as
+        # libQt6ExamplesAssetDownloader.a, which breaks Qt6's auto QML plugin scan.
+        set(QT_SKIP_AUTO_QML_PLUGIN_INCLUSION ON)
+        set(_MAVOPS_NO_QML_IMPORT_SCAN TRUE)
+    endif()
 endif()
 
 if(EXISTS "$ENV{HOME}/.local/lib/cmake/Qt6Positioning")
@@ -300,5 +307,9 @@ target_compile_options(mavops PRIVATE
     $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:MSVC>>:/W4>
     $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<CXX_COMPILER_ID:MSVC>>>:-Wall -Wextra -Wpedantic -Wno-unused-result>
 )
+
+if(_MAVOPS_NO_QML_IMPORT_SCAN)
+    set_target_properties(mavops PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN TRUE)
+endif()
 
 qt_finalize_executable(mavops)
