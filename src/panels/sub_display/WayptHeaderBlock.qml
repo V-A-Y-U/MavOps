@@ -1,10 +1,11 @@
-// One header block of the WAYPT table: a title row (blank for now) over WAYPOINT | SURVIVOR sub-columns.
+// Header of one WAYPT half-table: a title row over two column headings.
 import QtQuick
 
 Item {
     id: root
 
     property string title: ""
+    property var columns: ["", ""]
     property bool showRightBorder: true
     readonly property color gridColour: "#2E2E2E"
 
@@ -41,7 +42,7 @@ Item {
         anchors.bottom: parent.bottom
 
         Repeater {
-            model: ["WAYPOINT", "SURVIVOR"]
+            model: root.columns
 
             Item {
                 id: subHeader
