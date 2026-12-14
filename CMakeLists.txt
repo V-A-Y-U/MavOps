@@ -264,6 +264,9 @@ qt_add_qml_module(mavops
         src/panels/sub_display/ParamListView.qml
         src/panels/sub_display/TelemGraphView.qml
         src/panels/sub_display/FlightLogView.qml
+        src/panels/sub_display/WayptListView.qml
+        src/panels/sub_display/WayptHeaderBlock.qml
+        src/panels/sub_display/WayptGridLines.qml
 
         src/panels/common/Group.qml
         src/panels/common/Panel.qml

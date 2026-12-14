@@ -60,16 +60,9 @@ Panel {
             visible: root.currentTab === "FLOG"
         }
 
-        Item {
+        WayptListView {
             anchors.fill: parent
             visible: root.currentTab === "WAYPT"
-
-            Text {
-                anchors.centerIn: parent
-                text: "Waypoints / Mission Plan — 0 waypoints"
-                color: "#8A9099"
-                font.pixelSize: 11
-            }
         }
     }
 
