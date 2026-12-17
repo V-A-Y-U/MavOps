@@ -6,6 +6,9 @@
 
 using namespace mavsdk;
 
+#define DRISHTI_CONNECTION_URL "udpin://0.0.0.0:14540"
+#define RAKSHAK_CONNECTION_URL "serial:/dev/ttyACM0:57600"
+
 struct DroneConfig {
     int id;
     const char *name;

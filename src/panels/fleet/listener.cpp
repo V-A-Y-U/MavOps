@@ -6,6 +6,7 @@
 #include <QDebug>
 #include <QTime>
 #include <iostream>
+#include <qstringliteral.h>
 #include <thread>
 
 using namespace mavsdk;
@@ -21,6 +22,9 @@ void start_slot_listener(int slotIdx)
     slot.mavsdkInstance = std::make_unique<Mavsdk>(
         Mavsdk::Configuration{static_cast<uint32_t>(240 + slotIdx), 190, false});
     QString connUrl = QStringLiteral("udpin://0.0.0.0:%1").arg(slot.port);
+
+    if (slotIdx == 0) connUrl = QStringLiteral(DRISHTI_CONNECTION_URL);
+    if (slotIdx == 1) connUrl = QStringLiteral(RAKSHAK_CONNECTION_URL);
 
     ConnectionResult res = slot.mavsdkInstance->add_any_connection(connUrl.toStdString());
     if (res != ConnectionResult::Success) {

@@ -275,7 +275,7 @@ qt_add_qml_module(mavops
     RESOURCES
         assets/fonts/OpenSans-SemiBold.ttf
         assets/params/curated.csv
-        assets/fence/mission.kml
+        assets/fence/jadavpur.kml
         assets/airports.json
 )
 

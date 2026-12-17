@@ -6,7 +6,7 @@ Panel {
     clip: true
     label: player.hasVideo ? "" : "Camera"
 
-    property url streamUrl: "rtsp://127.0.0.1:8554/siyi"
+    property url streamUrl: "rtsp://127.0.0.1:8554/main.264"
 
     MediaPlayer {
         id: player
@@ -14,6 +14,7 @@ Panel {
         source: root.streamUrl
 
         onErrorOccurred: function(error, errorString) {
+            console.warn("MediaPlayer error:", error, errorString);
             retryTimer.start();
         }
 

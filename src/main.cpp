@@ -19,8 +19,7 @@
 #include <iostream>
 #include <mavsdk.hpp>
 
-#define CONNECTION_URL "udpin://0.0.0.0:14540"
-#define FENCE_PATH "assets/fence/mission.kml"
+#define FENCE_PATH "assets/fence/jadavpur.kml"
 
 using namespace Esri::ArcGISRuntime;
 using namespace mavsdk;
@@ -29,7 +28,10 @@ int main(int argc, char *argv[])
 {
     Q_UNUSED(argc);
     Q_UNUSED(argv);
+
     initMavsdkLogging();
+    qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "");
+
     QGuiApplication app(argc, argv);
 
     const QString licenseString = "nativelite,3000,rudbcb4p500w,none,XXM9LNBHXPL7RJE15016";
