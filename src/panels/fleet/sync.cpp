@@ -3,6 +3,7 @@
 #include <MavOps/hud/telem.hpp>
 #include <MavOps/params/params.hpp>
 #include <MavOps/flog/flog.hpp>
+#include <MavOps/waypt/waypt.hpp>
 
 using namespace mavsdk;
 
@@ -12,5 +13,6 @@ void sync_active_drone_all()
     selectHudDrone(activeId);
     selectParamsDrone(activeId);
     selectFlogDrone(activeId);
+    selectWayptDrone(activeId);
     sync_active_drone_annunciators();
 }

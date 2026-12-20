@@ -173,6 +173,7 @@ qt_add_executable(mavops
     src/panels/sub_display/params/sample.cpp
     src/panels/sub_display/flog/flog.cpp
     src/panels/sub_display/flog/logger.cpp
+    src/panels/sub_display/waypt/waypt.cpp
 
     src/panels/control/weather.cpp
 
@@ -196,6 +197,7 @@ qt_add_executable(mavops
     include/MavOps/params/internal.hpp
     include/MavOps/flog/flog.hpp
     include/MavOps/flog/internal.hpp
+    include/MavOps/waypt/waypt.hpp
     include/MavOps/map/fence/parser.hpp
     include/MavOps/map/fence/fence.hpp
     include/MavOps/map/util/utility.hpp

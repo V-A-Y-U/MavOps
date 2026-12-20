@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
     Q_UNUSED(argv);
 
     initMavsdkLogging();
-    qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "");
+    // qputenv("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "");
 
     QGuiApplication app(argc, argv);
 

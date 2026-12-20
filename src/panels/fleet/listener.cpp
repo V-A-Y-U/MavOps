@@ -3,6 +3,7 @@
 #include <MavOps/hud/telem.hpp>
 #include <MavOps/params/params.hpp>
 #include <MavOps/flog/flog.hpp>
+#include <MavOps/waypt/waypt.hpp>
 #include <QDebug>
 #include <QTime>
 #include <iostream>
@@ -66,6 +67,7 @@ void start_slot_listener(int slotIdx)
             attachHudTelemetry(ctx.window, slot.system, slot.id);
             attachSubDisplayParams(ctx.window, slot.system, slot.id);
             attachSubDisplayFlog(ctx.window, slot.system, slot.id);
+            attachSubDisplayWaypt(ctx.window, slot.system, slot.id);
         }
 
         slot.system->subscribe_is_connected([slotIdx](bool connected) {
@@ -78,10 +80,12 @@ void start_slot_listener(int slotIdx)
             if (!connected) {
                 resetFlog(slot.id);
                 setParamsDroneConnected(slot.id, false);
+                setWayptDroneConnected(slot.id, false);
             } else {
                 QString msg = QStringLiteral("[%1|%2] Connection state: Connected").arg(timeStr, slot.name);
                 appendFlogMessage(slot.id, msg);
                 setParamsDroneConnected(slot.id, true);
+                setWayptDroneConnected(slot.id, true);
             }
 
             sync_active_drone_annunciators();
