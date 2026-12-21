@@ -22,6 +22,7 @@ const QColor kBarrierRed("#E53935");
 const QColor kBarrierWhite("#FFFFFF");
 const QColor kWaypointRed("#B53935");
 const QColor kTrailOrange("#FFA500");
+const QColor kPathOrange("#A05A00");
 
 Symbol *fenceOutlineSymbol(QObject *parent)
 {
@@ -61,7 +62,7 @@ const float kDroneHeight = 30.0f;
 
 Symbol *waypointSymbol(QObject *parent)
 {
-    auto *circle = new SimpleMarkerSymbol(SimpleMarkerSymbolStyle::Circle, kBarrierRed, kWaypointSize, parent);
+    auto *circle = new SimpleMarkerSymbol(SimpleMarkerSymbolStyle::Circle, kPathOrange, kWaypointSize, parent);
     circle->setOutline(new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, Qt::white, 1.5, circle));
     return circle;
 }
@@ -75,7 +76,7 @@ Symbol *waypointLabelSymbol(const QString &text, QObject *parent)
 
 Symbol *flightPathSymbol(QObject *parent)
 {
-    return new SimpleLineSymbol(SimpleLineSymbolStyle::Solid, kBarrierRed, 2, parent);
+    return new SimpleLineSymbol(SimpleLineSymbolStyle::Dash, kTrailOrange, 2, parent);
 }
 
 Symbol *droneTrailSymbol(QObject *parent)

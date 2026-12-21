@@ -1,4 +1,4 @@
-// Waypoints: red circles on the flight path, the red line joining them, and the label inside each circle.
+// Waypoints: orange circles on the flight path, the dashed loop joining them (last back to first), and the label inside each circle.
 #include <MavOps/map/geotag/geotag.hpp>
 #include <MavOps/map/geotag/internal.hpp>
 #include <MavOps/map/fence/parser.hpp>
@@ -42,6 +42,7 @@ bool drawFlightPath(QObject *window, const std::vector<Waypt> &waypoints)
         PolylineBuilder path(SpatialReference::wgs84(), overlay);
         for (const Waypt &waypt : waypoints)
             path.addPoint(toMapPoint(waypt));
+        path.addPoint(toMapPoint(waypoints.front()));
         overlay->graphics()->append(new Graphic(path.toGeometry(), flightPathSymbol(overlay), overlay));
     });
 }
