@@ -175,6 +175,10 @@ qt_add_executable(mavops
     src/panels/sub_display/flog/logger.cpp
     src/panels/sub_display/waypt/waypt.cpp
     src/panels/sub_display/waypt/map_sync.cpp
+<<<<<<< HEAD
+=======
+    src/panels/sub_display/waypt/mission.cpp
+>>>>>>> 854cc38f476a96326df9b183df63a78e19c29181
 
     src/panels/control/weather.cpp
 
