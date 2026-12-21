@@ -1,11 +1,10 @@
 #include <MavOps/waypt/waypt.hpp>
+#include <MavOps/waypt/internal.hpp>
 #include <MavOps/fleet/fleet.hpp>
 #include <mavsdk/plugins/mission_raw/mission_raw.hpp>
 #include <QDebug>
-#include <QMetaObject>
 #include <QPointer>
 #include <QVariantList>
-#include <QVariantMap>
 #include <mutex>
 
 using namespace mavsdk;
@@ -16,26 +15,16 @@ struct WayptDroneState {
     std::shared_ptr<System> system{nullptr};
     std::unique_ptr<MissionRaw> mission{nullptr};
     QVariantList rows{};
+    std::vector<Waypt> points{};
     bool isConnected{false};
     bool isDownloading{false};
 };
 
 QPointer<QObject> g_wayptView{nullptr};
+QPointer<QObject> g_mapWindow{nullptr};
 WayptDroneState g_states[DRONE_COUNT]{};
 int g_activeDroneId{DRONE_DRISHTI};
 std::mutex g_mutex;
-
-void pushRowsToUi(const QVariantList &rows)
-{
-    if (!g_wayptView)
-        return;
-
-    QPointer<QObject> view = g_wayptView;
-    QMetaObject::invokeMethod(view, [view, rows]() {
-        if (view)
-            view->setProperty("waypoints", rows);
-    }, Qt::QueuedConnection);
-}
 
 void startMissionDownload(int idx)
 {
@@ -56,41 +45,34 @@ void startMissionDownload(int idx)
     missionPtr->download_mission_async(
         [idx, droneId](MissionRaw::Result result, std::vector<MissionRaw::MissionItem> items) {
             QVariantList newRows;
+            std::vector<Waypt> newPoints;
             if (result == MissionRaw::Result::Success) {
-                int wpNum = 1;
-                for (const auto &item : items) {
-                    if (item.x == 0 && item.y == 0)
-                        continue;
-
-                    double lat = static_cast<double>(item.x) * 1e-7;
-                    double lon = static_cast<double>(item.y) * 1e-7;
-                    if (lat < -90.0 || lat > 90.0 || lon < -180.0 || lon > 180.0)
-                        continue;
-                    QVariantMap row;
-                    row.insert(QStringLiteral("name"), QStringLiteral("WP %1").arg(wpNum++));
-                    row.insert(QStringLiteral("coordinates"),
-                               QStringLiteral("%1, %2")
-                                   .arg(lat, 0, 'f', 6)
-                                   .arg(lon, 0, 'f', 6));
-                    newRows.append(row);
-                }
+                buildMission(items, newRows, newPoints);
             } else {
                 qWarning() << "[Waypt] Failed to download mission for drone" << droneId
                            << ":" << static_cast<int>(result);
             }
 
             bool shouldUpdateUi = false;
+            QPointer<QObject> view;
+            QPointer<QObject> mapWindow;
             {
                 std::lock_guard<std::mutex> lock(g_mutex);
                 auto &st = g_states[idx];
                 st.isDownloading = false;
-                if (result == MissionRaw::Result::Success)
+                if (result == MissionRaw::Result::Success) {
                     st.rows = newRows;
+                    st.points = newPoints;
+                }
                 shouldUpdateUi = (droneId == g_activeDroneId);
+                view = g_wayptView;
+                mapWindow = g_mapWindow;
             }
 
-            if (shouldUpdateUi && result == MissionRaw::Result::Success)
-                pushRowsToUi(newRows);
+            if (shouldUpdateUi && result == MissionRaw::Result::Success) {
+                showRowsInTab(view, newRows);
+                showMissionOnMap(mapWindow, newPoints);
+            }
         });
 }
 
@@ -109,6 +91,8 @@ void attachSubDisplayWaypt(QObject *window, std::shared_ptr<System> system, int 
         std::lock_guard<std::mutex> lock(g_mutex);
         if (!g_wayptView)
             g_wayptView = window->findChild<QObject *>(QStringLiteral("wayptListView"));
+        if (!g_mapWindow)
+            g_mapWindow = window;
 
         auto &st = g_states[idx];
         st.system = system;
@@ -127,13 +111,20 @@ void selectWayptDrone(int droneId)
         return;
 
     QVariantList rows;
+    std::vector<Waypt> points;
+    QPointer<QObject> view;
+    QPointer<QObject> mapWindow;
     {
         std::lock_guard<std::mutex> lock(g_mutex);
         g_activeDroneId = droneId;
         rows = g_states[idx].rows;
+        points = g_states[idx].points;
+        view = g_wayptView;
+        mapWindow = g_mapWindow;
     }
 
-    pushRowsToUi(rows);
+    showRowsInTab(view, rows);
+    showMissionOnMap(mapWindow, points);
 }
 
 void setWayptDroneConnected(int droneId, bool connected)
