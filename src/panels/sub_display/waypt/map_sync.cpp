@@ -1,13 +1,8 @@
-<<<<<<< HEAD
-// Mission on the map: numbered circles at each waypoint and a dashed loop WP1 -> ... -> WPN -> WP1.
 #include <MavOps/waypt/internal.hpp>
 #include <MavOps/map/geotag/geotag.hpp>
 
 #include <string>
 
-=======
-// Mission display: pushes waypoint rows to the Waypoints tab and draws the same waypoints on the map
-// (numbered circles and a dashed loop WP1 -> ... -> WPN -> WP1).
 #include <MavOps/waypt/internal.hpp>
 #include <MavOps/map/geotag/geotag.hpp>
 
@@ -27,7 +22,6 @@ void showRowsInTab(QPointer<QObject> view, const QVariantList &rows)
     }, Qt::QueuedConnection);
 }
 
->>>>>>> 854cc38f476a96326df9b183df63a78e19c29181
 void showMissionOnMap(QObject *window, const std::vector<Waypt> &points)
 {
     if (!window)

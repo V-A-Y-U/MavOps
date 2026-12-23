@@ -63,8 +63,6 @@ if(QT_SDK_DIR)
     list(PREPEND CMAKE_PREFIX_PATH "${QT_SDK_DIR}")
     if(EXISTS "${QT_SDK_DIR}/lib/cmake/Qt6Qml/QmlPlugins/Qt6QmlAssetDownloaderpluginConfig.cmake"
        AND NOT EXISTS "${QT_SDK_DIR}/lib/libQt6ExamplesAssetDownloader.a")
-        # The bundled extern/Qt archive omits unused static archives such as
-        # libQt6ExamplesAssetDownloader.a, which breaks Qt6's auto QML plugin scan.
         set(QT_SKIP_AUTO_QML_PLUGIN_INCLUSION ON)
         set(_MAVOPS_NO_QML_IMPORT_SCAN TRUE)
     endif()
@@ -175,10 +173,7 @@ qt_add_executable(mavops
     src/panels/sub_display/flog/logger.cpp
     src/panels/sub_display/waypt/waypt.cpp
     src/panels/sub_display/waypt/map_sync.cpp
-<<<<<<< HEAD
-=======
     src/panels/sub_display/waypt/mission.cpp
->>>>>>> 854cc38f476a96326df9b183df63a78e19c29181
 
     src/panels/control/weather.cpp
 

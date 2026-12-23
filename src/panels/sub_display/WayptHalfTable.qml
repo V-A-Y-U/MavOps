@@ -10,6 +10,7 @@ Rectangle {
     property string firstKey: ""
     property string secondKey: ""
     property var rows: []
+    property int highlightedIndex: -1
 
     readonly property color gridColour: "#2E2E2E"
     readonly property real rowHeight: 22
@@ -74,9 +75,11 @@ Rectangle {
         delegate: Rectangle {
             id: rowRect
             required property var modelData
+            required property int index
+            readonly property bool isHighlighted: index === root.highlightedIndex
             width: listView.width
             height: root.rowHeight
-            color: rowMouse.containsMouse ? "#141414" : "#000000"
+            color: isHighlighted ? "#2A2400" : (rowMouse.containsMouse ? "#141414" : "#000000")
 
             readonly property int halfWidth: Math.floor(width / 2)
 
@@ -88,7 +91,8 @@ Rectangle {
                 text: rowRect.modelData ? (rowRect.modelData[root.firstKey] || "") : ""
                 font.family: "monospace"
                 font.pixelSize: 11
-                color: "#FFFFFF"
+                font.bold: rowRect.isHighlighted
+                color: rowRect.isHighlighted ? "#FFD600" : "#FFFFFF"
                 elide: Text.ElideRight
             }
 
@@ -100,7 +104,8 @@ Rectangle {
                 text: rowRect.modelData ? (rowRect.modelData[root.secondKey] || "") : ""
                 font.family: "monospace"
                 font.pixelSize: 11
-                color: "#FFFFFF"
+                font.bold: rowRect.isHighlighted
+                color: rowRect.isHighlighted ? "#FFD600" : "#FFFFFF"
                 elide: Text.ElideRight
             }
 

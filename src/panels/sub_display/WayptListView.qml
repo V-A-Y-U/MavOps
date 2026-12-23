@@ -7,6 +7,7 @@ Item {
 
     property var waypoints: []
     property var survivors: []
+    property int activeWaypointIndex: -1
 
     readonly property real halfWidth: Math.floor((width + 1) / 2)
 
@@ -20,6 +21,7 @@ Item {
         firstKey: "name"
         secondKey: "coordinates"
         rows: root.waypoints
+        highlightedIndex: root.activeWaypointIndex
     }
 
     WayptHalfTable {

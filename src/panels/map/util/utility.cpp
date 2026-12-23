@@ -32,9 +32,9 @@ void ensureLayerOrder(MapQuickView *view)
         return;
 
     static const QStringList s_managedLayers = {
-        kTrailOverlay,
         kFenceOverlay,
         kFlightPathOverlay,
+        kTrailOverlay,
         kWaypointOverlay,
         kWaypointLabelOverlay,
         kSurvivorOverlay,
@@ -63,14 +63,6 @@ void ensureLayerOrder(MapQuickView *view)
         }
     }
 
-    // Always keep kTrailOverlay at the bottom (index 0) beneath all other map symbols
-    for (int j = 0; j < overlays->size(); ++j) {
-        if (overlays->at(j)->overlayId() == kTrailOverlay) {
-            if (j != 0)
-                overlays->move(j, 0);
-            break;
-        }
-    }
     // Always keep kDroneOverlay (selected drone and its symbol) at the very top
     for (int j = 0; j < overlays->size(); ++j) {
         if (overlays->at(j)->overlayId() == kDroneOverlay) {

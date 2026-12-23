@@ -5,7 +5,7 @@
 #include <QString>
 #include <QVariantMap>
 
-void buildMission(const std::vector<mavsdk::MissionRaw::MissionItem> &items, QVariantList &rows,
+void buildMission(const std::vector<MissionRaw::MissionItem> &items, QVariantList &rows,
                   std::vector<Waypt> &points)
 {
     int wpNum = 1;
@@ -22,6 +22,7 @@ void buildMission(const std::vector<mavsdk::MissionRaw::MissionItem> &items, QVa
         row.insert(QStringLiteral("name"), QStringLiteral("WP %1").arg(wpNum++));
         row.insert(QStringLiteral("coordinates"),
                    QStringLiteral("%1, %2").arg(lat, 0, 'f', 6).arg(lon, 0, 'f', 6));
+        row.insert(QStringLiteral("seq"), static_cast<int>(item.seq));
         rows.append(row);
 
         Waypt point;
