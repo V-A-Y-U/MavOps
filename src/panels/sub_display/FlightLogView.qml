@@ -6,6 +6,8 @@ Item {
     objectName: "flightLogView"
 
     property var logLines: []
+    property bool pendingClear: false
+    property bool pendingReconnect: false
 
     function setLogLines(lines) {
         root.logLines = lines || [];
@@ -54,17 +56,85 @@ Item {
                 anchors.left: parent.left
                 anchors.leftMargin: 8
                 anchors.verticalCenter: parent.verticalCenter
-                spacing: 6
+                spacing: 16
 
                 Rectangle {
-                    width: 6; height: 6; color: "#00FF66"; radius: 0
-                    anchors.verticalCenter: parent.verticalCenter
+                    width: clearContent.width + 4
+                    height: 18
+                    color: "transparent"
+                    radius: 0
+                    opacity: clearMouse.pressed ? 0.6 : (clearMouse.containsMouse ? 1.0 : 0.85)
+
+                    Row {
+                        id: clearContent
+                        anchors.centerIn: parent
+                        spacing: 5
+
+                        Rectangle {
+                            width: 5
+                            height: 5
+                            color: "#E53935"
+                            radius: 0
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+
+                        Text {
+                            text: "CLEAR"
+                            font.bold: true
+                            font.pixelSize: 11
+                            color: "#FFFFFF"
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+
+                    MouseArea {
+                        id: clearMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            root.logLines = [];
+                            root.pendingClear = true;
+                        }
+                    }
                 }
 
-                Text {
-                    text: "MAVLINK STREAM LOGS"
-                    font.bold: true; font.pixelSize: 11; color: "#FFFFFF"
-                    anchors.verticalCenter: parent.verticalCenter
+                Rectangle {
+                    width: reconnectContent.width + 4
+                    height: 18
+                    color: "transparent"
+                    radius: 0
+                    opacity: reconnectMouse.pressed ? 0.6 : (reconnectMouse.containsMouse ? 1.0 : 0.85)
+
+                    Row {
+                        id: reconnectContent
+                        anchors.centerIn: parent
+                        spacing: 5
+
+                        Rectangle {
+                            width: 5
+                            height: 5
+                            color: "#2196F3"
+                            radius: 0
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+
+                        Text {
+                            text: "RECONNECT"
+                            font.bold: true
+                            font.pixelSize: 11
+                            color: "#FFFFFF"
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+
+                    MouseArea {
+                        id: reconnectMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.pendingReconnect = true
+                    }
                 }
             }
 

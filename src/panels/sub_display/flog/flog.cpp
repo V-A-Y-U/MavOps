@@ -1,7 +1,11 @@
 #include <MavOps/flog/internal.hpp>
+#include <MavOps/fleet/fleet.hpp>
+#include <MavOps/fleet/internal.hpp>
 #include <algorithm>
 #include <QMetaObject>
 #include <QStringList>
+#include <QTime>
+#include <QTimer>
 #include <QVariant>
 
 using namespace mavsdk;
@@ -109,8 +113,38 @@ bool attachSubDisplayFlog(QObject *window, std::shared_ptr<System> system, int d
         return false;
 
     auto &ctx = get_flog_context();
-    if (!ctx.target)
+    if (!ctx.target) {
         ctx.target = find_flog_view(window);
+        if (ctx.target) {
+            auto *clearTimer = new QTimer(ctx.target.data());
+            QObject::connect(clearTimer, &QTimer::timeout, ctx.target.data(), []() {
+                auto &c = get_flog_context();
+                if (!c.target)
+                    return;
+                if (c.target->property("pendingClear").toBool()) {
+                    c.target->setProperty("pendingClear", false);
+                    resetFlog(c.activeDroneId);
+                }
+                if (c.target->property("pendingReconnect").toBool()) {
+                    c.target->setProperty("pendingReconnect", false);
+                    int idx = drone_id_to_index(c.activeDroneId);
+                    if (idx >= 0) {
+                        auto &fctx = get_fleet_context();
+                        auto &slot = fctx.droneSlots[idx];
+                        slot.system.reset();
+                        slot.action.reset();
+                        slot.mavsdkInstance.reset();
+                        slot.isConnected = false;
+                        QString timeStr = QTime::currentTime().toString(QStringLiteral("hh:mm:ss"));
+                        appendFlogMessage(c.activeDroneId,
+                            QStringLiteral("[%1|%2] Reconnecting...").arg(timeStr, slot.name));
+                        start_slot_listener(idx);
+                    }
+                }
+            });
+            clearTimer->start(200);
+        }
+    }
 
     if (droneId == ctx.activeDroneId)
         selectFlogDrone(droneId);

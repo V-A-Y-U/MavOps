@@ -46,7 +46,7 @@ Rectangle {
     WayptGridLines {
         anchors.fill: listView
         blockCount: 1
-        blockWidth: listView.width
+        blockWidth: root.width
         rowHeight: root.rowHeight
         scrollOffset: listView.contentY
     }
@@ -57,8 +57,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.margins: 1
-        anchors.topMargin: 0
+        anchors.margins: 0
         clip: true
         model: root.rows
 
@@ -81,11 +80,11 @@ Rectangle {
             height: root.rowHeight
             color: isHighlighted ? "#2A2400" : (rowMouse.containsMouse ? "#141414" : "#000000")
 
-            readonly property int halfWidth: Math.floor(width / 2)
+            readonly property int firstColWidth: Math.floor(width / 3)
 
             Text {
                 x: 6
-                width: rowRect.halfWidth - 10
+                width: rowRect.firstColWidth - 10
                 height: parent.height
                 verticalAlignment: Text.AlignVCenter
                 text: rowRect.modelData ? (rowRect.modelData[root.firstKey] || "") : ""
@@ -97,8 +96,8 @@ Rectangle {
             }
 
             Text {
-                x: rowRect.halfWidth + 6
-                width: rowRect.width - rowRect.halfWidth - 10
+                x: rowRect.firstColWidth + 6
+                width: rowRect.width - rowRect.firstColWidth - 10
                 height: parent.height
                 verticalAlignment: Text.AlignVCenter
                 text: rowRect.modelData ? (rowRect.modelData[root.secondKey] || "") : ""
@@ -109,7 +108,7 @@ Rectangle {
                 elide: Text.ElideRight
             }
 
-            Rectangle { x: rowRect.halfWidth; width: 1; height: parent.height; color: root.gridColour }
+            Rectangle { x: rowRect.firstColWidth - 1; width: 1; height: parent.height; color: root.gridColour }
             Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: root.gridColour }
 
             MouseArea {

@@ -34,4 +34,12 @@ Item {
         secondKey: "coordinates"
         rows: root.survivors
     }
+
+    Rectangle {
+        x: root.halfWidth - 1
+        width: 1
+        height: root.height
+        color: "#2E2E2E"
+        z: 10
+    }
 }

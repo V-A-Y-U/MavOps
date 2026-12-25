@@ -48,7 +48,7 @@ Item {
                 id: subHeader
                 required property string modelData
                 required property int index
-                width: index === 0 ? Math.floor(root.width / 2) : root.width - Math.floor(root.width / 2)
+                width: index === 0 ? Math.floor(root.width / 3) : root.width - Math.floor(root.width / 3)
                 height: parent.height
 
                 Text {

@@ -18,7 +18,7 @@ Item {
         Rectangle {
             required property int index
             readonly property int block: Math.floor(index / 2)
-            x: index % 2 === 0 ? block * root.blockWidth + Math.floor(root.blockWidth / 2) : (block + 1) * root.blockWidth - 1
+            x: index % 2 === 0 ? block * root.blockWidth + Math.floor(root.blockWidth / 3) - 1 : (block + 1) * root.blockWidth - 1
             width: 1
             height: root.height
             color: root.gridColour
