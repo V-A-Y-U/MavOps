@@ -34,9 +34,9 @@ ArcGISTiledLayer *loadTilePackage(const QString &path, QObject *parent)
 
 Map *createOfflineMap(const QString &mapsDir, QObject *parent)
 {
-    ArcGISTiledLayer *imagery = loadTilePackage(mapsDir + "/saltlake_imagery.tpk", parent);
-    ArcGISTiledLayer *roads = loadTilePackage(mapsDir + "/saltlake_roads.tpk", parent);
-    ArcGISTiledLayer *places = loadTilePackage(mapsDir + "/saltlake_places.tpk", parent);
+    ArcGISTiledLayer *imagery = loadTilePackage(mapsDir + "/imagery.tpk", parent);
+    ArcGISTiledLayer *roads = loadTilePackage(mapsDir + "/roads.tpk", parent);
+    ArcGISTiledLayer *places = loadTilePackage(mapsDir + "/places.tpk", parent);
 
     places->setMaxScale(kHidePlacesBelowScale);
 

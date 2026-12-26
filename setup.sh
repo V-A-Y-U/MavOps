@@ -3,7 +3,7 @@ set -e
 
 REPO="V-A-Y-U/MavOps"
 DEPS_TAG="${MAVOPS_DEPS_TAG:-v1.0-deps}"
-MAPS_TAG="${MAVOPS_MAPS_TAG:-v1.0-maps}"
+MAPS_TAG="${MAVOPS_MAPS_TAG:-v2.0-maps}"
 MEDIAMTX_TAG="${MEDIAMTX_VERSION:-v1.9.3}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,11 +22,21 @@ fetch_and_extract() {
 
     if [ -f "${archive_name}" ]; then
         echo "==> Found local ${archive_name}, extracting into ${target_dir}/..."
-        tar -xzf "${archive_name}"
+        if [ "${target_dir}" = "maps" ]; then
+            mkdir -p "${target_dir}"
+            tar -xzf "${archive_name}" -C "${target_dir}"
+        else
+            tar -xzf "${archive_name}"
+        fi
         return 0
     elif [ -f "${target_dir}.tgz" ]; then
         echo "==> Found local ${target_dir}.tgz, extracting into ${target_dir}/..."
-        tar -xzf "${target_dir}.tgz"
+        if [ "${target_dir}" = "maps" ]; then
+            mkdir -p "${target_dir}"
+            tar -xzf "${target_dir}.tgz" -C "${target_dir}"
+        else
+            tar -xzf "${target_dir}.tgz"
+        fi
         return 0
     fi
 
@@ -41,7 +51,12 @@ fetch_and_extract() {
     fi
 
     echo "==> Extracting ${archive_name} into ${target_dir}/..."
-    tar -xzf "${archive_name}"
+    if [ "${target_dir}" = "maps" ]; then
+        mkdir -p "${target_dir}"
+        tar -xzf "${archive_name}" -C "${target_dir}"
+    else
+        tar -xzf "${archive_name}"
+    fi
 }
 
 fetch_mediamtx() {
